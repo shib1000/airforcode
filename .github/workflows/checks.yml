@@ -1,33 +1,150 @@
 name: AIR for Code checks
-on: [push, pull_request]
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   native:
-    runs-on: ubuntu-latest
+    name: Rust CLI (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: rustup component add clippy rustfmt
-      - run: make lint test bundle
-      - name: Check standalone reports and gates
+          # A pull request checkout is a merge commit. Its first parent is the base.
+          fetch-depth: 2
+
+      - name: Test the CLI
+        run: cargo test --locked
+
+      - name: Build the standalone CLI and exercise reports and exit codes
         run: |
-          dist/airforcode . --exclude examples --exclude tmp --html reports/check.html
-          dist/airforcode examples/order-tracker --coverage reports/order-tracker-go.coverprofile --json reports/check-mixed.json
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            cargo build --release --locked
+            cli=target/release/airforcode.exe
+          else
+            make bundle
+            cli=dist/airforcode
+          fi
+          "$cli" examples/order-tracker --coverage reports/order-tracker-go.coverprofile \
+            --html target/mixed.html --json target/mixed.json
+          test -s target/mixed.html
+          test -s target/mixed.json
           status=0
-          dist/airforcode examples/parcel-service --fail-on high || status=$?
-          test "$status" = 1
-      - name: Check the committed baseline index offline
-        run: python3 -B scripts/baselines.py --check-index
+          "$cli" examples/parcel-service --fail-on high || status=$?
+          test "$status" -eq 1
+
+      - name: Scan AIR for Code and check pull request regressions
+        id: readiness
+        if: runner.os == 'Linux'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          comparison=()
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            mkdir "$RUNNER_TEMP/base"
+            git archive "${BASE_SHA:?Missing pull request base}" | tar -x -C "$RUNNER_TEMP/base"
+            dist/airforcode "$RUNNER_TEMP/base" --exclude examples --exclude tmp \
+              --json "$RUNNER_TEMP/base.json"
+            comparison=(--baseline "$RUNNER_TEMP/base.json" --fail-on regression)
+          fi
+          dist/airforcode . --project-name 'AIR for Code' --exclude examples --exclude tmp \
+            --html target/readiness.html --json target/readiness.json "${comparison[@]}"
+
+      - name: Summarize readiness
+        if: "!cancelled() && runner.os == 'Linux' && steps.readiness.outcome != 'skipped'"
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os
+          from pathlib import Path
+
+          def scores(label, path):
+              report = json.loads(path.read_bytes())
+              readiness = report["readiness"]
+              if readiness["status"] != "complete":
+                  raise SystemExit(f"{label} readiness is incomplete")
+              print(f"| {label} | {readiness['ai']['score']} | {readiness['human']['score']} | {report['summary']['score']} |")
+              return report
+
+          print("## AIR for Code")
+          print("| Scan | AI readiness | Human readiness | Code structure |")
+          print("|---|---:|---:|---:|")
+          if os.environ["GITHUB_EVENT_NAME"] == "pull_request":
+              scores("Base", Path(os.environ["RUNNER_TEMP"]) / "base.json")
+          current = scores("Current", Path("target/readiness.json"))
+          if "comparison" in current:
+              print(f"\nFile regressions: {len(current['comparison']['regressions'])}")
+          PY
+
+      - name: Save the HTML and JSON reports
+        if: "!cancelled() && runner.os == 'Linux' && steps.readiness.outcome != 'skipped'"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: airforcode-readiness
+          path: |
+            target/readiness.html
+            target/readiness.json
+          retention-days: 7
+          if-no-files-found: error
+
   reference:
+    name: Lint, Python parity and baselines
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - run: python3 -m pip install -r requirements.txt
-      - run: make reference-test
+      - name: Check formatting, Clippy and rubric sync
+        run: |
+          rustup component add clippy rustfmt
+          make lint
+      - name: Verify the ten committed baseline reports offline
+        run: python3 -B scripts/baselines.py --check-index
+      - name: Test Python and compare the scanner with the reference
+        run: |
+          python3 -m pip install -r requirements.txt
+          make reference-test
+
+  examples:
+    name: JavaScript, TypeScript and Go examples
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: examples/order-tracker
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - run: node --test web/*.test.js web/*.test.ts
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+      - run: go test ./...
+        working-directory: examples/order-tracker/api

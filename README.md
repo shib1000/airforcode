@@ -1,5 +1,7 @@
 # AIR for Code
 
+[![AIR for Code checks](https://github.com/shib1000/airforcode/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/shib1000/airforcode/actions/workflows/checks.yml)
+
 **Where would a coding agent or a new contributor need help making a change?**
 
 AIR for Code **0.1.0** is a Rust CLI that scans **Python, JavaScript, TypeScript, Go and Rust** locally. It scores code structure, AI readiness and human readiness, then points to the files, tests and dependencies worth reviewing.
@@ -139,6 +141,12 @@ Supply existing reports separately for each ecosystem. For example, if your tool
 A completed scan returns **0**. Gate violations return **1**. Input errors, incomplete scans or no scorable code return **2**, taking precedence over gates. Without a gate, high priority is advisory.
 
 ## Verify or extend
+
+The [CI workflow](.github/workflows/checks.yml) runs on pushes, pull requests and manual runs. It tests and builds the Rust CLI on Linux, macOS and Windows. Linux also checks formatting, Clippy, the scoring policy, Python parity, the example tests and the ten saved baselines.
+
+Open the [Actions run](https://github.com/shib1000/airforcode/actions/workflows/checks.yml) to see all three scores. Download `airforcode-readiness` within seven days for the HTML and JSON reports.
+
+For pull requests, CI scans the base commit and proposed merge with the same binary, excluding `examples` and `tmp`. The check fails on a lower file score, a higher review priority or a new high-priority file. Changes to AI and human readiness appear in the summary and do not trigger the regression check.
 
 ```sh
 make test       # Rust integration tests
