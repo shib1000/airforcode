@@ -13,7 +13,7 @@ def as_json(report):
 def as_html(report):
     assets = files("readiness") / "web"
     page = (assets / "index.html").read_text(encoding="utf-8")
-    for tag, name in (("STYLE", "report.css"), ("SCRIPT", "report.js")):
+    for tag, name in (("STYLE", "report.css"), ("SCRIPT", "report.js"), ("VIEWER", "viewer.js")):
         page = page.replace(f"<!--{tag}-->", (assets / name).read_text(encoding="utf-8"))
     # Do this last so repository names and paths never become HTML or template tokens.
     payload = json.dumps(report, ensure_ascii=True, allow_nan=False).replace("<", "\\u003c")

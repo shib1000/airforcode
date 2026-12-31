@@ -113,7 +113,7 @@ def go_cycles(files, graph):
         peers = [(line, dest) for dest, line in edges.items() if dirname(dest) in group]
         if peers:
             line, peer = min(peers)
-            record(files[path], "cycle", len(group), line, "<package>", peer)
+            record(files[path], "cycle", (len(group), line), "<package>", peer)
 
 
 def package_edges(path, refs, packages):

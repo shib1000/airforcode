@@ -100,7 +100,7 @@ def mark_cycles(files, graph, reverse):
             continue
         for path in group:
             line, peer = min((line, dest) for dest, line in graph[path].items() if dest in group)
-            record(files[path], "cycle", len(group), line, "<module>", peer)
+            record(files[path], "cycle", (len(group), line), "<module>", peer)
 
 
 def link_tests(files, tests, modules):

@@ -94,13 +94,16 @@ fn read(path: &Path) -> Result<Report> {
     }
     Ok(result)
 }
+fn go_aliases(files: &Files, modules: &Modules) -> BTreeMap<String, String> {
+    files
+        .keys()
+        .filter(|s| s.ends_with(".go"))
+        .filter_map(|path| go_name(path, modules).map(|name| (name, path.clone())))
+        .collect()
+}
+
 pub fn attach(files: &mut Files, root: &Path, modules: &Modules, inputs: &[PathBuf]) -> Result<()> {
-    let mut aliases = BTreeMap::new();
-    for path in files.keys().filter(|s| s.ends_with(".go")) {
-        if let Some(name) = go_name(path, modules) {
-            aliases.insert(name, path.clone());
-        }
-    }
+    let aliases = go_aliases(files, modules);
     for input in inputs {
         let mut matched = false;
         for (name, counts) in
@@ -123,4 +126,17 @@ pub fn attach(files: &mut Files, root: &Path, modules: &Modules, inputs: &[PathB
         ensure!(matched, "No matching coverage paths in {}", input.display());
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod unit_tests {
+    use super::*;
+
+    #[test]
+    fn repeated_go_blocks_merge_hits_but_reject_conflicting_sizes() {
+        let a = "a.go:1.1,1.5";
+        let report = go_profile(&format!("mode: atomic\n{a} 3 0\n{a} 3 5\n{a} 3 0")).unwrap();
+        assert_eq!((report["a.go"].total, report["a.go"].covered), (3, 3));
+        assert!(go_profile(&format!("mode: count\n{a} 2 1\n{a} 3 0")).is_err());
+    }
 }

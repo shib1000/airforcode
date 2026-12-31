@@ -150,7 +150,7 @@ class Project(unittest.TestCase):
     def test_score_clamps_at_zero(self):
         file = {"findings": [], "tests": [], "effects": [], "coverage": None}
         for i in range(8):
-            record(file, "depth", 6, i, "work")
+            record(file, "depth", (6, i), "work")
         assess(file)
         self.assertEqual(file["score"], 0)
 

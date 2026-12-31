@@ -34,7 +34,7 @@ pub fn go_name(path: &str, modules: &Modules) -> Option<String> {
         folder = dir(folder)
     }
 }
-fn web_module(path: &str, name: &str, files: &Files) -> Option<String> {
+fn relative_web_path(path: &str, name: &str) -> Option<String> {
     if !(name.starts_with("./") || name.starts_with("../")) {
         return None;
     }
@@ -48,8 +48,10 @@ fn web_module(path: &str, name: &str, files: &Files) -> Option<String> {
             _ => parts.push(part),
         }
     }
-    let base = parts.join("/");
-    let mut candidates = vec![base.clone()];
+    Some(parts.join("/"))
+}
+
+fn add_typescript_aliases(base: &str, candidates: &mut Vec<String>) {
     if let Some((stem, ext)) = base.rsplit_once('.') {
         let subs: &[&str] = match ext {
             "js" => &["ts", "tsx"],
@@ -60,6 +62,12 @@ fn web_module(path: &str, name: &str, files: &Files) -> Option<String> {
         };
         candidates.extend(subs.iter().map(|s| format!("{stem}.{s}")));
     }
+}
+
+fn web_module(path: &str, name: &str, files: &Files) -> Option<String> {
+    let base = relative_web_path(path, name)?;
+    let mut candidates = vec![base.clone()];
+    add_typescript_aliases(&base, &mut candidates);
     for prefix in [&base, &format!("{base}/index")] {
         for ext in ["js", "jsx", "mjs", "cjs", "ts", "tsx", "mts", "cts"] {
             candidates.push(format!("{prefix}.{ext}"))
@@ -75,8 +83,9 @@ fn rust_root(path: &str, files: &Files) -> String {
     loop {
         if parent.is_empty()
             || parent.rsplit('/').next() == Some("src")
-            || files.contains_key(&join(parent, "main.rs"))
-            || files.contains_key(&join(parent, "lib.rs"))
+            || ["main.rs", "lib.rs"]
+                .iter()
+                .any(|file| files.contains_key(&join(parent, file)))
         {
             return parent.to_string();
         }
@@ -125,31 +134,36 @@ fn unique(group: &Groups, name: &str) -> Option<String> {
     (paths.len() == 1).then(|| paths[0].clone())
 }
 impl Index {
+    fn add_python(&mut self, path: &str, project: &str, is_package: bool) {
+        let py = path.strip_prefix("src/").unwrap_or(path);
+        let raw = py.trim_end_matches(".py").replace('/', ".");
+        let name = raw.strip_suffix(".__init__").unwrap_or(&raw);
+        if name != "__init__" {
+            self.python
+                .entry(name.into())
+                .or_default()
+                .push(path.to_string());
+        }
+        if is_package {
+            let alias = if name == "__init__" {
+                project.to_string()
+            } else {
+                format!("{project}.{name}")
+            };
+            self.python.entry(alias).or_default().push(path.to_string());
+        }
+        self.py_stems
+            .entry(stem(path).to_owned())
+            .or_default()
+            .push(path.to_string())
+    }
+
     fn build(files: &Files, project: &str, modules: &Modules) -> Self {
         let mut index = Index::default();
         for path in files.keys() {
-            let st = stem(path).to_owned();
             match Language::from_path(path).unwrap() {
                 Language::Python => {
-                    let py = path.strip_prefix("src/").unwrap_or(path);
-                    let raw = py.trim_end_matches(".py").replace('/', ".");
-                    let name = raw.strip_suffix(".__init__").unwrap_or(&raw);
-                    if name != "__init__" {
-                        index
-                            .python
-                            .entry(name.into())
-                            .or_default()
-                            .push(path.clone());
-                    }
-                    if files.contains_key("__init__.py") {
-                        let alias = if name == "__init__" {
-                            project.to_string()
-                        } else {
-                            format!("{project}.{name}")
-                        };
-                        index.python.entry(alias).or_default().push(path.clone());
-                    }
-                    index.py_stems.entry(st).or_default().push(path.clone())
+                    index.add_python(path, project, files.contains_key("__init__.py"));
                 }
                 Language::Go => {
                     if let Some(module) = go_name(path, modules) {
@@ -160,8 +174,16 @@ impl Index {
                             .push(path.clone())
                     }
                 }
-                Language::Rust => index.rs_stems.entry(st).or_default().push(path.clone()),
-                _ => index.web_stems.entry(st).or_default().push(path.clone()),
+                Language::Rust => index
+                    .rs_stems
+                    .entry(stem(path).to_owned())
+                    .or_default()
+                    .push(path.clone()),
+                _ => index
+                    .web_stems
+                    .entry(stem(path).to_owned())
+                    .or_default()
+                    .push(path.clone()),
             }
         }
         index
@@ -223,93 +245,22 @@ impl Index {
     }
 }
 
-// Iterative Kosaraju traversal, including long chains that exceed the call stack.
-fn cycles(graph: &Graph) -> BTreeMap<String, (usize, usize)> {
-    let mut reverse: BTreeMap<&str, Vec<&str>> = BTreeMap::new();
-    let mut seen = BTreeSet::new();
-    let mut order = Vec::new();
-    for (node, edges) in graph {
-        for dest in edges.keys() {
-            reverse.entry(dest).or_default().push(node);
-        }
-        let mut pending = vec![(node.as_str(), false)];
-        while let Some((n, done)) = pending.pop() {
-            if done {
-                order.push(n)
-            } else if seen.insert(n) {
-                pending.push((n, true));
-                pending.extend(graph[n].keys().map(|p| (p.as_str(), false)))
-            }
-        }
-    }
-    let mut result = BTreeMap::new();
-    for (id, node) in order.into_iter().rev().enumerate() {
-        if !seen.remove(node) {
-            continue;
-        }
-        let mut group = vec![node];
-        let mut i = 0;
-        while i < group.len() {
-            for &next in reverse.get(group[i]).into_iter().flatten() {
-                if seen.remove(next) {
-                    group.push(next);
-                }
-            }
-            i += 1;
-        }
-        let size = group.len();
-        if size > 1 {
-            for n in group {
-                result.insert(n.to_owned(), (id, size));
-            }
-        }
-    }
-    result
-}
-fn unit(path: &str) -> String {
-    if path.ends_with(".go") {
-        format!("go:{}", dir(path))
-    } else {
-        path.into()
-    }
-}
-pub fn connect(files: &mut Files, refs: &Graph, tests: &Graph, project: &str, modules: &Modules) {
+pub fn resolve(
+    files: &mut Files,
+    refs: &Graph,
+    tests: &Graph,
+    project: &str,
+    modules: &Modules,
+) -> Graph {
     let index = Index::build(files, project, modules);
     for (test, imports) in tests {
         for target in index.test_matches(test, imports, files) {
             files.get_mut(&target).unwrap().tests.push(test.clone());
         }
     }
-    let mut resolved = Graph::new();
-    let mut graph = Graph::new();
-    for (path, imports) in refs {
-        let edges = index.resolve(path, imports, files);
-        let entry = graph.entry(unit(path)).or_default();
-        for (dest, &line) in &edges {
-            entry.insert(unit(dest), line);
-            files.get_mut(dest).unwrap().dependents.push(path.clone());
-        }
-        resolved.insert(path.clone(), edges);
-    }
-    let groups = cycles(&graph);
-    for (path, edges) in resolved {
-        let file = files.get_mut(&path).unwrap();
-        if let Some(group) = groups.get(&unit(&path)) {
-            if let Some((dest, &line)) = edges
-                .iter()
-                .filter(|(p, _)| groups.get(&unit(p)) == Some(group))
-                .min_by_key(|(_, line)| **line)
-            {
-                let scope = if file.language == "Go" {
-                    "<package>"
-                } else {
-                    "<module>"
-                };
-                file.record("cycle", group.1, line, scope, Some(dest));
-            }
-        }
-        file.imports = edges.into_keys().collect();
-    }
+    refs.iter()
+        .map(|(path, imports)| (path.clone(), index.resolve(path, imports, files)))
+        .collect()
 }
 
 pub fn duplicates(files: &mut Files, bodies: BTreeMap<[u8; 32], Vec<(String, Body)>>) {
@@ -325,5 +276,23 @@ pub fn duplicates(files: &mut Files, bodies: BTreeMap<[u8; 32], Vec<(String, Bod
                 Some(&location),
             );
         }
+    }
+}
+
+#[cfg(test)]
+mod unit_tests {
+    use super::*;
+
+    #[test]
+    fn prefer_exact_web_paths_and_do_not_walk_above_root() {
+        let mut files = Files::new();
+        for path in ["lib/id.ts", "lib/id.js", "lib/id/index.ts"] {
+            files.insert(path.into(), File::default());
+        }
+        let resolve = |files: &Files| web_module("src/cart.ts", "../lib/id.js", files);
+        assert_eq!(resolve(&files).as_deref(), Some("lib/id.js"));
+        files.remove("lib/id.js");
+        assert_eq!(resolve(&files).as_deref(), Some("lib/id.ts"));
+        assert!(web_module("app.ts", "../lib/id.js", &files).is_none());
     }
 }

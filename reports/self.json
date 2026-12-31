@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "AIR for Code",
-  "created": "2026-12-31T23:18:14.771356Z",
+  "created": "2026-12-31T23:37:43.445475Z",
   "engine": "rust/0.1.0",
   "scope": {
     "languages": [],
@@ -139,850 +139,85 @@
     }
   },
   "summary": {
-    "score": 81.0,
-    "sloc": 4912,
-    "files": 29,
+    "score": 100.0,
+    "sloc": 5125,
+    "files": 34,
     "checks": 0,
-    "findings": 53,
-    "supported": 9,
+    "findings": 0,
+    "supported": 34,
     "counts": {
-      "High": 5,
-      "Guided": 20,
-      "Routine": 4
+      "High": 0,
+      "Guided": 10,
+      "Routine": 24
     }
   },
   "languages": {
     "JavaScript": {
-      "score": 76.0,
-      "sloc": 454,
-      "files": 1,
+      "score": 100.0,
+      "sloc": 468,
+      "files": 2,
       "checks": 0,
-      "findings": 2,
-      "supported": 0,
+      "findings": 0,
+      "supported": 2,
       "counts": {
         "High": 0,
-        "Guided": 1,
-        "Routine": 0
+        "Guided": 0,
+        "Routine": 2
       }
     },
     "Python": {
-      "score": 90.5,
-      "sloc": 2026,
+      "score": 100.0,
+      "sloc": 2104,
       "files": 20,
       "checks": 0,
-      "findings": 17,
-      "supported": 9,
+      "findings": 0,
+      "supported": 20,
       "counts": {
-        "High": 1,
-        "Guided": 15,
-        "Routine": 4
+        "High": 0,
+        "Guided": 7,
+        "Routine": 13
       }
     },
     "Rust": {
-      "score": 58.0,
-      "sloc": 2432,
-      "files": 8,
+      "score": 100.0,
+      "sloc": 2553,
+      "files": 12,
       "checks": 0,
-      "findings": 34,
-      "supported": 0,
+      "findings": 0,
+      "supported": 12,
       "counts": {
-        "High": 4,
-        "Guided": 4,
-        "Routine": 0
+        "High": 0,
+        "Guided": 3,
+        "Routine": 9
       }
     }
   },
   "files": [
     {
-      "path": "src/syntax.rs",
-      "language": "Rust",
-      "sloc": 499,
-      "functions": 35,
-      "annotated": 35,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "src/model.rs",
-        "src/observations.rs"
-      ],
-      "dependents": [
-        "src/observations.rs",
-        "src/scan.rs"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "branches",
-          "value": 21,
-          "line": 28,
-          "scope": "parse",
-          "points": 24,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "regions",
-          "value": 4,
-          "line": 28,
-          "scope": "parse",
-          "points": 16,
-          "threshold": 2,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 13,
-          "line": 99,
-          "scope": "ts_overloads",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "depth",
-          "value": 4,
-          "line": 344,
-          "scope": "function_name",
-          "points": 12,
-          "threshold": 4,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 12,
-          "line": 390,
-          "scope": "ignored",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 13,
-          "line": 448,
-          "scope": "visit",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "cycle",
-          "value": 2,
-          "line": 2,
-          "scope": "<module>",
-          "points": 10,
-          "threshold": 2,
-          "peer": "src/observations.rs"
-        },
-        {
-          "rule": "length",
-          "value": 65,
-          "line": 28,
-          "scope": "parse",
-          "points": 8,
-          "threshold": 60,
-          "peer": null
-        },
-        {
-          "rule": "regions",
-          "value": 2,
-          "line": 99,
-          "scope": "ts_overloads",
-          "points": 8,
-          "threshold": 2,
-          "peer": null
-        },
-        {
-          "rule": "condition",
-          "value": 4,
-          "line": 131,
-          "scope": "ts_overloads",
-          "points": 6,
-          "threshold": 4,
-          "peer": null
-        }
-      ],
-      "score": 0,
-      "priority": "High",
-      "reasons": [
-        "Structural score below 90",
-        "No linked test found",
-        "Import cycle"
-      ]
-    },
-    {
-      "path": "src/links.rs",
-      "language": "Rust",
-      "sloc": 321,
-      "functions": 31,
-      "annotated": 31,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "src/model.rs"
-      ],
-      "dependents": [
-        "src/coverage.rs",
-        "src/scan.rs"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "branches",
-          "value": 13,
-          "line": 37,
-          "scope": "web_module",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "depth",
-          "value": 4,
-          "line": 145,
-          "scope": "build",
-          "points": 12,
-          "threshold": 4,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 13,
-          "line": 227,
-          "scope": "cycles",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "depth",
-          "value": 4,
-          "line": 254,
-          "scope": "cycles",
-          "points": 12,
-          "threshold": 4,
-          "peer": null
-        },
-        {
-          "rule": "depth",
-          "value": 4,
-          "line": 303,
-          "scope": "connect",
-          "points": 12,
-          "threshold": 4,
-          "peer": null
-        },
-        {
-          "rule": "regions",
-          "value": 3,
-          "line": 37,
-          "scope": "web_module",
-          "points": 8,
-          "threshold": 2,
-          "peer": null
-        },
-        {
-          "rule": "regions",
-          "value": 2,
-          "line": 227,
-          "scope": "cycles",
-          "points": 8,
-          "threshold": 2,
-          "peer": null
-        },
-        {
-          "rule": "regions",
-          "value": 3,
-          "line": 276,
-          "scope": "connect",
-          "points": 8,
-          "threshold": 2,
-          "peer": null
-        },
-        {
-          "rule": "condition",
-          "value": 4,
-          "line": 76,
-          "scope": "rust_root",
-          "points": 6,
-          "threshold": 4,
-          "peer": null
-        }
-      ],
-      "score": 10,
-      "priority": "High",
-      "reasons": [
-        "Structural score below 90",
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "src/observations.rs",
-      "language": "Rust",
-      "sloc": 268,
-      "functions": 21,
-      "annotated": 21,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "src/model.rs",
-        "src/syntax.rs"
-      ],
-      "dependents": [
-        "src/syntax.rs"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "branches",
-          "value": 12,
-          "line": 10,
-          "scope": "test_path",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 12,
-          "line": 111,
-          "scope": "web_call",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 14,
-          "line": 223,
-          "scope": "observe",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "cycle",
-          "value": 2,
-          "line": 4,
-          "scope": "<module>",
-          "points": 10,
-          "threshold": 2,
-          "peer": "src/syntax.rs"
-        },
-        {
-          "rule": "regions",
-          "value": 2,
-          "line": 43,
-          "scope": "python_import",
-          "points": 8,
-          "threshold": 2,
-          "peer": null
-        },
-        {
-          "rule": "length",
-          "value": 61,
-          "line": 162,
-          "scope": "effect",
-          "points": 8,
-          "threshold": 60,
-          "peer": null
-        }
-      ],
-      "score": 38,
-      "priority": "High",
-      "reasons": [
-        "Structural score below 90",
-        "No linked test found",
-        "Import cycle"
-      ]
-    },
-    {
-      "path": "scripts/baselines.py",
-      "language": "Python",
-      "sloc": 175,
-      "functions": 12,
-      "annotated": 0,
-      "effects": [
-        {
-          "line": 30,
-          "name": "subprocess.run"
-        },
-        {
-          "line": 42,
-          "name": "target.parent.mkdir"
-        },
-        {
-          "line": 55,
-          "name": "subprocess.run"
-        },
-        {
-          "line": 58,
-          "name": "print"
-        },
-        {
-          "line": 165,
-          "name": "path.write_text"
-        },
-        {
-          "line": 166,
-          "name": "print"
-        },
-        {
-          "line": 188,
-          "name": "cache.mkdir"
-        },
-        {
-          "line": 198,
-          "name": "print"
-        }
-      ],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "scripts/acceptance.py"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "branches",
-          "value": 21,
-          "line": 89,
-          "scope": "validate",
-          "points": 24,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "condition",
-          "value": 13,
-          "line": 93,
-          "scope": "validate",
-          "points": 12,
-          "threshold": 4,
-          "peer": null
-        },
-        {
-          "rule": "depth",
-          "value": 5,
-          "line": 194,
-          "scope": "main",
-          "points": 12,
-          "threshold": 4,
-          "peer": null
-        },
-        {
-          "rule": "condition",
-          "value": 4,
-          "line": 39,
-          "scope": "sources",
-          "points": 6,
-          "threshold": 4,
-          "peer": null
-        }
-      ],
-      "score": 46,
-      "priority": "High",
-      "reasons": [
-        "Structural score below 90",
-        "No linked test found",
-        "Possible external effects"
-      ]
-    },
-    {
-      "path": "src/main.rs",
-      "language": "Rust",
-      "sloc": 298,
-      "functions": 14,
-      "annotated": 14,
-      "effects": [
-        {
-          "line": 221,
-          "name": "fs::File::open"
-        },
-        {
-          "line": 221,
-          "name": "fs::File::open"
-        },
-        {
-          "line": 221,
-          "name": "fs::File::open"
-        },
-        {
-          "line": 236,
-          "name": "fs::create_dir_all"
-        },
-        {
-          "line": 238,
-          "name": "fs::write"
-        },
-        {
-          "line": 238,
-          "name": "fs::write"
-        }
-      ],
-      "checks": [],
-      "imports": [],
-      "dependents": [],
-      "tests": [],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "branches",
-          "value": 14,
-          "line": 102,
-          "scope": "terminal",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 10,
-          "line": 259,
-          "scope": "run",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "length",
-          "value": 99,
-          "line": 102,
-          "scope": "terminal",
-          "points": 8,
-          "threshold": 60,
-          "peer": null
-        },
-        {
-          "rule": "regions",
-          "value": 3,
-          "line": 102,
-          "scope": "terminal",
-          "points": 8,
-          "threshold": 2,
-          "peer": null
-        },
-        {
-          "rule": "regions",
-          "value": 2,
-          "line": 259,
-          "scope": "run",
-          "points": 8,
-          "threshold": 2,
-          "peer": null
-        }
-      ],
-      "score": 52,
-      "priority": "High",
-      "reasons": [
-        "Structural score below 90",
-        "No linked test found",
-        "Possible external effects"
-      ]
-    },
-    {
-      "path": "readiness/review.py",
-      "language": "Python",
-      "sloc": 50,
-      "functions": 5,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "readiness/parsers.py"
-      ],
-      "dependents": [
-        "readiness/polyglot.py"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "branches",
-          "value": 10,
-          "line": 23,
-          "scope": "javascript_check",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "regions",
-          "value": 2,
-          "line": 23,
-          "scope": "javascript_check",
-          "points": 8,
-          "threshold": 2,
-          "peer": null
-        },
-        {
-          "rule": "condition",
-          "value": 4,
-          "line": 47,
-          "scope": "go_check",
-          "points": 6,
-          "threshold": 4,
-          "peer": null
-        }
-      ],
-      "score": 74,
-      "priority": "Guided",
-      "reasons": [
-        "Structural score below 90",
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "readiness/coverage_data.py",
-      "language": "Python",
-      "sloc": 80,
-      "functions": 6,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "readiness/project_links.py"
-      ],
-      "dependents": [
-        "readiness/scan.py"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "branches",
-          "value": 13,
-          "line": 19,
-          "scope": "go_profile",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "depth",
-          "value": 4,
-          "line": 67,
-          "scope": "read_report",
-          "points": 12,
-          "threshold": 4,
-          "peer": null
-        }
-      ],
-      "score": 76,
-      "priority": "Guided",
-      "reasons": [
-        "Structural score below 90",
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "readiness/web/report.js",
-      "language": "JavaScript",
-      "sloc": 454,
-      "functions": 108,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [],
-      "tests": [],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "branches",
-          "value": 15,
-          "line": 86,
-          "scope": "overview",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 10,
-          "line": 472,
-          "scope": "<anonymous@472>",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        }
-      ],
-      "score": 76,
-      "priority": "Guided",
-      "reasons": [
-        "Structural score below 90",
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "readiness/polyglot.py",
-      "language": "Python",
-      "sloc": 132,
-      "functions": 13,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "readiness/parsers.py",
-        "readiness/review.py",
-        "readiness/rules.py"
-      ],
-      "dependents": [
-        "readiness/scan.py"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "branches",
-          "value": 12,
-          "line": 118,
-          "scope": "Scope.visit",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "regions",
-          "value": 2,
-          "line": 118,
-          "scope": "Scope.visit",
-          "points": 8,
-          "threshold": 2,
-          "peer": null
-        }
-      ],
-      "score": 80,
-      "priority": "Guided",
-      "reasons": [
-        "Structural score below 90",
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "src/model.rs",
-      "language": "Rust",
-      "sloc": 210,
-      "functions": 16,
-      "annotated": 16,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "src/coverage.rs",
-        "src/links.rs",
-        "src/observations.rs",
-        "src/readiness.rs",
-        "src/scan.rs",
-        "src/syntax.rs"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "branches",
-          "value": 10,
-          "line": 142,
-          "scope": "assess",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "regions",
-          "value": 2,
-          "line": 142,
-          "scope": "assess",
-          "points": 8,
-          "threshold": 2,
-          "peer": null
-        }
-      ],
-      "score": 80,
-      "priority": "Guided",
-      "reasons": [
-        "Structural score below 90",
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "readiness/rules.py",
-      "language": "Python",
-      "sloc": 177,
-      "functions": 5,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "readiness/links.py",
-        "readiness/output.py",
-        "readiness/polyglot.py",
-        "readiness/profiles.py",
-        "readiness/project_links.py",
-        "readiness/scan.py",
-        "readiness/structure.py",
-        "scripts/export_rules.py"
-      ],
-      "tests": [
-        "tests/test_analysis.py"
-      ],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "branches",
-          "value": 11,
-          "line": 106,
-          "scope": "assess",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "parameters",
-          "value": 6,
-          "line": 82,
-          "scope": "record",
-          "points": 6,
-          "threshold": 6,
-          "peer": null
-        }
-      ],
-      "score": 82,
-      "priority": "Guided",
-      "reasons": [
-        "Structural score below 90"
-      ]
-    },
-    {
       "path": "readiness/__main__.py",
       "language": "Python",
-      "sloc": 84,
-      "functions": 7,
+      "sloc": 86,
+      "functions": 8,
       "annotated": 0,
       "effects": [
         {
-          "line": 61,
+          "line": 65,
           "name": "path.parent.mkdir"
         },
         {
-          "line": 62,
+          "line": 66,
           "name": "path.write_text"
         },
         {
-          "line": 89,
+          "line": 93,
           "name": "print"
         },
         {
-          "line": 91,
+          "line": 95,
           "name": "print"
         },
         {
-          "line": 94,
+          "line": 98,
           "name": "print"
         }
       ],
@@ -992,272 +227,15 @@
         "readiness/scan.py"
       ],
       "dependents": [],
-      "tests": [],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "branches",
-          "value": 12,
-          "line": 36,
-          "scope": "check_outputs",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        }
-      ],
-      "score": 88,
-      "priority": "Guided",
-      "reasons": [
-        "Structural score below 90",
-        "No linked test found",
-        "Possible external effects"
-      ]
-    },
-    {
-      "path": "readiness/discovery.py",
-      "language": "Python",
-      "sloc": 78,
-      "functions": 9,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "readiness/parsers.py",
-        "readiness/profiles.py",
-        "readiness/project_links.py",
-        "readiness/scan.py"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "branches",
-          "value": 12,
-          "line": 75,
-          "scope": "project_signals",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        }
-      ],
-      "score": 88,
-      "priority": "Guided",
-      "reasons": [
-        "Structural score below 90",
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "readiness/parsers.py",
-      "language": "Python",
-      "sloc": 90,
-      "functions": 11,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "readiness/discovery.py"
-      ],
-      "dependents": [
-        "readiness/polyglot.py",
-        "readiness/review.py",
-        "readiness/scan.py"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "branches",
-          "value": 10,
-          "line": 102,
-          "scope": "module_refs",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        }
-      ],
-      "score": 88,
-      "priority": "Guided",
-      "reasons": [
-        "Structural score below 90",
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "readiness/scan.py",
-      "language": "Python",
-      "sloc": 161,
-      "functions": 13,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "readiness/coverage_data.py",
-        "readiness/discovery.py",
-        "readiness/links.py",
-        "readiness/parsers.py",
-        "readiness/polyglot.py",
-        "readiness/profiles.py",
-        "readiness/project_links.py",
-        "readiness/rules.py",
-        "readiness/structure.py"
-      ],
-      "dependents": [
-        "readiness/__init__.py",
-        "readiness/__main__.py",
-        "scripts/check_parity.py"
-      ],
       "tests": [
-        "tests/test_analysis.py",
-        "tests/test_cli.py",
-        "tests/test_languages.py",
-        "tests/test_reporting.py"
+        "tests/test_evidence.py"
       ],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "branches",
-          "value": 11,
-          "line": 32,
-          "scope": "baseline_files",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        }
-      ],
-      "score": 88,
-      "priority": "Guided",
-      "reasons": [
-        "Structural score below 90"
-      ]
-    },
-    {
-      "path": "src/coverage.rs",
-      "language": "Rust",
-      "sloc": 124,
-      "functions": 10,
-      "annotated": 10,
-      "effects": [
-        {
-          "line": 77,
-          "name": "fs::read_to_string"
-        }
-      ],
-      "checks": [],
-      "imports": [
-        "src/links.rs",
-        "src/model.rs"
-      ],
-      "dependents": [
-        "src/scan.rs"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "regions",
-          "value": 2,
-          "line": 97,
-          "scope": "attach",
-          "points": 8,
-          "threshold": 2,
-          "peer": null
-        }
-      ],
-      "score": 92,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found",
-        "Possible external effects"
-      ]
-    },
-    {
-      "path": "src/scan.rs",
-      "language": "Rust",
-      "sloc": 370,
-      "functions": 28,
-      "annotated": 28,
-      "effects": [
-        {
-          "line": 64,
-          "name": "fs::read"
-        }
-      ],
-      "checks": [],
-      "imports": [
-        "src/coverage.rs",
-        "src/links.rs",
-        "src/model.rs",
-        "src/readiness.rs",
-        "src/syntax.rs"
-      ],
-      "dependents": [],
-      "tests": [],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "regions",
-          "value": 2,
-          "line": 338,
-          "scope": "compare",
-          "points": 8,
-          "threshold": 2,
-          "peer": null
-        }
-      ],
-      "score": 92,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found",
-        "Possible external effects"
-      ]
-    },
-    {
-      "path": "readiness/profiles.py",
-      "language": "Python",
-      "sloc": 123,
-      "functions": 12,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "readiness/discovery.py",
-        "readiness/rules.py"
-      ],
-      "dependents": [
-        "readiness/scan.py"
-      ],
-      "tests": [],
       "coverage": null,
       "findings": [],
       "score": 100,
       "priority": "Guided",
       "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "readiness/structure.py",
-      "language": "Python",
-      "sloc": 155,
-      "functions": 16,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "readiness/rules.py"
-      ],
-      "dependents": [
-        "readiness/scan.py"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
+        "Possible external effects"
       ]
     },
     {
@@ -1322,18 +300,74 @@
       ]
     },
     {
-      "path": "scripts/check_parity.py",
+      "path": "scripts/baselines.py",
       "language": "Python",
-      "sloc": 20,
-      "functions": 0,
+      "sloc": 189,
+      "functions": 16,
       "annotated": 0,
       "effects": [
         {
-          "line": 18,
+          "line": 39,
+          "name": "subprocess.run"
+        },
+        {
+          "line": 48,
+          "name": "target.parent.mkdir"
+        },
+        {
+          "line": 61,
+          "name": "subprocess.run"
+        },
+        {
+          "line": 64,
+          "name": "print"
+        },
+        {
+          "line": 182,
+          "name": "path.write_text"
+        },
+        {
+          "line": 183,
+          "name": "print"
+        },
+        {
+          "line": 216,
+          "name": "cache.mkdir"
+        },
+        {
+          "line": 220,
+          "name": "print"
+        }
+      ],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "scripts/acceptance.py"
+      ],
+      "tests": [
+        "tests/test_evidence.py"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "Possible external effects"
+      ]
+    },
+    {
+      "path": "scripts/check_parity.py",
+      "language": "Python",
+      "sloc": 26,
+      "functions": 2,
+      "annotated": 0,
+      "effects": [
+        {
+          "line": 27,
           "name": "subprocess.check_output"
         },
         {
-          "line": 23,
+          "line": 30,
           "name": "print"
         }
       ],
@@ -1343,25 +377,26 @@
         "readiness/scan.py"
       ],
       "dependents": [],
-      "tests": [],
+      "tests": [
+        "tests/test_evidence.py"
+      ],
       "coverage": null,
       "findings": [],
       "score": 100,
       "priority": "Guided",
       "reasons": [
-        "No linked test found",
         "Possible external effects"
       ]
     },
     {
       "path": "scripts/export_rules.py",
       "language": "Python",
-      "sloc": 14,
-      "functions": 0,
+      "sloc": 16,
+      "functions": 1,
       "annotated": 0,
       "effects": [
         {
-          "line": 17,
+          "line": 18,
           "name": "out.write_text"
         }
       ],
@@ -1370,69 +405,70 @@
         "readiness/rules.py"
       ],
       "dependents": [],
-      "tests": [],
+      "tests": [
+        "tests/test_evidence.py"
+      ],
       "coverage": null,
       "findings": [],
       "score": 100,
       "priority": "Guided",
       "reasons": [
-        "No linked test found",
         "Possible external effects"
       ]
     },
     {
       "path": "scripts/public_scan.py",
       "language": "Python",
-      "sloc": 174,
-      "functions": 13,
+      "sloc": 200,
+      "functions": 14,
       "annotated": 0,
       "effects": [
         {
-          "line": 92,
+          "line": 110,
           "name": "dest.parent.mkdir"
         },
         {
-          "line": 120,
+          "line": 138,
           "name": "packed.write_bytes"
         },
         {
-          "line": 136,
+          "line": 155,
           "name": "subprocess.check_output"
         },
         {
-          "line": 136,
+          "line": 155,
           "name": "subprocess.check_output"
         },
         {
-          "line": 136,
+          "line": 155,
           "name": "subprocess.check_output"
         },
         {
-          "line": 141,
+          "line": 164,
           "name": "subprocess.run"
         },
         {
-          "line": 160,
+          "line": 185,
           "name": "output.mkdir"
         },
         {
-          "line": 161,
+          "line": 186,
           "name": ""
         },
         {
-          "line": 162,
+          "line": 187,
           "name": ""
         },
         {
-          "line": 189,
+          "line": 219,
           "name": "target.mkdir"
         },
         {
-          "line": 194,
+          "line": 224,
           "name": "Path"
         },
         {
-          "line": 195,
+          "line": 225,
           "name": "Path"
         }
       ],
@@ -1453,36 +489,40 @@
     {
       "path": "scripts/release.py",
       "language": "Python",
-      "sloc": 96,
+      "sloc": 107,
       "functions": 6,
       "annotated": 0,
       "effects": [
         {
-          "line": 70,
+          "line": 72,
           "name": "path.write_bytes"
         },
         {
-          "line": 75,
-          "name": "subprocess.check_output"
-        },
-        {
           "line": 77,
           "name": "subprocess.check_output"
         },
         {
-          "line": 77,
+          "line": 79,
           "name": "subprocess.check_output"
         },
         {
-          "line": 82,
+          "line": 79,
+          "name": "subprocess.check_output"
+        },
+        {
+          "line": 84,
           "name": "output.mkdir"
         },
         {
-          "line": 104,
+          "line": 111,
           "name": "subprocess.check_output"
         },
         {
-          "line": 105,
+          "line": 116,
+          "name": "print"
+        },
+        {
+          "line": 120,
           "name": "print"
         }
       ],
@@ -1504,26 +544,114 @@
       ]
     },
     {
-      "path": "src/readiness.rs",
+      "path": "src/coverage.rs",
       "language": "Rust",
-      "sloc": 342,
-      "functions": 41,
-      "annotated": 41,
-      "effects": [],
+      "sloc": 126,
+      "functions": 13,
+      "annotated": 13,
+      "effects": [
+        {
+          "line": 77,
+          "name": "fs::read_to_string"
+        }
+      ],
       "checks": [],
       "imports": [
+        "src/links.rs",
         "src/model.rs"
       ],
       "dependents": [
         "src/scan.rs"
       ],
-      "tests": [],
+      "tests": [
+        "src/coverage.rs"
+      ],
       "coverage": null,
       "findings": [],
       "score": 100,
       "priority": "Guided",
       "reasons": [
-        "No linked test found"
+        "Possible external effects"
+      ]
+    },
+    {
+      "path": "src/main.rs",
+      "language": "Rust",
+      "sloc": 175,
+      "functions": 11,
+      "annotated": 11,
+      "effects": [
+        {
+          "line": 96,
+          "name": "fs::File::open"
+        },
+        {
+          "line": 96,
+          "name": "fs::File::open"
+        },
+        {
+          "line": 96,
+          "name": "fs::File::open"
+        },
+        {
+          "line": 111,
+          "name": "fs::create_dir_all"
+        },
+        {
+          "line": 113,
+          "name": "fs::write"
+        },
+        {
+          "line": 113,
+          "name": "fs::write"
+        }
+      ],
+      "checks": [],
+      "imports": [],
+      "dependents": [],
+      "tests": [
+        "src/main.rs"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "Possible external effects"
+      ]
+    },
+    {
+      "path": "src/scan.rs",
+      "language": "Rust",
+      "sloc": 288,
+      "functions": 22,
+      "annotated": 22,
+      "effects": [
+        {
+          "line": 32,
+          "name": "fs::read"
+        }
+      ],
+      "checks": [],
+      "imports": [
+        "src/coverage.rs",
+        "src/discovery.rs",
+        "src/graph.rs",
+        "src/links.rs",
+        "src/model.rs",
+        "src/readiness.rs",
+        "src/syntax.rs"
+      ],
+      "dependents": [],
+      "tests": [
+        "src/scan.rs"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "Possible external effects"
       ]
     },
     {
@@ -1543,8 +671,56 @@
       "tests": [
         "tests/test_analysis.py",
         "tests/test_cli.py",
+        "tests/test_evidence.py",
         "tests/test_languages.py",
         "tests/test_reporting.py"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "readiness/coverage_data.py",
+      "language": "Python",
+      "sloc": 82,
+      "functions": 8,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "readiness/project_links.py"
+      ],
+      "dependents": [
+        "readiness/scan.py"
+      ],
+      "tests": [
+        "tests/test_evidence.py"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "readiness/discovery.py",
+      "language": "Python",
+      "sloc": 84,
+      "functions": 10,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "readiness/parsers.py",
+        "readiness/profiles.py",
+        "readiness/project_links.py",
+        "readiness/scan.py"
+      ],
+      "tests": [
+        "tests/test_evidence.py"
       ],
       "coverage": null,
       "findings": [],
@@ -1565,7 +741,7 @@
       ],
       "dependents": [
         "readiness/project_links.py",
-        "readiness/scan.py"
+        "readiness/structure.py"
       ],
       "tests": [
         "tests/test_analysis.py"
@@ -1602,6 +778,80 @@
       "reasons": []
     },
     {
+      "path": "readiness/parsers.py",
+      "language": "Python",
+      "sloc": 87,
+      "functions": 12,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "readiness/discovery.py"
+      ],
+      "dependents": [
+        "readiness/polyglot.py",
+        "readiness/review.py",
+        "readiness/scan.py"
+      ],
+      "tests": [
+        "tests/test_evidence.py"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "readiness/polyglot.py",
+      "language": "Python",
+      "sloc": 134,
+      "functions": 14,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "readiness/parsers.py",
+        "readiness/review.py",
+        "readiness/rules.py"
+      ],
+      "dependents": [
+        "readiness/scan.py"
+      ],
+      "tests": [
+        "tests/test_evidence.py"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "readiness/profiles.py",
+      "language": "Python",
+      "sloc": 123,
+      "functions": 12,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "readiness/discovery.py",
+        "readiness/rules.py"
+      ],
+      "dependents": [
+        "readiness/scan.py"
+      ],
+      "tests": [
+        "tests/test_evidence.py"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
       "path": "readiness/project_links.py",
       "language": "Python",
       "sloc": 113,
@@ -1626,10 +876,381 @@
       "score": 100,
       "priority": "Routine",
       "reasons": []
+    },
+    {
+      "path": "readiness/review.py",
+      "language": "Python",
+      "sloc": 54,
+      "functions": 6,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "readiness/parsers.py"
+      ],
+      "dependents": [
+        "readiness/polyglot.py"
+      ],
+      "tests": [
+        "tests/test_evidence.py"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "readiness/rules.py",
+      "language": "Python",
+      "sloc": 180,
+      "functions": 6,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "readiness/links.py",
+        "readiness/output.py",
+        "readiness/polyglot.py",
+        "readiness/profiles.py",
+        "readiness/project_links.py",
+        "readiness/scan.py",
+        "readiness/structure.py",
+        "scripts/export_rules.py"
+      ],
+      "tests": [
+        "tests/test_analysis.py"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "readiness/scan.py",
+      "language": "Python",
+      "sloc": 154,
+      "functions": 13,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "readiness/coverage_data.py",
+        "readiness/discovery.py",
+        "readiness/parsers.py",
+        "readiness/polyglot.py",
+        "readiness/profiles.py",
+        "readiness/project_links.py",
+        "readiness/rules.py",
+        "readiness/structure.py"
+      ],
+      "dependents": [
+        "readiness/__init__.py",
+        "readiness/__main__.py",
+        "scripts/check_parity.py"
+      ],
+      "tests": [
+        "tests/test_analysis.py",
+        "tests/test_cli.py",
+        "tests/test_languages.py",
+        "tests/test_reporting.py"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "readiness/structure.py",
+      "language": "Python",
+      "sloc": 165,
+      "functions": 17,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "readiness/links.py",
+        "readiness/rules.py"
+      ],
+      "dependents": [
+        "readiness/scan.py"
+      ],
+      "tests": [
+        "tests/test_evidence.py"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "readiness/web/report.js",
+      "language": "JavaScript",
+      "sloc": 243,
+      "functions": 55,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [],
+      "tests": [
+        "tests/report.test.js"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "readiness/web/viewer.js",
+      "language": "JavaScript",
+      "sloc": 225,
+      "functions": 58,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [],
+      "tests": [
+        "tests/viewer.test.js"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "src/discovery.rs",
+      "language": "Rust",
+      "sloc": 227,
+      "functions": 23,
+      "annotated": 23,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/model.rs"
+      ],
+      "dependents": [
+        "src/readiness.rs",
+        "src/scan.rs"
+      ],
+      "tests": [
+        "src/discovery.rs"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "src/graph.rs",
+      "language": "Rust",
+      "sloc": 98,
+      "functions": 9,
+      "annotated": 9,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/links.rs",
+        "src/model.rs"
+      ],
+      "dependents": [
+        "src/scan.rs"
+      ],
+      "tests": [
+        "src/graph.rs"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "src/links.rs",
+      "language": "Rust",
+      "sloc": 270,
+      "functions": 31,
+      "annotated": 31,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/model.rs"
+      ],
+      "dependents": [
+        "src/coverage.rs",
+        "src/graph.rs",
+        "src/scan.rs"
+      ],
+      "tests": [
+        "src/links.rs"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "src/model.rs",
+      "language": "Rust",
+      "sloc": 218,
+      "functions": 20,
+      "annotated": 20,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "src/coverage.rs",
+        "src/discovery.rs",
+        "src/graph.rs",
+        "src/links.rs",
+        "src/observations.rs",
+        "src/readiness.rs",
+        "src/scan.rs",
+        "src/syntax.rs",
+        "src/terminal.rs",
+        "src/tree.rs"
+      ],
+      "tests": [
+        "src/model.rs"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "src/observations.rs",
+      "language": "Rust",
+      "sloc": 278,
+      "functions": 26,
+      "annotated": 26,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/model.rs",
+        "src/tree.rs"
+      ],
+      "dependents": [
+        "src/syntax.rs"
+      ],
+      "tests": [
+        "src/observations.rs"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "src/readiness.rs",
+      "language": "Rust",
+      "sloc": 205,
+      "functions": 23,
+      "annotated": 23,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/discovery.rs",
+        "src/model.rs"
+      ],
+      "dependents": [
+        "src/scan.rs",
+        "src/terminal.rs"
+      ],
+      "tests": [
+        "src/readiness.rs"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "src/syntax.rs",
+      "language": "Rust",
+      "sloc": 280,
+      "functions": 16,
+      "annotated": 16,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/model.rs",
+        "src/observations.rs",
+        "src/tree.rs"
+      ],
+      "dependents": [
+        "src/scan.rs"
+      ],
+      "tests": [
+        "src/syntax.rs"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "src/terminal.rs",
+      "language": "Rust",
+      "sloc": 138,
+      "functions": 6,
+      "annotated": 6,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/model.rs",
+        "src/readiness.rs"
+      ],
+      "dependents": [],
+      "tests": [
+        "src/terminal.rs"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "src/tree.rs",
+      "language": "Rust",
+      "sloc": 250,
+      "functions": 31,
+      "annotated": 31,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/model.rs"
+      ],
+      "dependents": [
+        "src/observations.rs",
+        "src/syntax.rs"
+      ],
+      "tests": [
+        "src/tree.rs"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
     }
   ],
   "issues": [],
-  "tests": 8,
+  "tests": 23,
   "empty": 0,
   "signals": [
     {
@@ -1651,6 +1272,7 @@
     {
       "label": "Project guide",
       "paths": [
+        "CONTRIBUTING.md",
         "README.md"
       ]
     },
@@ -1665,16 +1287,16 @@
     "version": 1,
     "status": "complete",
     "ai": {
-      "score": 79.9,
+      "score": 100.0,
       "dimensions": [
         {
           "id": "structure",
           "label": "Code structure",
           "weight": 25,
-          "score": 81.0,
+          "score": 100.0,
           "evidence": [
-            "File scores averaged · 29",
-            "53 structural findings"
+            "File scores averaged · 34",
+            "0 structural findings"
           ],
           "action": "Start with the lowest-scoring files. Cover their existing behavior before simplifying them."
         },
@@ -1682,9 +1304,9 @@
           "id": "tests",
           "label": "Testability",
           "weight": 20,
-          "score": 31.0,
+          "score": 100.0,
           "evidence": [
-            "9 of 29 files without coverage have a candidate test link",
+            "34 of 34 files without coverage have a candidate test link",
             "No statement coverage was supplied.",
             "This measures static test evidence. Tests were not run."
           ],
@@ -1709,10 +1331,10 @@
           "weight": 15,
           "score": 100.0,
           "evidence": [
-            "Guide with 20+ words · 29/29 files in scope",
-            "Verification command · 29/29 files in scope",
-            "Editing boundaries · 29/29 files in scope",
-            "Coding conventions · 29/29 files in scope"
+            "Guide with 20+ words · 34/34 files in scope",
+            "Verification command · 34/34 files in scope",
+            "Editing boundaries · 34/34 files in scope",
+            "Coding conventions · 34/34 files in scope"
           ],
           "action": "Document verification commands, edit boundaries and coding conventions in AGENTS.md for the relevant directories."
         },
@@ -1720,10 +1342,10 @@
           "id": "context",
           "label": "Context efficiency",
           "weight": 15,
-          "score": 89.7,
+          "score": 100.0,
           "evidence": [
-            "24/29 files have at most 300 source lines",
-            "28/29 files have at most 8 direct local imports"
+            "34/34 files have at most 300 source lines",
+            "34/34 files have at most 8 direct local imports"
           ],
           "action": "Review long files and modules with many dependencies. Separate responsibilities where that makes changes easier to follow."
         },
@@ -1743,16 +1365,16 @@
       ]
     },
     "human": {
-      "score": 65.4,
+      "score": 100.0,
       "dimensions": [
         {
           "id": "structure",
           "label": "Code structure",
           "weight": 25,
-          "score": 81.0,
+          "score": 100.0,
           "evidence": [
-            "File scores averaged · 29",
-            "53 structural findings"
+            "File scores averaged · 34",
+            "0 structural findings"
           ],
           "action": "Start with the lowest-scoring files. Cover their existing behavior before simplifying them."
         },
@@ -1760,9 +1382,9 @@
           "id": "tests",
           "label": "Testability",
           "weight": 20,
-          "score": 31.0,
+          "score": 100.0,
           "evidence": [
-            "9 of 29 files without coverage have a candidate test link",
+            "34 of 34 files without coverage have a candidate test link",
             "No statement coverage was supplied.",
             "This measures static test evidence. Tests were not run."
           ],
@@ -1785,12 +1407,12 @@
           "id": "contributing",
           "label": "Contributor guidance",
           "weight": 15,
-          "score": 0.0,
+          "score": 100.0,
           "evidence": [
-            "Missing · Guide with 20+ words",
-            "Missing · Review or contribution workflow",
-            "Missing · Verification command",
-            "Missing · Style guidance"
+            "Found · Guide with 20+ words",
+            "Found · Review or contribution workflow",
+            "Found · Verification command",
+            "Found · Style guidance"
           ],
           "action": "Explain the review process, style rules and how to test a change in CONTRIBUTING.md or a README contribution section."
         },
@@ -1798,10 +1420,10 @@
           "id": "context",
           "label": "Context efficiency",
           "weight": 10,
-          "score": 89.7,
+          "score": 100.0,
           "evidence": [
-            "24/29 files have at most 300 source lines",
-            "28/29 files have at most 8 direct local imports"
+            "34/34 files have at most 300 source lines",
+            "34/34 files have at most 8 direct local imports"
           ],
           "action": "Review long files and modules with many dependencies. Separate responsibilities where that makes changes easier to follow."
         },

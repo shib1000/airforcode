@@ -4,12 +4,12 @@ The production command is a native Rust executable. It embeds the grammars, scor
 
 ## Data flow
 
-1. [The CLI](../src/main.rs) validates options and protects input files. [Discovery](../src/scan.rs) collects eligible paths without traversing symlinks, executing code or reading repository instructions as commands. It records scan filters in JSON.
-2. [Tree-sitter analysis](../src/syntax.rs) chooses a grammar by extension, separates function scopes, counts structural features and hashes duplicate bodies. [Observations](../src/observations.rs) record import references, possible tests, effects and language-specific review notes. Parsers are reused across files.
-3. [Linking](../src/links.rs) resolves local edges, links possible tests and uses an iterative graph traversal for dependency cycles. JavaScript and TypeScript share a graph. Go cycles use packages within scanned modules. Rust import linking is approximate.
+1. [The CLI](../src/main.rs) validates options and protects input files. [Scan orchestration](../src/scan.rs) selects paths and [discovery](../src/discovery.rs) reads source and guides without traversing symlinks, executing code or reading repository instructions as commands. It records scan filters in JSON.
+2. [Tree-sitter parsing](../src/tree.rs) selects the grammar, handles syntax recovery and hashes duplicate bodies. [Analysis](../src/syntax.rs) measures control flow within each function scope. [Observations](../src/observations.rs) record import references, possible tests, effects and language-specific review notes. Parsers are reused across files.
+3. [Linking](../src/links.rs) resolves local edges, links possible tests and passes resolved imports to an [iterative graph traversal](../src/graph.rs) for dependency cycles. JavaScript and TypeScript share a graph. Go cycles use packages within scanned modules. Rust import linking is approximate.
 4. [Coverage readers](../src/coverage.rs) attach externally supplied statement counts. [Scoring](../src/model.rs) applies the [embedded rubric](../src/rubric.json). The scan aggregates file scores and optionally compares relative paths to a previous JSON report.
 5. [Project readiness](../src/readiness.rs) combines the structural summary with test evidence, source sizes, local imports, setup paths and checks on eligible guides. Discovery collects text matches and guide scopes without retaining the text. The versioned `readiness` object is independent of file-level regression checks.
-6. [Report assets](../readiness/web) are embedded at compile time. The dashboard filters the same evidence used by the terminal. JSON exports include all files even when the page is filtered.
+6. [Report assets](../readiness/web) are embedded at compile time. The dashboard filters the same evidence used by the [terminal](../src/terminal.rs). JSON exports include all files even when the page is filtered.
 
 ## Reference implementation
 

@@ -48,6 +48,7 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(json.loads(payload), report)
         self.assertNotIn("<!--STYLE-->", html)
         self.assertNotIn("<!--SCRIPT-->", html)
+        self.assertNotIn("<!--VIEWER-->", html)
 
     def test_three_score_explanations(self):
         report = scan(self.example)

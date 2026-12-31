@@ -37,6 +37,24 @@ def repository(url):
     return name
 
 
+def exclusions(raw):
+    """Use literal names or relative paths. Keep globs and shell syntax out of the public form."""
+    if not raw.strip():
+        return []
+    if len(raw) > 1024:
+        raise ValueError("Folder exclusions exceed 1024 characters")
+    paths = []
+    for item in raw.split(","):
+        path = item.strip().removesuffix("/").removeprefix("./")
+        if not re.fullmatch(r"[\w.][\w. /-]*", path):
+            raise ValueError("Use comma-separated folder names or relative paths")
+        if any(part in {"", ".", ".."} for part in path.split("/")):
+            raise ValueError("Invalid folder path")
+        if path not in paths:
+            paths.append(path)
+    return paths
+
+
 def fetch(url, limit=2 * MIB, accept="application/vnd.github+json"):
     # No token, checkout credentials or redirects are used for the target.
     request = Request(url, headers={"Accept": accept, "User-Agent": "AIR-for-Code-public-scan"})
@@ -131,14 +149,18 @@ def download(source, target):
             extract(archive, target)
 
 
-def execute(binary, work, target, source, version):
+def execute(binary, target, source, version, excluded):
+    work = target.parent
     env = {"HOME": str(work), "PATH": ""}
     actual = subprocess.check_output([binary, "--version"], env=env, cwd=work, timeout=10,
                                      stderr=subprocess.DEVNULL).decode().strip()
     if actual != f"airforcode {version}":
         raise ValueError("CLI version differs from the pinned release")
     name = f"{source['repo']} @ {source['commit'][:12]} · AIR v{version}"
+    if excluded:
+        name += " · Excluding " + ", ".join(excluded)
     command = [binary, target, "--project-name", name, "--html", "report.html", "--json", "report.json"]
+    command.extend(f"--exclude={path}" for path in excluded)
     result = subprocess.run(command, env=env, cwd=work, timeout=180,
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     if result.returncode not in (0, 2) or not (work / "report.json").exists():
@@ -146,6 +168,8 @@ def execute(binary, work, target, source, version):
     report = json.loads((work / "report.json").read_bytes())
     if report["engine"] != f"rust/{version}":
         raise ValueError("Unexpected report engine")
+    if report["scope"]["exclude"] != excluded:
+        raise ValueError("Report exclusions differ from the requested scope")
     return report, result.returncode
 
 
@@ -169,6 +193,8 @@ def summary(report, complete):
     lines = [f"## [{name}](https://github.com/{name}/tree/{commit})", "",
              f"Target commit `{commit}` · License `{source['license']}`",
              f"\nAIR for Code **v{scanner['version']}** · Scanner commit `{scanner['commit']}`", ""]
+    excluded = report["scope"]["exclude"]
+    lines.extend(["Excluded paths · " + (", ".join(f"`{path}`" for path in excluded) or "None requested"), ""])
     if complete:
         scores = report["readiness"]
         lines += ["| AI readiness | Human readiness | Code structure | Files |", "|---:|---:|---:|---:|",
@@ -183,6 +209,7 @@ def summary(report, complete):
 def main(binary, output):
     # Raw dispatch inputs must stay out of run titles, step environments and logs.
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())
+    excluded = exclusions(event["inputs"].get("exclude_folders", ""))
     source = resolve(event["inputs"]["repository_url"])
     scanner = dict(version=os.environ["AIR_VERSION"], commit=os.environ["AIR_COMMIT"],
                    archiveSha256=os.environ["AIR_ARCHIVE_SHA256"], workflowCommit=os.environ["GITHUB_SHA"])
@@ -191,7 +218,7 @@ def main(binary, output):
         target = work / "repository"
         target.mkdir()
         download(source, target)
-        report, status = execute(binary.resolve(), work, target, source, scanner["version"])
+        report, status = execute(binary.resolve(), target, source, scanner["version"], excluded)
         write_reports(work, output, report, source, scanner)
     complete = status == 0 and report["readiness"]["status"] == "complete"
     Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(summary(report, complete), encoding="utf-8")

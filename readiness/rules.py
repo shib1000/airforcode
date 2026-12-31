@@ -79,7 +79,9 @@ def rubric():
     }
 
 
-def record(file, rule, value, line, scope, peer=None):
+def record(file, rule, measurement, scope, peer=None):
+    """Use the same (value, line) pair for peak measurements and point findings."""
+    value, line = measurement
     definition = RULES[rule]
     limits = LANGUAGE_LIMITS.get(file.get("language"), {})
     threshold, severe = limits.get(rule, (definition.threshold, definition.severe))
@@ -106,6 +108,11 @@ def test_signal(file):
 def assess(file):
     file["findings"].sort(key=lambda item: (-item["points"], item["line"], item["rule"]))
     file["score"] = max(0, 100 - sum(item["points"] for item in file["findings"]))
+    file["reasons"] = review_reasons(file)
+    file["priority"] = "High" if file["score"] < HIGH_BELOW else "Guided" if file["reasons"] else "Routine"
+
+
+def review_reasons(file):
     reasons = []
     if file["score"] < ROUTINE_FROM:
         reasons.append("Structural score below %d" % ROUTINE_FROM)
@@ -117,8 +124,7 @@ def assess(file):
     reasons.extend(dict.fromkeys(note["title"] for note in file.get("checks", [])))
     if any(item["rule"] == "cycle" for item in file["findings"]):
         reasons.append("Import cycle")
-    file["reasons"] = reasons
-    file["priority"] = "High" if file["score"] < HIGH_BELOW else "Guided" if reasons else "Routine"
+    return reasons
 
 
 # Keep display text separate from the rules used to match structural baselines.

@@ -6,6 +6,13 @@ pub static POLICY: LazyLock<Value> = LazyLock::new(|| {
     serde_json::from_str(include_str!("rubric.json")).expect("valid embedded policy")
 });
 
+pub fn readiness_policy() -> &'static Value {
+    &POLICY["readiness"]
+}
+pub fn readiness_limit(key: &str) -> usize {
+    readiness_policy()[key].as_u64().unwrap() as usize
+}
+
 #[derive(
     Debug,
     Clone,
@@ -153,20 +160,29 @@ impl File {
                 .map(|f| f["points"].as_u64().unwrap())
                 .sum(),
         );
+        self.review_reasons();
+        self.priority = if self.score < POLICY["rubric"]["highBelow"].as_u64().unwrap() {
+            "High"
+        } else if self.reasons.is_empty() {
+            "Routine"
+        } else {
+            "Guided"
+        };
+    }
+    fn missing_test_reason(&self) -> &'static str {
+        match self.coverage {
+            Some(_) => "Low or missing statement coverage",
+            None => "No linked test found",
+        }
+    }
+    fn review_reasons(&mut self) {
         let routine = POLICY["rubric"]["routineFrom"].as_u64().unwrap();
         if self.score < routine {
             self.reasons
                 .push(format!("Structural score below {routine}"));
         }
         if !self.supported() {
-            self.reasons.push(
-                if self.coverage.is_some() {
-                    "Low or missing statement coverage"
-                } else {
-                    "No linked test found"
-                }
-                .to_string(),
-            )
+            self.reasons.push(self.missing_test_reason().into());
         }
         if !self.effects.is_empty() {
             self.reasons.push("Possible external effects".into())
@@ -180,13 +196,6 @@ impl File {
         if self.findings.iter().any(|f| f["rule"] == "cycle") {
             self.reasons.push("Import cycle".into())
         }
-        self.priority = if self.score < POLICY["rubric"]["highBelow"].as_u64().unwrap() {
-            "High"
-        } else if self.reasons.is_empty() {
-            "Routine"
-        } else {
-            "Guided"
-        };
     }
 }
 
@@ -215,4 +224,27 @@ pub fn summary<'a>(files: impl Iterator<Item = &'a File>) -> Value {
     let avg = (n != 0).then(|| (score as f64 * 10. / n as f64).round_ties_even() / 10.);
     json!({"score":avg,"sloc":sloc,"files":n,"checks":checks,"findings":findings,"supported":supported,
         "counts":{"High":counts[0],"Guided":counts[1],"Routine":counts[2]}})
+}
+
+#[cfg(test)]
+mod unit_tests {
+    use super::*;
+
+    #[test]
+    fn measured_coverage_takes_precedence_over_test_links() {
+        let mut f = File {
+            tests: vec!["test_cart.py".into()],
+            ..File::default()
+        };
+        assert!(f.supported());
+        f.coverage = Some(Counts {
+            total: 5,
+            covered: 0,
+        });
+        assert!(!f.supported());
+        f.assess();
+        assert_eq!(f.score, 100);
+        assert_eq!(f.priority, "Guided");
+        assert_eq!(f.reasons, ["Low or missing statement coverage"]);
+    }
 }

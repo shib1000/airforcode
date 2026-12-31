@@ -49,7 +49,7 @@ def invoke(command, work):
 def check_html(page, report):
     web = ROOT / "readiness/web"
     template = (web / "index.html").read_text(encoding="utf-8")
-    for placeholder, filename in (("STYLE", "report.css"), ("SCRIPT", "report.js")):
+    for placeholder, filename in (("STYLE", "report.css"), ("SCRIPT", "report.js"), ("VIEWER", "viewer.js")):
         template = template.replace(f"<!--{placeholder}-->", (web / filename).read_text(encoding="utf-8"))
     start, end = template.split("<!--DATA-->")
     if not page.startswith(start) or not page.endswith(end):

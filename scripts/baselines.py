@@ -24,6 +24,15 @@ def slug(entry):
     return repo.split("/")[1]
 
 
+def archive_path(name):
+    path = PurePosixPath(name)
+    if path.is_absolute() or len(path.parts) < 2:
+        raise ValueError("Unexpected archive path")
+    if ".." in path.parts or "\\" in name:
+        raise ValueError("Unexpected archive path")
+    return path.parts[1:]
+
+
 def sources(entry, archive, folder):
     if not archive.is_file():
         url = f"https://codeload.github.com/{entry['repo']}/tar.gz/{entry['commit']}"
@@ -35,10 +44,7 @@ def sources(entry, archive, folder):
         for member in tar:
             if not member.isfile():
                 continue
-            path = PurePosixPath(member.name)
-            if path.is_absolute() or ".." in path.parts or len(path.parts) < 2 or "\\" in member.name:
-                raise ValueError("Unexpected archive path")
-            target = folder.joinpath(*path.parts[1:])
+            target = folder.joinpath(*archive_path(member.name))
             target.parent.mkdir(parents=True, exist_ok=True)
             with tar.extractfile(member) as content, target.open("xb") as dest:
                 shutil.copyfileobj(content, dest)
@@ -87,18 +93,28 @@ def valid_profiles(report):
 
 
 def validate(entry, report):
+    def require(condition, reason):
+        if not condition:
+            raise ValueError(f"Inconsistent baseline for {entry['repo']} ({reason})")
+
     files = report["files"]
-    stats = report["summary"]
+    require(files and not report["issues"], "empty or incomplete scan")
+    require(valid_profiles(report), "readiness profile")
+    require(report["source"] == entry and report["project"] == slug(entry), "source")
+    require(report["scope"] == dict(languages=[entry["language"]], exclude=MANIFEST["exclude"]), "scope")
+    require(all(f["language"] == entry["language"] and f["coverage"] is None for f in files), "file scope")
+
+    for key, value in expected_summary(files).items():
+        require(report["summary"][key] == value, key)
+
+
+def expected_summary(files):
     counts = {p: sum(f["priority"] == p for f in files) for p in ("High", "Guided", "Routine")}
-    if (not files or not valid_profiles(report) or report["issues"] or report["source"] != entry
-            or report["scope"] != dict(languages=[entry["language"]], exclude=MANIFEST["exclude"])
-            or report["project"] != slug(entry) or len(files) != stats["files"]
-            or sum(counts.values()) != len(files) or counts != stats["counts"]
-            or stats["sloc"] != sum(f["sloc"] for f in files)
-            or stats["score"] != round(10 * sum(f["score"] for f in files) / len(files)) / 10
-            or stats["supported"] != sum(bool(f["tests"]) for f in files)
-            or any(f["language"] != entry["language"] or f["coverage"] is not None for f in files)):
-        raise ValueError(f"Inconsistent baseline for {entry['repo']}")
+    if sum(counts.values()) != len(files):
+        raise ValueError("Inconsistent baseline priorities")
+    return dict(files=len(files), counts=counts, sloc=sum(f["sloc"] for f in files),
+                score=round(10 * sum(f["score"] for f in files) / len(files)) / 10,
+                supported=sum(bool(f["tests"]) for f in files))
 
 
 def encode(obj):
@@ -136,8 +152,9 @@ def guide(rows):
 def save(reports, check):
     assets = ROOT / "readiness/web"
     read = lambda filename: (assets / filename).read_text(encoding="utf-8")
-    page = read("index.html").replace("<!--STYLE-->", read("report.css")).replace(
-        "<!--SCRIPT-->", read("report.js"))
+    page = read("index.html")
+    for tag, name in (("STYLE", "report.css"), ("SCRIPT", "report.js"), ("VIEWER", "viewer.js")):
+        page = page.replace(f"<!--{tag}-->", read(name))
     index = (ROOT / "scripts/benchmark.html").read_text(encoding="utf-8")
     rows, outputs = [], {}
     for name, report in reports.items():
@@ -166,6 +183,17 @@ def save(reports, check):
     print("Verified" if check else "Wrote", len(rows), "complete project reports and index.")
 
 
+def capture(entry, folder, cache, prior):
+    sources(entry, cache / (folder.name + ".tar.gz"), folder)
+    report = run(entry, folder)
+    if prior.is_file():
+        # An identical rescan keeps the original capture time.
+        old = json.loads(prior.read_bytes())
+        if dict(report, created=old["created"]) == old:
+            return old
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archives", type=Path, help="Use a local archive cache")
@@ -186,13 +214,7 @@ def main():
                 folder = Path(temp) / name
                 cache = args.archives or Path(temp)
                 cache.mkdir(exist_ok=True, parents=True)
-                sources(entry, cache / (name + ".tar.gz"), folder)
-                report = run(entry, folder)
-                if prior.is_file():
-                    # Keep the original capture time on an identical rescan.
-                    old = json.loads(prior.read_bytes())
-                    if dict(report, created=old["created"]) == old:
-                        report = old
+                report = capture(entry, Path(temp) / name, cache, prior)
             validate(entry, report)
             reports[name] = report
             print(f"{entry['repo']:<22} {report['summary']['score']:5.1f}  "

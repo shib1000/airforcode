@@ -1,68 +1,23 @@
-//! Parse source without evaluating it. Control-flow counters are local to one scope.
-use crate::{model::*, observations};
-use anyhow::{bail, Context, Result};
-use sha2::{Digest, Sha256};
-use std::collections::{BTreeSet, HashMap};
-use tree_sitter::{Node, Parser, Tree};
-
-pub fn field<'t>(n: Node<'t>, name: &str) -> Option<Node<'t>> {
-    n.child_by_field_name(name)
-}
-pub fn value<'s>(n: Node, src: &'s [u8]) -> &'s str {
-    n.utf8_text(src).unwrap_or("")
-}
-pub fn attr<'s>(n: Node, key: &str, src: &'s [u8]) -> &'s str {
-    field(n, key).map_or("", |x| value(x, src))
-}
-pub fn line(n: Node) -> usize {
-    n.start_position().row + 1
-}
-pub fn children(n: Node) -> Vec<Node> {
-    let mut c = n.walk();
-    n.named_children(&mut c).filter(|x| !x.is_extra()).collect()
-}
+//! Measure control flow within each lexical scope.
+use crate::{
+    model::*,
+    observations,
+    tree::{
+        attr, children, field, fingerprint, function_name, ignored, line, rust_tests, signature,
+        value, Grammars,
+    },
+};
+use anyhow::{bail, Result};
+use std::collections::BTreeSet;
+use tree_sitter::Node;
 
 #[derive(Default)]
-pub struct Parsers(HashMap<&'static str, Parser>);
+pub struct Parsers(Grammars);
 impl Parsers {
     pub fn parse(&mut self, path: &str, lang: Language, source: &str) -> Result<Parsed> {
-        use Language::*;
-        let tsx = path.ends_with(".tsx");
-        let key = if tsx { "TSX" } else { lang.name() };
-        let p = self.0.entry(key).or_default();
-        if p.language().is_none() {
-            let grammar = match lang {
-                Python => tree_sitter_python::LANGUAGE,
-                JavaScript => tree_sitter_javascript::LANGUAGE,
-                TypeScript if tsx => tree_sitter_typescript::LANGUAGE_TSX,
-                TypeScript => tree_sitter_typescript::LANGUAGE_TYPESCRIPT,
-                Go => tree_sitter_go::LANGUAGE,
-                Rust => tree_sitter_rust::LANGUAGE,
-            };
-            p.set_language(&grammar.into())?;
-        }
         let src = source.as_bytes();
-        let mut tree = p
-            .parse(src, None)
-            .context("Parser did not produce a tree")?;
-        if lang == TypeScript && tree.root_node().has_error() {
-            if let Some(reparsed) = ts_overloads(p, src) {
-                tree = reparsed;
-            }
-        }
+        let tree = self.0.parse(path, lang, src)?;
         let root = tree.root_node();
-        if root.has_error() {
-            let mut n = root;
-            while !n.is_missing() && !n.is_error() {
-                let mut cursor = n.walk();
-                let bad = n.children(&mut cursor).find(Node::has_error);
-                match bad {
-                    Some(child) => n = child,
-                    None => break,
-                }
-            }
-            bail!("Line {}: cannot parse {key} syntax", line(n))
-        }
         let mut parsed = Parsed {
             file: File {
                 path: path.to_owned(),
@@ -72,7 +27,7 @@ impl Parsers {
             is_test: observations::test_path(path, lang),
             ..Default::default()
         };
-        if lang == Rust && source.contains("test") {
+        if lang == Language::Rust && source.contains("test") {
             parsed.has_tests = rust_tests(root, src);
             if !parsed.is_test && parsed.has_tests {
                 parsed.file.tests.push(path.to_string());
@@ -90,53 +45,6 @@ impl Parsers {
         parsed.file.sloc = analyzer.lines.len();
         Ok(parsed)
     }
-}
-
-// The grammar can read the '<' starting the next overload as a continuation
-// of the previous return type. Retry with a separator in one indentation
-// byte, and accept it only between two call signatures in a type body.
-// The source, offsets, lines and token text used by the analyzer stay intact.
-fn ts_overloads(parser: &mut Parser, src: &[u8]) -> Option<Tree> {
-    let mut candidate = src.to_vec();
-    let mut offsets = Vec::new();
-    let mut offset = 0;
-    let mut previous = "";
-    for row in std::str::from_utf8(src).ok()?.split_inclusive('\n') {
-        let text = row.trim();
-        let indent = row.len() - row.trim_start_matches([' ', '\t']).len();
-        if indent > 0
-            && text.starts_with('<')
-            && previous
-                .ends_with(|c: char| c.is_alphanumeric() || matches!(c, '>' | ']' | ')' | '}'))
-        {
-            let pos = offset + indent - 1;
-            candidate[pos] = b';';
-            offsets.push(pos);
-        }
-        if !text.is_empty() {
-            previous = text;
-        }
-        offset += row.len();
-    }
-    if offsets.is_empty() {
-        return None;
-    }
-    let tree = parser.parse(&candidate, None)?;
-    let root = tree.root_node();
-    if root.has_error() {
-        return None;
-    }
-    for pos in offsets {
-        let token = root.descendant_for_byte_range(pos, pos + 1)?;
-        if token.kind() != ";"
-            || !matches!(token.parent()?.kind(), "interface_body" | "object_type")
-            || token.prev_named_sibling()?.kind() != "call_signature"
-            || token.next_named_sibling()?.kind() != "call_signature"
-        {
-            return None;
-        }
-    }
-    Some(tree)
 }
 
 #[derive(Default)]
@@ -169,6 +77,22 @@ impl Scope {
         if depth > self.peak.0 {
             self.peak = (depth, line(n))
         }
+    }
+    fn measure(&mut self, n: Node, src: &[u8], mut depth: usize) -> usize {
+        if decision(n, src) {
+            self.complexity += 1
+        }
+        if control(n) {
+            depth += 1;
+            self.control(depth, n)
+        }
+        if let Some(test) = condition(n) {
+            let size = terms(test, src);
+            if size > self.condition.0 {
+                self.condition = (size, line(test))
+            }
+        }
+        depth
     }
     fn finish(&self, file: &mut File) {
         for (rule, (size, row)) in [
@@ -299,153 +223,8 @@ fn decision(n: Node, src: &[u8]) -> bool {
     }
 }
 
-fn signature(n: Node, lang: Language, src: &[u8]) -> (usize, bool) {
-    if field(n, "parameter").is_some() {
-        return (1, false);
-    }
-    let mut params = field(n, "parameters").map(children).unwrap_or_default();
-    if lang == Language::Go {
-        let count = params
-            .iter()
-            .map(|p| {
-                p.children_by_field_name("name", &mut p.walk())
-                    .count()
-                    .max(1)
-            })
-            .sum();
-        return (count, true);
-    }
-    params.retain(|p| {
-        !matches!(
-            p.kind(),
-            "keyword_separator" | "positional_separator" | "self_parameter"
-        )
-    });
-    if lang == Language::Python
-        && params
-            .first()
-            .is_some_and(|p| matches!(value(*p, src).split(':').next(), Some("self" | "cls")))
-    {
-        params.remove(0);
-    }
-    let typed = lang == Language::Rust
-        || (field(n, "return_type").is_some()
-            && params.iter().all(|p| field(*p, "type").is_some()));
-    (params.len(), typed)
-}
-
-fn function_name(n: Node, src: &[u8]) -> String {
-    if let Some(name) = field(n, "name") {
-        return value(name, src).to_owned();
-    }
-    if let Some(parent) = n.parent() {
-        for key in ["name", "key", "left", "pattern"] {
-            if let Some(x) = field(parent, key) {
-                if matches!(
-                    x.kind(),
-                    "identifier" | "property_identifier" | "field_identifier"
-                ) {
-                    return value(x, src).to_owned();
-                }
-                if let Some(p) = field(x, "property") {
-                    return value(p, src).to_owned();
-                }
-            }
-        }
-    }
-    format!("<anonymous@{}>", line(n))
-}
-
-fn rust_marked(n: Node, src: &[u8], markers: &[&str]) -> bool {
-    let mut prev = n.prev_named_sibling();
-    while let Some(attr) = prev {
-        match attr.kind() {
-            "attribute_item" => {
-                let marker: String = value(attr, src).split_whitespace().collect();
-                if markers.contains(&marker.as_str()) {
-                    return true;
-                }
-            }
-            "line_comment" | "block_comment" => {}
-            _ => break,
-        }
-        prev = attr.prev_named_sibling();
-    }
-    false
-}
-
-// Search test-only modules before excluding them from production metrics.
-fn rust_tests(root: Node, src: &[u8]) -> bool {
-    let mut stack = vec![root];
-    while let Some(n) = stack.pop() {
-        if n.kind() == "function_item" && rust_marked(n, src, &["#[test]"]) {
-            return true;
-        }
-        let mut cursor = n.walk();
-        stack.extend(n.named_children(&mut cursor));
-    }
-    false
-}
-
-fn ignored(n: Node, lang: Language, src: &[u8]) -> bool {
-    if matches!(
-        n.kind(),
-        "comment" | "line_comment" | "block_comment" | "hash_bang_line" | "shebang"
-    ) {
-        return true;
-    }
-    if lang == Language::Python
-        && n.kind() == "expression_statement"
-        && n.named_child(0).is_some_and(|x| x.kind() == "string")
-    {
-        return true;
-    }
-    if lang == Language::Rust && matches!(n.kind(), "mod_item" | "function_item") {
-        return rust_marked(n, src, &["#[cfg(test)]", "#[test]"]);
-    }
-    if lang == Language::Rust && n.kind() == "attribute_item" {
-        let mut sibling = n.next_named_sibling();
-        while let Some(next) = sibling {
-            match next.kind() {
-                "attribute_item" | "line_comment" | "block_comment" => {
-                    sibling = next.next_named_sibling()
-                }
-                "function_item" | "mod_item" => {
-                    return rust_marked(next, src, &["#[cfg(test)]", "#[test]"])
-                }
-                _ => break,
-            }
-        }
-    }
-    false
-}
-
-// Hash a stream of typed tokens so whitespace and comment-only edits do not create new bodies.
-fn fingerprint(root: Node, lang: Language, src: &[u8]) -> [u8; 32] {
-    let mut h = Sha256::new();
-    h.update(lang.name());
-    let mut stack = vec![root];
-    while let Some(n) = stack.pop() {
-        if ignored(n, lang, src) {
-            continue;
-        }
-        if n.child_count() == 0 {
-            h.update(n.kind());
-            h.update([0]);
-            h.update(&src[n.byte_range()]);
-            h.update([0]);
-        } else {
-            let mut cursor = n.walk();
-            let start = stack.len();
-            stack.extend(n.children(&mut cursor));
-            stack[start..].reverse()
-        }
-    }
-    h.finalize().into()
-}
-
 impl Analyzer<'_> {
-    fn visit(&mut self, n: Node, scope: &mut Scope, mut depth: usize, level: usize) -> Result<()> {
+    fn visit(&mut self, n: Node, scope: &mut Scope, depth: usize, level: usize) -> Result<()> {
         if level > 384 {
             bail!("Line {}: syntax tree exceeds nesting limit", line(n))
         }
@@ -462,19 +241,7 @@ impl Analyzer<'_> {
         if function(n) || n.kind() == "class_definition" {
             return self.inner(n, scope, level);
         }
-        if decision(n, self.src) {
-            scope.complexity += 1
-        }
-        if control(n) {
-            depth += 1;
-            scope.control(depth, n)
-        }
-        if let Some(test) = condition(n) {
-            let size = terms(test, self.src);
-            if size > scope.condition.0 {
-                scope.condition = (size, line(test))
-            }
-        }
+        let depth = scope.measure(n, self.src, depth);
         let mut cursor = n.walk();
         for child in n.children(&mut cursor) {
             self.visit(child, scope, depth, level + 1)?
@@ -520,5 +287,33 @@ impl Analyzer<'_> {
             }
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod unit_tests {
+    use super::*;
+
+    #[test]
+    fn arrow_functions_keep_assignment_names_and_inner_scope() {
+        let source = "const cart = { charge: (a,b,c,d,e) => a+b };";
+        let parsed = Parsers::default()
+            .parse("cart.ts", Language::TypeScript, source)
+            .unwrap();
+        let finding = &parsed.file.findings[0];
+        assert_eq!(finding["rule"], "parameters");
+        assert_eq!(finding["scope"], "charge");
+        assert_eq!(finding["value"], 5);
+        assert_eq!(parsed.file.functions, 1);
+    }
+
+    #[test]
+    fn rust_test_attributes_skip_only_the_marked_item() {
+        let src = "#[cfg(test)]\n// test helper\nmod tests { #[test] fn unit() {} }\nfn real() {}";
+        let parsed = Parsers::default()
+            .parse("src/cart.rs", Language::Rust, src)
+            .unwrap();
+        assert_eq!(parsed.file.tests, ["src/cart.rs"]);
+        assert_eq!((parsed.file.functions, parsed.file.sloc), (1, 1));
     }
 }

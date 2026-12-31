@@ -99,19 +99,18 @@ def has_tests(root):
     return False
 
 
+def module_literal(node):
+    if node.type in ("import_statement", "export_statement", "import_require_clause"):
+        return field(node, "source")
+    if node.type == "import_spec":
+        return field(node, "path")
+    if node.type == "call_expression" and text(field(node, "function")) in ("require", "import"):
+        args = field(node, "arguments")
+        if args and args.named_child_count and args.named_child(0).type == "string":
+            return args.named_child(0)
+    return None
+
+
 def module_refs(root):
     """Return literal module imports, including re-exports and CommonJS."""
-    refs = []
-    for node in nodes(root):
-        value = None
-        if node.type in ("import_statement", "export_statement", "import_require_clause"):
-            value = field(node, "source")
-        elif node.type == "import_spec":
-            value = field(node, "path")
-        elif node.type == "call_expression" and text(field(node, "function")) in ("require", "import"):
-            args = field(node, "arguments")
-            if args and args.named_child_count and args.named_child(0).type == "string":
-                value = args.named_child(0)
-        if value:
-            refs.append((text(value)[1:-1], line(node)))
-    return refs
+    return [(text(value)[1:-1], line(node)) for node in nodes(root) if (value := module_literal(node))]

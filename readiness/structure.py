@@ -5,6 +5,7 @@ from hashlib import sha256
 from io import StringIO
 import tokenize
 
+from .links import has_cases, references, test_module
 from .rules import RULES, record
 
 FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
@@ -139,10 +140,10 @@ class Scope(ast.NodeVisitor):
         self.depth -= 1
 
     def finish(self, file):
-        record(file, "depth", *self.peak, self.name)
-        record(file, "condition", *self.condition, self.name)
-        record(file, "branches", self.complexity, self.line, self.name)
-        record(file, "regions", sum(self.regions), self.line, self.name)
+        record(file, "depth", self.peak, self.name)
+        record(file, "condition", self.condition, self.name)
+        record(file, "branches", (self.complexity, self.line), self.name)
+        record(file, "regions", (sum(self.regions), self.line), self.name)
 
 
 def function_metrics(file, node, scope, lines, bodies):
@@ -150,9 +151,9 @@ def function_metrics(file, node, scope, lines, bodies):
     file["functions"] += 1
     if node.returns and all(param.annotation for param in params):
         file["annotated"] += 1
-    record(file, "parameters", len(params), node.lineno, scope)
+    record(file, "parameters", (len(params), node.lineno), scope)
     local_lines = {n for n in range(node.lineno, node.end_lineno + 1) if n in lines}
-    record(file, "length", len(local_lines), node.lineno, scope)
+    record(file, "length", (len(local_lines), node.lineno), scope)
     index_body(file, node, scope, local_lines, bodies)
 
 
@@ -164,6 +165,19 @@ def index_body(file, node, scope, local_lines, bodies):
     if size >= RULES["duplicate"].threshold:
         key = sha256(ast.dump(ast.Module(body=body, type_ignores=[])).encode()).digest()
         bodies[key].append((file, scope, node.lineno, size))
+
+
+def analyze_python(path, source, local, tests):
+    tree = ast.parse(source, filename=path)
+    # Compilation catches out-of-scope return, break and nonlocal statements.
+    # The resulting code object is discarded, never executed.
+    compile(tree, path, "exec", dont_inherit=True)
+    refs = references(path, tree)
+    if test_module(path):
+        if has_cases(tree):
+            tests[path] = refs
+        return
+    return inspect_tree(path, tree, source, local), refs
 
 
 def inspect_tree(path, tree, source, bodies):
@@ -190,4 +204,4 @@ def find_duplicates(bodies):
             continue
         for index, (file, name, line, size) in enumerate(group):
             other, _, other_line, _ = group[0 if index else 1]
-            record(file, "duplicate", size, line, name, "%s:%d" % (other["path"], other_line))
+            record(file, "duplicate", (size, line), name, "%s:%d" % (other["path"], other_line))

@@ -20,12 +20,16 @@ def async_callback(call):
     return any(fn.children[0].type == "async" for fn in callbacks)
 
 
-def javascript_check(file, node):
+def check_executor(file, node):
     if node.type == "new_expression" and text(field(node, "constructor")) == "Promise":
         if async_callback(node):
             note(file, node, "Async Promise executor",
                  "Check rejected awaits. A Promise constructor ignores the executor’s return value.")
+
+
+def javascript_check(file, node):
     if node.type != "call_expression":
+        check_executor(file, node)
         return
     name = text(field(node, "function"))
     if name.endswith(".forEach") and async_callback(node):
@@ -44,7 +48,9 @@ def go_check(file, node):
     if node.type in ("assignment_statement", "short_var_declaration"):
         left = field(node, "left").named_children
         right = field(node, "right").named_children
-        if left and text(left[-1]) == "_" and len(right) == 1 and right[0].type == "call_expression":
+        discarded = left and text(left[-1]) == "_"
+        single_call = len(right) == 1 and right[0].type == "call_expression"
+        if discarded and single_call:
             note(file, node, "Discarded call result",
                  "Check whether the discarded final result is an error. Handle or document it explicitly.")
 

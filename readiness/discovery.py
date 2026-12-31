@@ -72,8 +72,7 @@ def read_source(path):
     return data.decode(encoding).replace("\r\n", "\n").replace("\r", "\n")
 
 
-def project_signals(paths):
-    lower = {path.lower() for path in paths}
+def signal_groups(paths):
     groups = [
         ("Setup manifest", {"pyproject.toml", "requirements.txt", "setup.py",
                             "pipfile", "setup.cfg", "environment.yml"}),
@@ -83,13 +82,22 @@ def project_signals(paths):
                            "contributing.md", "contributing.rst", "contributing", ".github/contributing.md"}),
         ("Agent instructions", {"agents.md", "claude.md", ".github/copilot-instructions.md"}),
     ]
-    groups[0][1].update(path for path in lower if PurePosixPath(path).name in
-                        {"package.json", "go.mod", "go.work", "pyproject.toml", "cargo.toml"})
-    groups[3][1].update(path for path in lower if PurePosixPath(path).name in {"agents.md", "claude.md"})
-    groups[1][1].update(path for path in lower if path.startswith(".github/workflows/")
-                        and path.endswith((".yml", ".yaml")))
+    manifests, workflows, _, agents = (names for _, names in groups)
+    for path in paths:
+        name = path.lower()
+        base = PurePosixPath(name).name
+        if base in {"package.json", "go.mod", "go.work", "pyproject.toml", "cargo.toml"}:
+            manifests.add(name)
+        if base in {"agents.md", "claude.md"}:
+            agents.add(name)
+        if name.startswith(".github/workflows/") and name.endswith((".yml", ".yaml")):
+            workflows.add(name)
+    return groups
+
+
+def project_signals(paths):
     return [dict(label=label, paths=sorted(p for p in paths if p.lower() in candidates))
-            for label, candidates in groups]
+            for label, candidates in signal_groups(paths)]
 
 
 def read_json(path):

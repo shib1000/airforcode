@@ -4,10 +4,23 @@
 
 1. With write access to AIR for Code, open [Scan a public GitHub repository](https://github.com/shib1000/airforcode/actions/workflows/public-scan.yml). Choose **Run workflow** and keep `main` selected.
 2. Enter one repository URL, for example `https://github.com/shib1000/airforcode`. A trailing slash or `.git` is fine. Omit credentials, branch names, query strings and fragments. **Treat every workflow input as public. Never paste a token.**
-3. Choose **Run workflow** to request approval. The title identifies the request number and requester. The owner should confirm the target with the requester before approval and reject unfamiliar requests. For a known target, the owner opens **Review deployments**, selects **public-scan** and chooses **Approve and deploy** or **Reject**. This approval only starts a scan. The workflow never publishes a release or writes to the target.
-4. Once the run finishes, open its **Summary** for AI readiness, human readiness and code structure. Download the artifact under **Artifacts**, unzip it and open `report.html` locally. Keep `report.json` for later comparisons.
+3. Optionally enter `examples` in **exclude_folders** to skip the sample projects. Leave it blank to scan the full repository.
+4. Choose **Run workflow** to request approval. The title identifies the request number and requester. The owner should confirm the target and exclusions with the requester before approval and reject unfamiliar requests. For a known target, the owner opens **Review deployments**, selects **public-scan** and chooses **Approve and deploy** or **Reject**. This approval only starts a scan. The workflow never publishes a release or writes to the target.
+5. Once the run finishes, open its **Summary** for AI readiness, human readiness and code structure. Download the artifact under **Artifacts**, unzip it and open `report.html` locally. Keep `report.json` for later comparisons.
 
 Only `shib1000` can approve scans in this repository, including requests they started. The [public-scan environment](https://github.com/shib1000/airforcode/settings/environments) allows only `main` and disables administrator bypass. No scan worker starts before approval. The job verifies the owner's approval again before fetching any code. To retry, start a **new** workflow request. Re-runs of existing requests are skipped so that old approvals cannot authorize another scan.
+
+## Exclude sample folders
+
+Enter comma-separated names or relative paths such as `examples, packages/web/demo`. A single name matches anywhere in the tree. A path containing a slash is relative to the repository root. Matches are case sensitive and skip files as well as directories with that exact name. The public form accepts letters, digits, spaces, periods, underscores and hyphens. Use the local CLI for glob patterns.
+
+The job applies these filters when it scans the downloaded archive. License and archive size checks still cover the whole repository. Review the exclusions in the run summary, the HTML report title or `scope.exclude` in JSON. Compare scores only across the same scope.
+
+```sh
+./airforcode . --exclude examples --exclude packages/web/demo --json before.json
+# After editing the project, reuse the recorded filters.
+./airforcode . --baseline before.json --baseline-scope --html changes.html
+```
 
 ## Which repositories qualify?
 
@@ -19,7 +32,7 @@ The license must have a GitHub-detected SPDX identifier on the [allowlist](../sc
 
 One Ubuntu worker runs at a time, with a 12-minute job limit and a 3-minute scanner limit. The [scan script](../scripts/public_scan.py) accepts at most 32 MiB of compressed data, 160 MiB of expanded archive data and 20,000 entries. It blocks redirects and unsafe paths and copies only ordinary files into a temporary directory. It skips links and never fetches submodules, installs project dependencies, or runs target code, tests or build commands.
 
-The workflow reads the submitted URL from the GitHub event file and validates it before making target requests. The scanner receives only an isolated home directory and an empty executable search path. [Gitleaks](https://github.com/gitleaks/gitleaks) checks both reports and the summary before publication. A detection or a failed check withholds all three.
+The workflow reads the submitted URL and exclusions from the GitHub event file and validates them before making target requests. The scanner receives only an isolated home directory and an empty executable search path. [Gitleaks](https://github.com/gitleaks/gitleaks) checks both reports and the summary before publication. A detection or a failed check withholds all three.
 
 Only the two reports are uploaded. Treat the run summary and artifacts as public. Reports contain paths, names, line numbers and findings. Artifacts expire after seven days. This retention period does not remove the run summary or logs.
 

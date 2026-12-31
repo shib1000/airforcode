@@ -56,7 +56,7 @@ class PublicScan(unittest.TestCase):
             version.return_value = b"airforcode 0.1.0"
             with patch.object(scan.subprocess, "run") as run, self.assertRaisesRegex(ValueError, "generate"):
                 run.return_value.returncode = 1
-                scan.execute("airforcode", self.folder, self.folder, dict(repo="a/b", commit=COMMIT), "0.1.0")
+                scan.execute("airforcode", self.folder / "repo", dict(repo="a/b", commit=COMMIT), "0.1.0", [])
         for call in (version, run):
             self.assertEqual(call.call_args.kwargs["env"], {"HOME": str(self.folder), "PATH": ""})
             self.assertEqual(call.call_args.kwargs["stderr"], scan.subprocess.DEVNULL)
@@ -98,7 +98,7 @@ class PublicScan(unittest.TestCase):
             self.assertEqual(fetch.call_count, 2)
         with patch.object(scan.subprocess, "check_output", return_value=b"airforcode 0.1.0"):
             with self.assertRaisesRegex(ValueError, "version differs"):
-                scan.execute("airforcode", self.folder, self.folder, {}, "0.2.0")
+                scan.execute("airforcode", self.folder / "repo", {}, "0.2.0", [])
 
     def test_unknown_or_unapproved_license_rejected(self):
         for license_id in (None, "NOASSERTION", "LicenseRef-Custom", "CC-BY-NC-4.0"):
@@ -130,17 +130,24 @@ class PublicScan(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Expanded"):
                 scan.download(dict(repo="example/demo", commit=COMMIT), self.folder / "source")
 
-    def run_fixture(self, code):
+    def test_folder_names_are_literal_and_relative(self):
+        self.assertEqual(scan.exclusions("  "), [])
+        self.assertEqual(scan.exclusions("examples/, ./lib/demo, examples"), ["examples", "lib/demo"])
+        for raw in ("/tmp", "..", "./", "x/../y", "a//b", "**", "a,b,", "--html", "a;echo", "x" * 1025):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                scan.exclusions(raw)
+
+    def run_fixture(self, code, excluded="", extra_files=()):
         binary = Path(release.__file__).resolve().parents[1] / "target/release/airforcode"
         if not binary.is_file():
             self.skipTest("Build the release CLI first with make setup")
         version = release.current_version(binary.parents[2])
         event = self.folder / "event.json"
-        event.write_text(json.dumps({"inputs": {"repository_url": URL}}))
+        event.write_text(json.dumps({"inputs": {"repository_url": URL, "exclude_folders": excluded}}))
         env = dict(GITHUB_EVENT_PATH=str(event), AIR_VERSION=version, AIR_COMMIT="b" * 40, AIR_ARCHIVE_SHA256="c" * 64,
                    GITHUB_SHA="d" * 40, GITHUB_OUTPUT=str(self.folder / "output"),
                    GITHUB_STEP_SUMMARY=str(self.folder / "summary"))
-        data = snapshot([("demo/main.py", code), ("demo/README.md", b"Demo")])
+        data = snapshot([("demo/main.py", code), ("demo/README.md", b"Demo"), *extra_files])
         replies = [json.dumps(META), COMMIT.encode(), b'{"license":{"spdx_id":"MIT"}}', data]
         with patch.dict(os.environ, env), patch.object(scan, "fetch", side_effect=replies) as fetch:
             status = scan.main(binary, self.folder / "result")
@@ -151,12 +158,28 @@ class PublicScan(unittest.TestCase):
         self.assertEqual((self.folder / "output").read_text(), "report_ready=true\n")
         return status, version
 
+    def test_exclude_folders_filters_the_scan_and_records_the_exact_scope(self):
+        extra = [("demo/examples/broken.py", b"def broken("),
+                 ("demo/pkg/sample files/bad.py", b"def broken("),
+                 ("demo/other/sample files/ok.py", b"key = 1")]
+        status, _ = self.run_fixture(b"value = 42", "examples/, pkg/sample files", extra)
+        self.assertEqual(status, 0)
+        result = self.folder / "result"
+        report = json.loads((result / "report.json").read_bytes())
+        self.assertEqual(report["scope"]["exclude"], ["examples", "pkg/sample files"])
+        self.assertEqual({f["path"] for f in report["files"]}, {"main.py", "other/sample files/ok.py"})
+        self.assertIn("Excluding examples, pkg/sample files", report["project"])
+        self.assertIn("pkg/sample files", (self.folder / "summary").read_text(encoding="utf-8"))
+        html = (result / "report.html").read_text(encoding="utf-8")
+        self.assertEqual(json.loads(html.split('id="report">')[1].split("</script>")[0]), report)
+
     def test_scan_matches_html_and_json_with_both_commits(self):
         status, version = self.run_fixture(b"def total(x): return x\nraise Exception('do not run me')\n")
         self.assertEqual(status, 0)
         result = self.folder / "result"
         self.assertEqual(sorted(p.name for p in result.iterdir()), ["report.html", "report.json"])
         report = json.loads((result / "report.json").read_bytes())
+        self.assertEqual(report["scope"]["exclude"], [])
         self.assertEqual(report["scanner"]["version"], version)
         self.assertEqual(report["scanner"]["commit"], "b" * 40)
         self.assertEqual(report["source"]["commit"], COMMIT)

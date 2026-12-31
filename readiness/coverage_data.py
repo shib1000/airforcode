@@ -16,21 +16,25 @@ def counts(total, covered):
     return dict(total=total, covered=covered)
 
 
+def merge_block(blocks, row):
+    match = BLOCK.fullmatch(row.strip())
+    if not match:
+        raise ValueError("Malformed Go coverage block.")
+    path, span, size, hits = match.groups()
+    size = int(size)
+    previous_size, covered = blocks[path].get(span, (size, False))
+    if previous_size != size:
+        raise ValueError("Conflicting Go coverage blocks.")
+    blocks[path][span] = size, covered or int(hits) > 0
+
+
 def go_profile(lines):
     blocks = defaultdict(dict)
     if lines[0].strip() not in ("mode: set", "mode: count", "mode: atomic"):
         raise ValueError("Unknown Go coverage mode.")
     for row in lines[1:]:
-        if not row.strip():
-            continue
-        match = BLOCK.fullmatch(row.strip())
-        if not match:
-            raise ValueError("Malformed Go coverage block.")
-        path, span, n, hits = match.groups()
-        previous = blocks[path].get(span)
-        if previous and previous[0] != int(n):
-            raise ValueError("Conflicting Go coverage blocks.")
-        blocks[path][span] = int(n), bool(int(hits) or (previous and previous[1]))
+        if row.strip():
+            merge_block(blocks, row)
     for path, entries in blocks.items():
         total = sum(n for n, _ in entries.values())
         covered = sum(n for n, hit in entries.values() if hit)
@@ -58,16 +62,18 @@ def read_report(path):
     if not isinstance(data, dict):
         raise ValueError("Expected coverage JSON or a Go coverprofile.")
     try:
-        if "files" in data:
-            for name, item in data["files"].items():
-                summary = item["summary"]
-                yield name, counts(summary["num_statements"], summary["covered_lines"])
-        else:
-            for name, item in data.items():
-                if name != "total":
-                    yield name, istanbul(item)
+        yield from json_counts(data)
     except (KeyError, TypeError, AttributeError):
         raise ValueError(f"Malformed coverage data in {path}") from None
+
+
+def json_counts(data):
+    if "files" in data:
+        for name, item in data["files"].items():
+            summary = item["summary"]
+            yield name, counts(summary["num_statements"], summary["covered_lines"])
+        return
+    yield from ((name, istanbul(item)) for name, item in data.items() if name != "total")
 
 
 def coverage_target(name, root, packages):

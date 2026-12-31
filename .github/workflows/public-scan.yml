@@ -8,6 +8,11 @@ on:
         description: "Public URL only (https://github.com/owner/repo). Never enter credentials or tokens."
         required: true
         type: string
+      exclude_folders:
+        description: "Optional comma-separated names or relative paths, e.g. examples, docs/samples"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   actions: read
