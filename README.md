@@ -18,6 +18,12 @@ From this checkout, point the scanner at a project directory to get all three sc
 ./airforcode /path/to/project --html report.html --json report.json
 ```
 
+To skip sample projects and temporary files, repeat `--exclude` for each folder.
+
+```sh
+./airforcode . --exclude examples --exclude tmp --html report.html --json report.json
+```
+
 Open `report.html` locally. Choose a dimension to see the evidence behind its score, or select a file to see specific lines to review. The scanner reads source files without running the project. It needs no model, API key or target dependencies.
 
 <details>
@@ -33,7 +39,7 @@ For a fresh checkout, use current stable Rust (the locked dependencies require a
 
 ### Scan a public GitHub repository
 
-With write access to this repository, open [Scan a public GitHub repository](https://github.com/shib1000/airforcode/actions/workflows/public-scan.yml), choose **Run workflow** on `main` and paste a URL such as `https://github.com/shib1000/airforcode`. Each request waits for the owner's approval before a Linux worker starts. The job checks the license, then scans one commit without executing the project.
+With write access to this repository, open [Scan a public GitHub repository](https://github.com/shib1000/airforcode/actions/workflows/public-scan.yml), choose **Run workflow** on `main` and paste a URL such as `https://github.com/shib1000/airforcode`. Optionally enter `examples, docs/samples` in the folder field to omit sample code. Each request waits for the owner's approval before a Linux worker starts. The job checks the license, then scans one commit without executing the project.
 
 The run summary shows the scores, AIR version and commit IDs. Download the HTML and JSON reports from **Artifacts** within seven days. [Read the eligibility rules and approval steps](docs/public-scan.md).
 

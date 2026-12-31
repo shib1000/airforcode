@@ -8,6 +8,11 @@ on:
         description: "Public GitHub URL only (https://github.com/owner/repo). Visible in the run title."
         required: true
         type: string
+      exclude_folders:
+        description: "Optional comma-separated names or relative paths, e.g. examples, docs/samples"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   actions: read
@@ -63,6 +68,7 @@ jobs:
         id: audit
         env:
           REPOSITORY_URL: ${{ inputs.repository_url }}
+          EXCLUDE_FOLDERS: ${{ inputs.exclude_folders }}
         run: |
           ulimit -v 3145728
           python3 -I scripts/public_scan.py "$RUNNER_TEMP/airforcode" "$RUNNER_TEMP/air-report"
