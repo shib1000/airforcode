@@ -1,155 +1,14 @@
 //! Repository readiness is additive metadata, independent of structural baselines.
-use crate::model::{File, POLICY};
-use regex::{Regex, RegexBuilder};
-use serde_json::{json, Value};
-use std::{
-    collections::{BTreeMap, BTreeSet},
-    path::Path,
-    sync::LazyLock,
+use crate::{
+    discovery::Guides,
+    model::{readiness_limit, readiness_policy, File, POLICY},
 };
-
-type Hits = BTreeSet<String>;
-static PATTERNS: LazyLock<BTreeMap<String, Regex>> = LazyLock::new(|| {
-    policy()["patterns"]
-        .as_object()
-        .unwrap()
-        .iter()
-        .map(|(key, pattern)| {
-            let re = RegexBuilder::new(pattern.as_str().unwrap())
-                .case_insensitive(true)
-                .build()
-                .unwrap();
-            (key.clone(), re)
-        })
-        .collect()
-});
-
-fn policy() -> &'static Value {
-    &POLICY["readiness"]
-}
-fn limit(key: &str) -> usize {
-    policy()[key].as_u64().unwrap() as usize
-}
-
-fn matches_in(text: &str) -> Hits {
-    let mut found: Hits = PATTERNS
-        .iter()
-        .filter(|(_, re)| re.is_match(text))
-        .map(|(key, _)| key.clone())
-        .collect();
-    if text
-        .split_whitespace()
-        .filter(|word| word.chars().any(char::is_alphanumeric))
-        .take(limit("minGuideWords"))
-        .count()
-        == limit("minGuideWords")
-    {
-        found.insert("words".into());
-    }
-    found
-}
-
-fn contributor_section(text: &str) -> Option<&str> {
-    let start = PATTERNS["contribute"].find(text)?.start();
-    let section = &text[start..];
-    let depth = section
-        .trim_start()
-        .chars()
-        .take_while(|c| *c == '#')
-        .count();
-    let mut end = 0;
-    for line in section.split_inclusive('\n') {
-        let n = line.trim_start().chars().take_while(|c| *c == '#').count();
-        if end > 0 && n > 0 && n <= depth {
-            break;
-        }
-        end += line.len();
-    }
-    Some(&section[..end])
-}
-
-pub fn is_agent(path: &str) -> bool {
-    path == ".github/copilot-instructions.md"
-        || matches!(path.rsplit('/').next(), Some("agents.md" | "claude.md"))
-}
-fn is_readme(path: &str) -> bool {
-    matches!(
-        path,
-        "readme.md" | "readme.rst" | "readme" | ".github/readme.md"
-    )
-}
-fn is_contributor(path: &str) -> bool {
-    matches!(
-        path,
-        "contributing.md" | "contributing.rst" | "contributing" | ".github/contributing.md"
-    )
-}
-pub fn is_guide(path: &str) -> bool {
-    is_readme(path) || is_contributor(path)
-}
-
-#[derive(Default)]
-pub struct Guides {
-    docs: Hits,
-    contributors: Hits,
-    agents: BTreeMap<String, Hits>,
-    count: usize,
-    unreadable: Option<String>,
-}
+use serde_json::{json, Value};
+use std::collections::BTreeMap;
 
 impl Guides {
-    // Read only paths already selected by discovery. Never save text or run commands.
-    pub fn inspect(
-        &mut self,
-        path: &Path,
-        name: &str,
-        read: impl FnOnce(&Path) -> anyhow::Result<String>,
-    ) {
-        let lower = name.to_ascii_lowercase();
-        if !is_guide(&lower) && !is_agent(&lower) {
-            return;
-        }
-        self.count += 1;
-        if self.count > limit("maxGuides") || self.unreadable.is_some() {
-            return;
-        }
-        let Ok(text) = read(path) else {
-            self.unreadable = Some(name.into());
-            return;
-        };
-        let hits = matches_in(&text);
-        if is_agent(&lower) {
-            let scope = if lower == ".github/copilot-instructions.md" {
-                ""
-            } else {
-                crate::links::dir(name)
-            };
-            self.agents.entry(scope.into()).or_default().extend(hits);
-        } else if is_readme(&lower) {
-            self.docs.extend(hits);
-            if let Some(section) = contributor_section(&text) {
-                self.contributors.extend(matches_in(section));
-            }
-        } else {
-            self.contributors.extend(hits);
-        }
-    }
-
-    fn covers(&self, file: &File, key: &str) -> bool {
-        let mut dir = crate::links::dir(&file.path);
-        loop {
-            if self.agents.get(dir).is_some_and(|hits| hits.contains(key)) {
-                return true;
-            }
-            if dir.is_empty() {
-                return false;
-            }
-            dir = crate::links::dir(dir);
-        }
-    }
-
     fn guide_score(&self, id: &str, files: &[File]) -> Measurement {
-        let criteria = policy()["docChecks"][id].as_object().unwrap();
+        let criteria = readiness_policy()["docChecks"][id].as_object().unwrap();
         let mut evidence = vec![];
         let mut total = 0;
         for (key, label) in criteria {
@@ -159,12 +18,7 @@ impl Guides {
                 total += n;
                 evidence.push(format!("{label} · {n}/{} files in scope", files.len()));
             } else {
-                let hits = if id == "documentation" {
-                    &self.docs
-                } else {
-                    &self.contributors
-                };
-                let found = hits.contains(key);
+                let found = self.found(id, key);
                 total += usize::from(found);
                 evidence.push(check_line(label, found));
             }
@@ -207,7 +61,7 @@ fn setup(paths: &[String], signals: &[Value]) -> Measurement {
             )
         })
         .collect();
-    for (label, candidates) in policy()["setupFiles"].as_object().unwrap() {
+    for (label, candidates) in readiness_policy()["setupFiles"].as_object().unwrap() {
         let found = candidates
             .as_array()
             .unwrap()
@@ -227,8 +81,8 @@ fn setup(paths: &[String], signals: &[Value]) -> Measurement {
 }
 
 fn context(files: &[File]) -> Measurement {
-    let lines = limit("maxLines");
-    let imports = limit("maxImports");
+    let lines = readiness_limit("maxLines");
+    let imports = readiness_limit("maxImports");
     let n = files.len();
     let small = files.iter().filter(|f| f.sloc <= lines).count();
     let local = files.iter().filter(|f| f.imports.len() <= imports).count();
@@ -275,7 +129,7 @@ fn tests(files: &[File]) -> Measurement {
 fn profile(audience: &str, values: &BTreeMap<&str, Measurement>) -> Value {
     let mut total = 0;
     let mut dimensions = vec![];
-    for (id, rule) in policy()["dimensions"].as_object().unwrap() {
+    for (id, rule) in readiness_policy()["dimensions"].as_object().unwrap() {
         let weight = rule[audience].as_u64().unwrap() as usize;
         if weight == 0 {
             continue;
@@ -311,7 +165,7 @@ pub fn assess(
 ) -> Value {
     let unavailable = |status: &str, message: &str| {
         let blank = json!({"score":null,"dimensions":[]});
-        json!({"version":policy()["version"],"status":status,"message":message,"ai":blank,"human":blank})
+        json!({"version":readiness_policy()["version"],"status":status,"message":message,"ai":blank,"human":blank})
     };
     if files.is_empty() {
         return unavailable("empty", "No application files could be scored.");
@@ -328,7 +182,7 @@ pub fn assess(
             "Scan a directory to assess project readiness.",
         );
     }
-    let max = limit("maxGuides");
+    let max = readiness_limit("maxGuides");
     if guides.count > max {
         return unavailable(
             "partial",
@@ -358,7 +212,7 @@ pub fn assess(
         ("instructions", guides.guide_score("instructions", files)),
         ("contributing", guides.guide_score("contributing", files)),
     ]);
-    json!({"version":policy()["version"],"status":"complete",
+    json!({"version":readiness_policy()["version"],"status":"complete",
         "ai":profile("ai",&values), "human":profile("human",&values)})
 }
 

@@ -94,13 +94,16 @@ fn read(path: &Path) -> Result<Report> {
     }
     Ok(result)
 }
+fn go_aliases(files: &Files, modules: &Modules) -> BTreeMap<String, String> {
+    files
+        .keys()
+        .filter(|s| s.ends_with(".go"))
+        .filter_map(|path| go_name(path, modules).map(|name| (name, path.clone())))
+        .collect()
+}
+
 pub fn attach(files: &mut Files, root: &Path, modules: &Modules, inputs: &[PathBuf]) -> Result<()> {
-    let mut aliases = BTreeMap::new();
-    for path in files.keys().filter(|s| s.ends_with(".go")) {
-        if let Some(name) = go_name(path, modules) {
-            aliases.insert(name, path.clone());
-        }
-    }
+    let aliases = go_aliases(files, modules);
     for input in inputs {
         let mut matched = false;
         for (name, counts) in

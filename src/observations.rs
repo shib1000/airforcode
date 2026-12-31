@@ -1,7 +1,7 @@
 //! Literal references and review-only cues. Never resolve or call a target function.
 use crate::{
     model::*,
-    syntax::{attr, children, field, line, value},
+    tree::{attr, children, field, line, value},
 };
 use serde_json::json;
 use std::path::Path;
@@ -12,25 +12,21 @@ pub fn test_path(path: &str, lang: Language) -> bool {
         .file_stem()
         .and_then(|s| s.to_str())
         .unwrap_or_default();
-    let under = |names: &[&str]| path.split('/').any(|part| names.contains(&part));
-    match lang {
-        Language::Python => {
-            under(&["tests", "test", "testing"])
-                || stem.starts_with("test_")
-                || stem.ends_with("_test")
-                || matches!(stem, "test" | "tests" | "conftest")
-        }
-        Language::Go => path.ends_with("_test.go"),
-        Language::Rust => {
-            under(&["tests"]) || matches!(stem, "tests" | "test") || stem.ends_with("_test")
-        }
-        _ => {
-            under(&["test", "tests", "__tests__", "spec"])
-                || stem.ends_with(".test")
-                || stem.ends_with(".spec")
-                || matches!(stem, "test" | "spec")
-        }
+    let directories: &[&str] = match lang {
+        Language::Python => &["tests", "test", "testing"],
+        Language::Go => return path.ends_with("_test.go"),
+        Language::Rust => &["tests"],
+        _ => &["test", "tests", "__tests__", "spec"],
+    };
+    path.split('/').any(|part| directories.contains(&part)) || test_name(stem, lang)
+}
+
+fn test_name(stem: &str, lang: Language) -> bool {
+    if lang.web() {
+        return matches!(stem.rsplit('.').next(), Some("test" | "spec"));
     }
+    let python = lang == Language::Python && (stem == "conftest" || stem.starts_with("test_"));
+    python || matches!(stem, "test" | "tests") || stem.ends_with("_test")
 }
 
 fn add(p: &mut Parsed, s: &str, n: Node) {
@@ -40,22 +36,27 @@ fn add(p: &mut Parsed, s: &str, n: Node) {
     }
 }
 
+fn python_module(path: &str, raw: &str) -> Option<String> {
+    if !raw.starts_with('.') {
+        return Some(raw.to_owned());
+    }
+    let mut parts: Vec<_> = path.trim_start_matches("src/").split('/').collect();
+    let up = raw.bytes().take_while(|&c| c == b'.').count();
+    if up >= parts.len() {
+        return None;
+    }
+    parts.truncate(parts.len() - up);
+    let tail = raw.trim_start_matches('.');
+    if !tail.is_empty() {
+        parts.push(tail)
+    }
+    Some(parts.join("."))
+}
+
 fn python_import(n: Node, src: &[u8], p: &mut Parsed) {
     let raw = attr(n, "module_name", src);
-    let module = if raw.starts_with('.') {
-        let mut parts: Vec<_> = p.file.path.trim_start_matches("src/").split('/').collect();
-        let up = raw.bytes().take_while(|&c| c == b'.').count();
-        if up >= parts.len() {
-            return;
-        }
-        parts.truncate(parts.len() - up);
-        let tail = raw.trim_start_matches('.');
-        if !tail.is_empty() {
-            parts.push(tail)
-        }
-        parts.join(".")
-    } else {
-        raw.to_owned()
+    let Some(module) = python_module(&p.file.path, raw) else {
+        return;
     };
     if !raw.trim_matches('.').is_empty() {
         add(p, &module, n)
@@ -124,6 +125,10 @@ fn web_call(n: Node, src: &[u8], p: &mut Parsed, name: &str) {
             add(p, value(*arg, src), n)
         }
     }
+    check_callback(n, p, name, &args);
+}
+
+fn check_callback(n: Node, p: &mut Parsed, name: &str, args: &[Node]) {
     let is_async = args.iter().any(|a| {
         matches!(a.kind(), "arrow_function" | "function_expression")
             && a.child(0).is_some_and(|c| c.kind() == "async")
@@ -159,34 +164,36 @@ fn go_assignment(n: Node, src: &[u8], p: &mut Parsed) {
         }
     }
 }
+fn python_effect(name: &str, first: &str) -> bool {
+    matches!(first, "requests" | "httpx" | "subprocess")
+        || matches!(
+            name,
+            "open"
+                | "input"
+                | "print"
+                | "exec"
+                | "eval"
+                | "os.remove"
+                | "os.unlink"
+                | "os.system"
+                | "os.rename"
+                | "os.replace"
+                | "shutil.rmtree"
+                | "shutil.move"
+                | "socket.socket"
+                | "sqlite3.connect"
+                | "urllib.request.urlopen"
+        )
+        || matches!(
+            name.rsplit('.').next(),
+            Some("write_text" | "write_bytes" | "unlink" | "sendall" | "commit" | "mkdir")
+        )
+}
+
 fn effect(name: &str, lang: Language) -> bool {
     let first = name.split('.').next().unwrap_or("");
     match lang {
-        Language::Python => {
-            matches!(first, "requests" | "httpx" | "subprocess")
-                || matches!(
-                    name,
-                    "open"
-                        | "input"
-                        | "print"
-                        | "exec"
-                        | "eval"
-                        | "os.remove"
-                        | "os.unlink"
-                        | "os.system"
-                        | "os.rename"
-                        | "os.replace"
-                        | "shutil.rmtree"
-                        | "shutil.move"
-                        | "socket.socket"
-                        | "sqlite3.connect"
-                        | "urllib.request.urlopen"
-                )
-                || matches!(
-                    name.rsplit('.').next(),
-                    Some("write_text" | "write_bytes" | "unlink" | "sendall" | "commit" | "mkdir")
-                )
-        }
+        Language::Python => python_effect(name, first),
         Language::Go => {
             matches!(first, "os" | "http" | "sql" | "exec" | "net" | "ioutil")
                 || matches!(
@@ -220,20 +227,51 @@ fn effect(name: &str, lang: Language) -> bool {
         }
     }
 }
-pub fn observe(n: Node, src: &[u8], lang: Language, p: &mut Parsed) {
-    use Language::*;
-    match (lang, n.kind()) {
-        (Python, "function_definition") => p.has_tests |= attr(n, "name", src).starts_with("test"),
-        (Python, "import_statement" | "import_from_statement") => python_import(n, src, p),
-        (Go, "function_declaration") => p.has_tests |= attr(n, "name", src).starts_with("Test"),
-        (Go, "import_spec") => add(p, attr(n, "path", src), n),
-        (Go, "go_statement") => note(
+fn observe_call(n: Node, src: &[u8], lang: Language, p: &mut Parsed) {
+    let name = attr(
+        n,
+        if n.kind() == "new_expression" {
+            "constructor"
+        } else {
+            "function"
+        },
+        src,
+    );
+    if lang.web() {
+        web_call(n, src, p, name)
+    }
+    if effect(name, lang) {
+        let label: String = name
+            .split('(')
+            .next()
+            .unwrap_or("")
+            .chars()
+            .take(100)
+            .collect();
+        p.file.effects.push(json!({"line":line(n),"name":label}));
+    }
+}
+
+fn observe_go(n: Node, src: &[u8], p: &mut Parsed) {
+    match n.kind() {
+        "function_declaration" => p.has_tests |= attr(n, "name", src).starts_with("Test"),
+        "import_spec" => add(p, attr(n, "path", src), n),
+        "go_statement" => note(
             p,
             n,
             "Goroutine lifecycle",
             "Identify who cancels and waits for this goroutine. Test early return and shutdown.",
         ),
-        (Go, "short_var_declaration" | "assignment_statement") => go_assignment(n, src, p),
+        "short_var_declaration" | "assignment_statement" => go_assignment(n, src, p),
+        _ => {}
+    }
+}
+
+pub fn observe(n: Node, src: &[u8], lang: Language, p: &mut Parsed) {
+    use Language::*;
+    match (lang, n.kind()) {
+        (Python, "function_definition") => p.has_tests |= attr(n, "name", src).starts_with("test"),
+        (Python, "import_statement" | "import_from_statement") => python_import(n, src, p),
         (Rust, "use_declaration") => rust_import(n, src, p),
         (Rust, "unsafe_block") => note(
             p,
@@ -245,30 +283,8 @@ pub fn observe(n: Node, src: &[u8], lang: Language, p: &mut Parsed) {
             JavaScript | TypeScript,
             "import_statement" | "export_statement" | "import_require_clause",
         ) => add(p, attr(n, "source", src), n),
-        (_, "call" | "call_expression" | "new_expression") => {
-            let name = attr(
-                n,
-                if n.kind() == "new_expression" {
-                    "constructor"
-                } else {
-                    "function"
-                },
-                src,
-            );
-            if lang.web() {
-                web_call(n, src, p, name)
-            }
-            if effect(name, lang) {
-                let label: String = name
-                    .split('(')
-                    .next()
-                    .unwrap_or("")
-                    .chars()
-                    .take(100)
-                    .collect();
-                p.file.effects.push(json!({"line":line(n),"name":label}));
-            }
-        }
+        (_, "call" | "call_expression" | "new_expression") => observe_call(n, src, lang, p),
+        (Go, _) => observe_go(n, src, p),
         _ => {}
     }
 }

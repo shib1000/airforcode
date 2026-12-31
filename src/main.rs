@@ -1,15 +1,19 @@
 mod coverage;
+mod discovery;
+mod graph;
 mod links;
 mod model;
 mod observations;
 mod readiness;
 mod scan;
 mod syntax;
+mod terminal;
+mod tree;
 
 use anyhow::{ensure, Context, Result};
 use clap::{Parser, ValueEnum};
 use glob::Pattern;
-use model::{Language, POLICY};
+use model::Language;
 use serde_json::Value;
 use std::{
     fs,
@@ -67,136 +71,6 @@ fn html(report: &Value) -> String {
         .replace("<!--STYLE-->", include_str!("../readiness/web/report.css"))
         .replace("<!--SCRIPT-->", include_str!("../readiness/web/report.js"))
         .replace("<!--DATA-->", &report.to_string().replace('<', "\\u003c"))
-}
-fn plain(v: &Value) -> String {
-    v.as_str()
-        .unwrap_or_default()
-        .chars()
-        .map(|c| if c.is_control() { '?' } else { c })
-        .collect()
-}
-fn readiness_summary(assessment: &Value, guide: &Value) {
-    if let Some(message) = assessment.get("message") {
-        println!("AI and human readiness unavailable. {}", plain(message));
-        return;
-    }
-    println!("Each readiness score combines six dimensions. Code structure supplies 25% of each.");
-    for id in ["ai", "human"] {
-        let profile = &assessment[id];
-        println!("\n{}  {}/100", plain(&guide[id]["label"]), profile["score"]);
-        println!("{}", plain(&guide[id]["description"]));
-        let items = profile["dimensions"].as_array().unwrap();
-        for item in items {
-            println!(
-                "  {:<23} {:>5} / 100   weight {:>2}%",
-                plain(&item["label"]),
-                item["score"].to_string(),
-                item["weight"].to_string()
-            );
-        }
-        if let Some(action) = readiness::next_step(items) {
-            println!("  Next step · {}", plain(action));
-        }
-    }
-}
-fn terminal(r: &Value) {
-    let stats = &r["summary"];
-    println!("AIR for Code  /  {}", plain(&r["project"]));
-    if stats["score"].is_null() {
-        println!("Inconclusive. No supported application files were analyzed.")
-    } else {
-        println!(
-            "{} {}/100  |  {} files  |  {} source lines",
-            plain(&r["scoreGuide"]["structure"]["label"]),
-            stats["score"],
-            stats["files"],
-            stats["sloc"]
-        );
-        println!("{}", plain(&r["scoreGuide"]["structure"]["description"]));
-        for (lang, s) in r["languages"].as_object().unwrap() {
-            println!("  {lang}  {} files · {}/100", s["files"], s["score"])
-        }
-        let c = &stats["counts"];
-        println!(
-            "High {}  Guided {}  Routine {}",
-            c["High"], c["Guided"], c["Routine"]
-        );
-        println!(
-            "Test evidence {}/{} files. No tests were executed.",
-            stats["supported"], stats["files"]
-        );
-    }
-    readiness_summary(&r["readiness"], &r["scoreGuide"]);
-    for f in r["files"].as_array().unwrap() {
-        let change = match f.get("change") {
-            Some(c) if c["new"] == true => " (new file)".into(),
-            Some(c) => format!(
-                " ({:+}, previously {})",
-                c["delta"].as_i64().unwrap(),
-                plain(&c["previous"])
-            ),
-            None => String::new(),
-        };
-        println!(
-            "\n{:<8} {:>3}  {}{change}",
-            plain(&f["priority"]),
-            f["score"],
-            plain(&f["path"])
-        );
-        let reasons = f["reasons"].as_array().unwrap();
-        if !reasons.is_empty() {
-            println!(
-                "  {}",
-                reasons.iter().map(plain).collect::<Vec<_>>().join(" · ")
-            )
-        }
-        for note in f["checks"].as_array().unwrap() {
-            println!(
-                "  L{} {} · {}",
-                note["line"],
-                plain(&note["title"]),
-                plain(&note["action"])
-            )
-        }
-        for item in f["findings"].as_array().unwrap() {
-            let rule = &POLICY["rubric"]["rules"][plain(&item["rule"])];
-            println!(
-                "  L{} {}  {} ({} {}, -{})",
-                item["line"],
-                plain(&item["scope"]),
-                plain(&rule["title"]),
-                item["value"],
-                plain(&rule["unit"]),
-                item["points"]
-            );
-            println!(
-                "    {}",
-                plain(item.get("action").unwrap_or(&rule["action"]))
-            );
-            if !item["peer"].is_null() {
-                println!("    Related file: {}", plain(&item["peer"]))
-            }
-        }
-    }
-    if let Some(c) = r.get("comparison") {
-        println!(
-            "\n{} matched, {} added, {} missing, {} regressions",
-            c["matched"],
-            c["added"],
-            c["removed"].as_array().unwrap().len(),
-            c["regressions"].as_array().unwrap().len()
-        );
-        for path in c["regressions"].as_array().unwrap() {
-            println!("  Regression: {}", plain(path))
-        }
-    }
-    for issue in r["issues"].as_array().unwrap() {
-        println!(
-            "Skipped {} — {}",
-            plain(&issue["path"]),
-            plain(&issue["reason"])
-        )
-    }
 }
 fn check_path(path: &Path, ext: &str, cli: &Cli) -> Result<()> {
     ensure!(
@@ -256,6 +130,25 @@ fn status(report: &Value, gate: Option<Gate>) -> u8 {
         None => false,
     })
 }
+fn output(report: &Value, html_path: Option<&Path>, json_path: Option<&Path>) -> Result<()> {
+    if let Some(path) = html_path {
+        write(path, html(report))?;
+    }
+    if let Some(path) = json_path {
+        let body = serde_json::to_string_pretty(report)? + "\n";
+        if path == Path::new("-") {
+            print!("{body}");
+            return Ok(());
+        }
+        write(path, body)?;
+    }
+    terminal::print(report);
+    if let Some(path) = html_path {
+        println!("\nInteractive report: {}", path.display())
+    }
+    Ok(())
+}
+
 fn run(cli: Cli) -> Result<u8> {
     ensure!(
         !matches!(cli.fail_on, Some(Gate::Regression)) || cli.baseline.is_some(),
@@ -281,23 +174,7 @@ fn run(cli: Cli) -> Result<u8> {
     if let Some(name) = cli.project_name {
         report["project"] = Value::String(name);
     }
-    if let Some(path) = &cli.html {
-        write(path, html(&report))?
-    }
-    if let Some(path) = cli.json {
-        let body = serde_json::to_string_pretty(&report)? + "\n";
-        if stdout {
-            print!("{body}")
-        } else {
-            write(&path, body)?
-        }
-    }
-    if !stdout {
-        terminal(&report);
-        if let Some(path) = cli.html {
-            println!("\nInteractive report: {}", path.display())
-        }
-    }
+    output(&report, cli.html.as_deref(), cli.json.as_deref())?;
     Ok(status(&report, cli.fail_on))
 }
 fn main() -> ExitCode {

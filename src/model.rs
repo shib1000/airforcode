@@ -6,6 +6,13 @@ pub static POLICY: LazyLock<Value> = LazyLock::new(|| {
     serde_json::from_str(include_str!("rubric.json")).expect("valid embedded policy")
 });
 
+pub fn readiness_policy() -> &'static Value {
+    &POLICY["readiness"]
+}
+pub fn readiness_limit(key: &str) -> usize {
+    readiness_policy()[key].as_u64().unwrap() as usize
+}
+
 #[derive(
     Debug,
     Clone,
@@ -153,20 +160,29 @@ impl File {
                 .map(|f| f["points"].as_u64().unwrap())
                 .sum(),
         );
+        self.review_reasons();
+        self.priority = if self.score < POLICY["rubric"]["highBelow"].as_u64().unwrap() {
+            "High"
+        } else if self.reasons.is_empty() {
+            "Routine"
+        } else {
+            "Guided"
+        };
+    }
+    fn missing_test_reason(&self) -> &'static str {
+        match self.coverage {
+            Some(_) => "Low or missing statement coverage",
+            None => "No linked test found",
+        }
+    }
+    fn review_reasons(&mut self) {
         let routine = POLICY["rubric"]["routineFrom"].as_u64().unwrap();
         if self.score < routine {
             self.reasons
                 .push(format!("Structural score below {routine}"));
         }
         if !self.supported() {
-            self.reasons.push(
-                if self.coverage.is_some() {
-                    "Low or missing statement coverage"
-                } else {
-                    "No linked test found"
-                }
-                .to_string(),
-            )
+            self.reasons.push(self.missing_test_reason().into());
         }
         if !self.effects.is_empty() {
             self.reasons.push("Possible external effects".into())
@@ -180,13 +196,6 @@ impl File {
         if self.findings.iter().any(|f| f["rule"] == "cycle") {
             self.reasons.push("Import cycle".into())
         }
-        self.priority = if self.score < POLICY["rubric"]["highBelow"].as_u64().unwrap() {
-            "High"
-        } else if self.reasons.is_empty() {
-            "Routine"
-        } else {
-            "Guided"
-        };
     }
 }
 
