@@ -4,6 +4,8 @@
 
 These are fixed reference points for future changes to each project. The sample contains two projects per language. It was selected for recognizability, different layouts and successful parsing within the chosen scope. It cannot establish an industry average or a probability of successful agent edits.
 
+![AI readiness, human readiness and code structure by release. The table below lists all three scores and links to the underlying evidence.](../docs/images/open-source-baselines.svg)
+
 <!-- BEGIN RESULTS -->
 Across 10 releases, the scanner scored **364 files** containing **67,200 source lines**. **70 files** reached high priority.
 

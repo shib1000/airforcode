@@ -1,40 +1,61 @@
 # AIR for Code
 
-**See how ready your codebase is for AI assistants, coding agents and human contributors.**
+**Where would a coding agent or a new contributor need help making a change?**
 
-AIR for Code **0.1.0** is a Rust CLI that measures code structure, AI readiness and human readiness. It checks **Python, JavaScript, TypeScript, Go and Rust** locally and shows the code locations, possible tests and dependencies behind each recommendation.
+AIR for Code **0.1.0** is a Rust CLI that scans **Python, JavaScript, TypeScript, Go and Rust** locally. It scores code structure, AI readiness and human readiness, then points to the files, tests and dependencies worth reviewing.
 
-[Open-source baselines](baselines/README.md) · [Interactive comparison](baselines/index.html) · [Mixed-language report](reports/order-tracker.html) · [Scoring rules](docs/scoring.md) · [Study guide](docs/study.md)
+![AIR for Code scans your repository locally and produces a readiness report.](docs/images/local-scan.png)
+
+[Quick start](#quick-start) · [Reading the scores](#reading-the-scores) · [Open-source baselines](#open-source-baselines) · [Example review](#why-a-file-can-score-100-and-still-need-review) · [Scoring rules](docs/scoring.md) · [Study guide](docs/study.md)
 
 ## Quick start
 
-From this checkout run the following command with a directory or source file.
+From this checkout, point the scanner at a project directory to get all three scores.
 
 ```sh
 ./airforcode /path/to/project --html report.html --json report.json
 ```
 
-For a fresh checkout, use current stable Rust (the locked dependencies require at least 1.90), a C compiler and Make. Run `make setup` or `cargo build --release --locked`. The launcher builds in the scanner directory. `make bundle` creates a standalone `dist/airforcode` for the current platform. You can copy that executable into a directory on your PATH and run `airforcode .` without Cargo or Python.
+Open `report.html` locally. Choose a dimension to see the evidence behind its score, or select a file to see specific lines to review. The scanner reads source files without running the project. It needs no model, API key or target dependencies.
 
-Open the HTML file locally. Select any readiness dimension to see its evidence, weight and recommended action. Select a language, then a file to inspect findings, source locations and proposed checks. **Review context** shows test candidates, effects, imports and dependents. **Open scan** loads a saved JSON report. **Export JSON** saves all languages.
+<details>
+<summary>Preview the interactive report for the order tracker</summary>
+
+![Order tracker report showing 59.8 AI readiness, 57.3 human readiness, 93.7 for structure and one high-priority file.](docs/images/order-tracker-report.png)
+
+Open the [saved HTML report](reports/order-tracker.html) locally to explore it. **Review context** shows test candidates, effects, imports and dependents. **Open scan** loads saved JSON. **Export JSON** saves all languages.
+
+</details>
+
+For a fresh checkout, use current stable Rust (the locked dependencies require at least 1.90), a C compiler and Make. Run `make setup` or `cargo build --release --locked`. The launcher builds in the scanner directory. `make bundle` creates a standalone `dist/airforcode` for the current platform. You can copy that executable into a directory on your PATH and run `airforcode .` without Cargo or Python.
 
 ## Reading the scores
 
-A complete directory scan reports three scores out of 100. Higher scores indicate fewer detected structural problems or stronger evidence of support for a change.
+A complete directory scan reports three scores out of 100. **Code structure accounts for 25% of each readiness score.** The other 75% depends on the support available to the person or agent making the change.
 
 | Score | What it tells you | JSON field |
 |---|---|---|
-| **AI readiness** | How well the repository guides an agent through an edit. Checks include the reach of agent instructions, verification commands and how much code the agent needs to follow. | `readiness.ai.score` |
-| **Human readiness** | How well the repository helps a new contributor get started, run tests and submit a change for review. It gives documentation extra weight. | `readiness.human.score` |
-| **Code Structure Score** | How simple the code is to follow. Each file starts at 100 and loses points for structural findings such as nested logic, repeated functions and import cycles. The score averages all scored files equally. | `summary.score` |
+| **AI readiness** | Can an agent find the relevant code, follow editing instructions and verify its work? | `readiness.ai.score` |
+| **Human readiness** | Can a contributor set up the project, run tests and submit a change for review? | `readiness.human.score` |
+| **Code Structure Score** | How easy is the code to follow? Each file starts at 100 and loses points for problems such as nested logic, duplication and import cycles. All scored files count equally. | `summary.score` |
 
-**Code structure supplies 25% of each readiness score.** Both also use testability, documentation, context efficiency and development setup. Agent instructions supply up to 15 points for AI readiness. Contributor guidance supplies up to 15 points for human readiness. An improved guide can raise readiness while code structure stays the same.
+### What changes when you add a guide?
 
-Choose **Compare scores** in a report to see how each dimension contributed to the [weighted totals](docs/scoring.md#project-readiness). CLI language and exclusion options define the scan. The HTML language filter updates the displayed Code Structure Score and file breakdown. Both readiness scores stay fixed for the full scan. Single-file, empty or incomplete scans leave those two scores unavailable.
+We scanned the same seven files in the [order tracker](examples/order-tracker) three times. Adding editing rules and verification commands to `AGENTS.md` raised AI readiness from **59.8 to 74.8**. Adding a review process and test instructions to `CONTRIBUTING.md` raised human readiness from **57.3 to 72.3**.
+
+![Adding AGENTS.md raised AI readiness from 59.8 to 74.8. Adding CONTRIBUTING.md then raised human readiness from 57.3 to 72.3. Code structure stayed at 93.7.](docs/images/guide-impact.svg)
+
+Code structure stayed at **93.7**. Each guide earned all 15 points available for its audience in this example. [Reproduce the three scans](docs/scoring.md#reproduce-the-three-scans) or [compare the weights](docs/scoring.md#project-readiness) to see why the scores differ.
+
+Choose **Compare scores** in a report to inspect each contribution. CLI filters set the scan scope. Filtering by language in the report updates the displayed structure score and file list. Both readiness scores stay fixed for the full scan. Single-file, empty or incomplete scans leave those two scores unavailable.
 
 ## Open-source baselines
 
-The [baseline explorer](baselines/index.html) contains ten pinned releases, two for each language. Sort by AI readiness, human readiness or Code Structure Score. The [guide](baselines/README.md) links to source commits, complete JSON reports and the scope used for each project. Open HTML files in a browser after downloading the project. GitHub's file view shows HTML source.
+The ten pinned releases include two projects per language. Redux and Gin both score at least 94 for structure and less than 73 for AI readiness.
+
+![Three scores for ten pinned releases across five languages. Redux scores 70.2 for AI, 85.4 for humans and 94.9 for structure. Gin scores 72.5, 80.4 and 94.0 respectively.](docs/images/open-source-baselines.svg)
+
+Use the [baseline guide](baselines/README.md) for the numbers, source commits and scan scope. Open the [interactive comparison](baselines/index.html) locally to sort by any score. Each baseline describes a specific release and set of files.
 
 Compare a local checkout of the same project with a saved release. This example reuses the language and exclusion filters recorded for Gin.
 
@@ -53,7 +74,7 @@ Compare a local checkout of the same project with a saved release. This example 
 | Go | .go | Methods, grouped parameters, goroutines, discarded call results and package cycles under go.mod |
 | Rust | .rs | Functions and closures, match arms, unsafe blocks, inline tests and local use paths |
 
-The scanner parses source without executing target modules, builds, scripts or test commands. It needs no model, API key or project dependencies for analysis. Test execution is a separate verification step. Reports include paths, names, line numbers and diagnostics. Review these details before sharing.
+Run the project's tests separately to verify behavior. Reports include paths, names, line numbers and diagnostics. Review these details before sharing.
 
 ## Try the examples
 
@@ -64,7 +85,13 @@ The scanner parses source without executing target modules, builds, scripts or t
 ./airforcode examples/parcel-service --html python.html
 ```
 
-The [order tracker](reports/order-tracker.html) scores **59.8 for AI readiness** and **57.3 for human readiness**. The seven files average **93.7 for structure**. Four have test evidence and neither agent instructions nor contributor guidance was detected. Its TypeScript pricing function needs high-priority review. The Go worker scores 100 for structure but starts a goroutine, discards a call result and has no exercised statements in the supplied profile. Those signals warrant guided review. Visit the JavaScript filter to see how an async callback passed to forEach can return before the work completes.
+### Why a file can score 100 and still need review
+
+The [Go worker](examples/order-tracker/api/worker.go#L5-L8) is short and has no structural deductions. The [order tracker report](reports/order-tracker.html) still recommends **Guided** review. Two lines raise questions about error handling and shutdown, and the supplied profile shows no coverage for either statement.
+
+![Line 6 discards the error from json.Marshal. Line 7 launches a goroutine to send the result. The supplied Go coverage profile covers zero of two statements.](docs/images/worker-review.svg)
+
+Select **TypeScript** to inspect the high-priority pricing function or **JavaScript** to see why an async callback passed to `forEach` can let the caller return before the work completes.
 
 The [Python example](reports/parcel-service.html) has a Code Structure Score of 89/100. Two of eight files need high-priority review. Changing `<=` to `<` at the weight limit in [carrier selection](examples/parcel-service/parcel/routing.py) leaves the structural score unchanged but breaks an existing test.
 

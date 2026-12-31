@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" role="img" aria-labelledby="title desc" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-variant-numeric="tabular-nums">
+  <title id="title">How the two readiness scores are weighted</title>
+  <desc id="desc">The same three weights apply to structure (25%), testability (20%) and development setup (10%). AI readiness gives 15% to agent instructions, human readiness gives 15% to contributor guidance, and the two scores weigh documentation and context differently.</desc>
+  <rect x="0" y="0" width="1000" height="520" rx="24" fill="#f7f8ff"/>
+  <text x="40" y="55" fill="#171a3d" font-size="33" font-weight="720" text-anchor="start" letter-spacing="-0.9">How the scores are weighted</text>
+  <text x="960" y="52" fill="#525b77" font-size="16" font-weight="600" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="1.6">100 POINTS EACH</text>
+  <line x1="40" y1="81" x2="960" y2="81" stroke="#dce0ef" stroke-width="1"/>
+  <circle cx="52" cy="115" r="8" fill="#6541df"/>
+  <text x="72" y="123" fill="#6541df" font-size="22" font-weight="650" text-anchor="start">AI readiness</text>
+  <path d="M744 105l10 10 -10 10 -10 -10Z" stroke="none" stroke-width="0" fill="#087c68" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="765" y="123" fill="#087c68" font-size="22" font-weight="650" text-anchor="start">Human readiness</text>
+  <text x="500" y="122" fill="#525b77" font-size="18" font-weight="500" text-anchor="middle">Dimension</text>
+  <g aria-label="Code structure · AI 25% · Human 25%">
+  <text x="500" y="173" fill="#171a3d" font-size="20" font-weight="670" text-anchor="middle">Code structure</text>
+  <rect x="123" y="159" width="249" height="14" rx="7" fill="#e7e4f8"/>
+  <rect x="122.99999999999997" y="159" width="249.00000000000003" height="14" rx="7" fill="#6541df"/>
+  <rect x="628" y="159" width="249" height="14" rx="7" fill="#deeeeb"/>
+  <rect x="628" y="159" width="249.00000000000003" height="14" rx="7" fill="#087c68"/>
+  <text x="100" y="173" fill="#6541df" font-size="21" font-weight="640" text-anchor="end">25%</text>
+  <text x="900" y="173" fill="#087c68" font-size="21" font-weight="640" text-anchor="start">25%</text>
+  </g>
+  <g aria-label="Testability · AI 20% · Human 20%">
+  <text x="500" y="222" fill="#171a3d" font-size="20" font-weight="520" text-anchor="middle">Testability</text>
+  <rect x="123" y="208" width="249" height="14" rx="7" fill="#e7e4f8"/>
+  <rect x="172.79999999999998" y="208" width="199.20000000000002" height="14" rx="7" fill="#6541df"/>
+  <rect x="628" y="208" width="249" height="14" rx="7" fill="#deeeeb"/>
+  <rect x="628" y="208" width="199.20000000000002" height="14" rx="7" fill="#087c68"/>
+  <text x="100" y="222" fill="#6541df" font-size="21" font-weight="640" text-anchor="end">20%</text>
+  <text x="900" y="222" fill="#087c68" font-size="21" font-weight="640" text-anchor="start">20%</text>
+  </g>
+  <g aria-label="Development setup · AI 10% · Human 10%">
+  <text x="500" y="271" fill="#171a3d" font-size="20" font-weight="520" text-anchor="middle">Development setup</text>
+  <rect x="123" y="257" width="249" height="14" rx="7" fill="#e7e4f8"/>
+  <rect x="272.4" y="257" width="99.60000000000001" height="14" rx="7" fill="#6541df"/>
+  <rect x="628" y="257" width="249" height="14" rx="7" fill="#deeeeb"/>
+  <rect x="628" y="257" width="99.60000000000001" height="14" rx="7" fill="#087c68"/>
+  <text x="100" y="271" fill="#6541df" font-size="21" font-weight="640" text-anchor="end">10%</text>
+  <text x="900" y="271" fill="#087c68" font-size="21" font-weight="640" text-anchor="start">10%</text>
+  </g>
+  <g aria-label="Documentation · AI 15% · Human 20%">
+  <text x="500" y="320" fill="#171a3d" font-size="20" font-weight="520" text-anchor="middle">Documentation</text>
+  <rect x="123" y="306" width="249" height="14" rx="7" fill="#e7e4f8"/>
+  <rect x="222.6" y="306" width="149.4" height="14" rx="7" fill="#6541df"/>
+  <rect x="628" y="306" width="249" height="14" rx="7" fill="#deeeeb"/>
+  <rect x="628" y="306" width="199.20000000000002" height="14" rx="7" fill="#087c68"/>
+  <text x="100" y="320" fill="#6541df" font-size="21" font-weight="640" text-anchor="end">15%</text>
+  <text x="900" y="320" fill="#087c68" font-size="21" font-weight="640" text-anchor="start">20%</text>
+  </g>
+  <g aria-label="Context efficiency · AI 15% · Human 10%">
+  <text x="500" y="369" fill="#171a3d" font-size="20" font-weight="520" text-anchor="middle">Context efficiency</text>
+  <rect x="123" y="355" width="249" height="14" rx="7" fill="#e7e4f8"/>
+  <rect x="222.6" y="355" width="149.4" height="14" rx="7" fill="#6541df"/>
+  <rect x="628" y="355" width="249" height="14" rx="7" fill="#deeeeb"/>
+  <rect x="628" y="355" width="99.60000000000001" height="14" rx="7" fill="#087c68"/>
+  <text x="100" y="369" fill="#6541df" font-size="21" font-weight="640" text-anchor="end">15%</text>
+  <text x="900" y="369" fill="#087c68" font-size="21" font-weight="640" text-anchor="start">10%</text>
+  </g>
+  <g aria-label="Agent instructions · AI 15% · Human 0%">
+  <text x="500" y="418" fill="#171a3d" font-size="19" font-weight="520" text-anchor="middle">Agent instructions</text>
+  <rect x="123" y="404" width="249" height="14" rx="7" fill="#e7e4f8"/>
+  <rect x="222.6" y="404" width="149.4" height="14" rx="7" fill="#6541df"/>
+  <text x="100" y="418" fill="#6541df" font-size="21" font-weight="640" text-anchor="end">15%</text>
+  <text x="900" y="418" fill="#525b77" font-size="21" font-weight="640" text-anchor="start">—</text>
+  </g>
+  <g aria-label="Contributor guidance · AI 0% · Human 15%">
+  <text x="500" y="467" fill="#171a3d" font-size="19" font-weight="520" text-anchor="middle">Contributor guidance</text>
+  <rect x="628" y="453" width="249" height="14" rx="7" fill="#deeeeb"/>
+  <rect x="628" y="453" width="149.4" height="14" rx="7" fill="#087c68"/>
+  <text x="100" y="467" fill="#525b77" font-size="21" font-weight="640" text-anchor="end">—</text>
+  <text x="900" y="467" fill="#087c68" font-size="21" font-weight="640" text-anchor="start">15%</text>
+  </g>
+</svg>

@@ -12,6 +12,8 @@ The **Code Structure Score** (`summary.score`) averages individual file scores. 
 
 AIR for Code 0.1.0 generates a pair of experimental readiness scores for a complete directory scan. Each uses six dimensions. The weights reflect design choices that have yet to be calibrated against real tasks. They describe observable project features. They cannot predict how well a person or agent will perform.
 
+![Both scores give 25% to code structure, 20% to testability and 10% to setup. AI gives more weight to context, humans to documentation, and each has a separate 15% guidance dimension.](images/score-weights.svg)
+
 | Dimension | AI weight | Human weight | How the dimension earns points |
 |---|---:|---:|---|
 | Code structure | 25% | 25% | The full-scan Code Structure Score. Each scored file has the same weight. |
@@ -29,6 +31,39 @@ Each dimension is out of 100. Round ratios to the nearest tenth, with half point
 In the [order tracker report](../reports/order-tracker.html), the seven scored files average **93.7 for code structure**. That supplies 23.425 points to each readiness score. Four files have test evidence, setup earns one of four checks, and the scanner finds no qualifying agent or contributor guidance. The result is **59.8 for AI readiness** and **57.3 for human readiness**.
 
 Documentation scores 50 and context efficiency scores 100. AI readiness moves five percentage points of weight from documentation to context efficiency compared with human readiness. That explains the difference of 2.5 points, even though both guidance dimensions scored zero. Select **Compare scores** to see each contribution for your own scan.
+
+### Reproduce the three scans
+
+The same seven source files and the same Go coverage profile produced these results. The only changes were two short guides in the root of a temporary copy of the project.
+
+![AI readiness rises from 59.8 to 74.8 with AGENTS.md. Human readiness rises from 57.3 to 72.3 with CONTRIBUTING.md. Structure stays at 93.7.](images/guide-impact.svg)
+
+From the AIR for Code repository root, run the following commands in a shell. Each scan prints the three scores and a breakdown by dimension.
+
+```sh
+(
+  set -e
+  demo=$(mktemp -d)
+  cp -R examples/order-tracker "$demo/"
+  project="$demo/order-tracker"
+  profile=reports/order-tracker-go.coverprofile
+  ./airforcode "$project" --coverage "$profile"
+
+  cat > "$project/AGENTS.md" <<'GUIDE'
+Run `npm test`, `python3 -m unittest discover -s tools` and `(cd api && go test ./...)`.
+Do not change the public API without a migration plan. Match the existing style and run gofmt on Go files.
+GUIDE
+  ./airforcode "$project" --coverage "$profile"
+
+  cat > "$project/CONTRIBUTING.md" <<'GUIDE'
+Open a pull request with a failing test and a short explanation of the fix.
+Follow the existing style, run `npm test` and use `go test ./...` from the api directory before review.
+GUIDE
+  ./airforcode "$project" --coverage "$profile"
+)
+```
+
+Each guide meets all four checks for its audience. The agent instructions apply to every scored file, so the second scan earns the full 15 AI points. The third earns all 15 contributor guidance points. The scanner checks for evidence in the text. It cannot tell whether the commands work or whether a contributor finds the guide helpful.
 
 ### Scope and limitations
 
