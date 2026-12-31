@@ -1,11 +1,11 @@
 name: Scan a public GitHub repository
-run-name: Public scan · ${{ inputs.repository_url }}
+run-name: Public scan · request ${{ github.run_number }} · ${{ github.actor }}
 
 on:
   workflow_dispatch:
     inputs:
       repository_url:
-        description: "Public GitHub URL only (https://github.com/owner/repo). Visible in the run title."
+        description: "Public URL only (https://github.com/owner/repo). Never enter credentials or tokens."
         required: true
         type: string
 
@@ -47,7 +47,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: scripts
 
-      - name: Install the pinned AIR Linux release
+      - name: Download the pinned AIR Linux release
         env:
           GH_TOKEN: ${{ github.token }}
         working-directory: ${{ runner.temp }}
@@ -56,19 +56,25 @@ jobs:
           test "$(gh api "repos/shib1000/airforcode/commits/v$AIR_VERSION" --jq .sha)" = "$AIR_COMMIT"
           gh release download "v$AIR_VERSION" --repo shib1000/airforcode --pattern "$archive"
           echo "$AIR_ARCHIVE_SHA256  $archive" | sha256sum --check --strict
-          tar -xzf "$archive" airforcode
-          ./airforcode --version
 
       - name: Check eligibility and scan one public snapshot
         id: audit
-        env:
-          REPOSITORY_URL: ${{ inputs.repository_url }}
         run: |
           ulimit -v 3145728
-          python3 -I scripts/public_scan.py "$RUNNER_TEMP/airforcode" "$RUNNER_TEMP/air-report"
+          tar -xzf "$RUNNER_TEMP/airforcode-v$AIR_VERSION-linux-x86_64.tar.gz" -C "$RUNNER_TEMP" airforcode
+          GITHUB_STEP_SUMMARY="$RUNNER_TEMP/scan-summary.md" \
+            python3 -I scripts/public_scan.py "$RUNNER_TEMP/airforcode" "$RUNNER_TEMP/air-report"
+
+      - name: Check the summary and reports for credentials
+        id: safe_reports
+        if: "!cancelled() && steps.audit.outputs.report_ready == 'true'"
+        run: |
+          bash scripts/check-secrets.sh "$RUNNER_TEMP/scan-summary.md" \
+            "$RUNNER_TEMP/air-report/report.html" "$RUNNER_TEMP/air-report/report.json"
+          cat "$RUNNER_TEMP/scan-summary.md" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Retain only the reports for seven days
-        if: "!cancelled() && steps.audit.outputs.report_ready == 'true'"
+        if: "!cancelled() && steps.safe_reports.outcome == 'success'"
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: airforcode-v${{ env.AIR_VERSION }}-scan-${{ github.run_id }}

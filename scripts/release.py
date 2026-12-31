@@ -1,5 +1,7 @@
 """Prepare a 0.x release candidate. Publishing is confined to the protected job."""
 import argparse
+import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -81,20 +83,25 @@ def package(binary, version):
     output = Path("target/packages")
     output.mkdir(parents=True, exist_ok=True)
     files = [binary, Path("LICENSE")]
-    if target.startswith("windows"):
-        with zipfile.ZipFile(output / (name + ".zip"), "w", zipfile.ZIP_DEFLATED) as archive:
+    windows = target.startswith("windows")
+    path_out = output / (name + (".zip" if windows else ".tar.gz"))
+    if windows:
+        with zipfile.ZipFile(path_out, "x", zipfile.ZIP_DEFLATED) as archive:
             for path in files:
                 archive.write(path, path.name)
     else:
-        with tarfile.open(output / (name + ".tar.gz"), "w:gz") as archive:
+        with tarfile.open(path_out, "x:gz") as archive:
             for path in files:
                 archive.add(path, arcname=path.name)
+    return path_out
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("plan").add_argument("requested")
+    plan = commands.add_parser("plan").add_mutually_exclusive_group(required=True)
+    plan.add_argument("requested", nargs="?")
+    plan.add_argument("--from-event", action="store_true")
     commands.add_parser("stamp").add_argument("version")
     build = commands.add_parser("package")
     build.add_argument("version")
@@ -102,11 +109,15 @@ def main():
     args = parser.parse_args()
     if args.command == "plan":
         tags = subprocess.check_output(["git", "tag", "--list", "v0.*"], text=True)
-        print(select_version(current_version(Path.cwd()), tags.splitlines(), args.requested))
+        requested = args.requested
+        if args.from_event:
+            event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())
+            requested = event["inputs"]["version"]
+        print(select_version(current_version(Path.cwd()), tags.splitlines(), requested))
     elif args.command == "stamp":
         stamp(Path.cwd(), args.version)
     else:
-        package(args.binary, args.version)
+        print(package(args.binary, args.version).as_posix())
 
 
 if __name__ == "__main__":

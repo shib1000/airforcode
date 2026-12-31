@@ -1,6 +1,10 @@
 """Exercise release planning and version changes without a GitHub token."""
+import json
+import os
 from pathlib import Path
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -33,6 +37,21 @@ class ReleaseVersion(unittest.TestCase):
             path = self.root / name
             path.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(repo / name, path)
+
+    def test_manual_version_input_is_validated_before_display(self):
+        event = self.root / "event.json"
+        subprocess.run(["git", "init", "--quiet"], cwd=self.root, check=True)
+        command = [sys.executable, "-B", release.__file__, "plan", "--from-event"]
+        for value in ("minor", "--private-input-marker"):
+            event.write_text(json.dumps({"inputs": {"version": value}}))
+            result = subprocess.run(command, env={**os.environ, "GITHUB_EVENT_PATH": str(event)},
+                                    cwd=self.root, text=True, capture_output=True)
+            if value == "minor":
+                self.assertEqual(result.returncode, 0)
+                release.parts(result.stdout.strip())
+            else:
+                self.assertNotEqual(result.returncode, 0)
+                self.assertNotIn(value, result.stdout + result.stderr)
 
     def test_stamp_matches_sources_and_preserves_lockfile_dependencies(self):
         current = release.current_version(self.root)

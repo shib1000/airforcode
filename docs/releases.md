@@ -15,18 +15,20 @@ With the original source version and no tags, `auto` selects `v0.1.0`. The next 
 ## Preview or publish
 
 1. Leave **Stop after approved tests** checked for a preview. Clear it to request a release. Start the workflow.
-2. **Approve testing.** Review the input and source commit. In **Review deployments**, select **release-tests** and choose **Approve and deploy** to start the release builds and checks. Rejecting here avoids the release workload. This approval grants no permission to publish.
+2. **Approve testing.** Check the request number, requester, intended version and source commit. The title omits the raw input. Only enter public version information. In **Review deployments**, select **release-tests** and choose **Approve and deploy** to start the release builds and checks. Rejecting here avoids the release workload. This approval grants no permission to publish.
 3. **Review the results.** Check the resolved version, test results and checksums in the run summary. Download the combined `release-v0.x.y` artifact with all four archives and `SHA256SUMS`. Previews finish here. Artifacts are available for seven days.
 4. **Approve publication.** Only after every check passes, a release request presents a second **Review deployments** prompt. Select **release** and choose **Approve and deploy** or **Reject**.
 5. The publishing job verifies both owner approvals, the selected commit on `main`, tag availability and the checksums of the reviewed artifact. A version bump updates the Rust manifest and lockfile, the Python reference and version text in the docs. The job pushes any version commit and its tag together, then creates a [GitHub Release](https://github.com/shib1000/airforcode/releases) with the reviewed archives and generated notes.
 
 If `main` changes while approval is pending or the artifacts expire, start a new run. If publication fails after the tag was pushed, check the tag, draft release and attached files before completing the release manually. Keep the original tag and use only the verified files from that run.
 
-Both [environments](https://github.com/shib1000/airforcode/settings/environments) restrict deployments to `main` with the owner as required reviewer and administrator bypass disabled. The owner can approve a run they started. Only the publishing job has repository write permission. The workflow does not publish to a package registry.
+Both [environments](https://github.com/shib1000/airforcode/settings/environments) restrict deployments to `main` with the owner as required reviewer and administrator bypass disabled. The owner can approve a run they started. Only the publishing job has repository write permission. Checkout discards its credentials. The push uses a GitHub CLI credential helper scoped to that one Git command, separate from version preparation. The workflow does not publish to a package registry.
 
 ## What the first approval runs
 
-The [CI checks](../.github/workflows/checks.yml) build the requested version. Each of the four runners unpacks its archive into a fresh temporary folder, checks the license and executable, and runs the installed CLI with only that directory on its search path. It checks the version and scans both example projects, including the supplied Go coverage profile for the order tracker.
+The [CI checks](../.github/workflows/checks.yml) first run a checksum-pinned [Gitleaks](https://github.com/gitleaks/gitleaks) scan of the checkout on Linux. A match or scanner error stops tests and packaging without printing findings. This check also runs for ordinary CI. The Linux readiness reports must pass a separate check before display or upload. Pattern detection can miss secrets. Keep credentials out of commits, test output, workflow inputs and artifacts.
+
+After the checkout passes, CI builds the requested version. Each of the four runners unpacks its archive into a fresh temporary folder, checks the license and executable, and runs the installed CLI with only that directory on its search path. It checks the version and scans both example projects, including the supplied Go coverage profile for the order tracker.
 
 Linux also downloads the [ten pinned source archives](../baselines/projects.json) once, verifies each SHA-256 digest and scans the sources without executing upstream code. For each project, the [acceptance test](../scripts/acceptance.py) compares the full scan with the saved report, including all three scores, findings and review priorities. It checks the requested version separately and ignores the capture time and archive metadata. It also verifies the offline HTML viewer and checks that the embedded data matches the JSON file. A mismatch stops the workflow before publication approval.
 

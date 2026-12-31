@@ -39,6 +39,29 @@ class PublicScan(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.folder = Path(tmp.name)
 
+    def test_invalid_dispatch_never_fetches_or_echoes_credentials(self):
+        value = "private-input-marker"
+        event = self.folder / "event.json"
+        event.write_text(json.dumps({"inputs": {"repository_url": URL + "?token=" + value}}))
+        with patch.dict(os.environ, GITHUB_EVENT_PATH=str(event)), patch.object(scan, "fetch") as fetch:
+            with self.assertRaises(ValueError) as caught:
+                scan.main(self.folder / "scanner", self.folder / "output")
+        fetch.assert_not_called()
+        self.assertNotIn(value, str(caught.exception))
+        self.assertFalse((self.folder / "output").exists())
+
+    def test_scanner_gets_no_runner_credentials_or_input_files(self):
+        env = dict(GH_TOKEN="private-marker", GITHUB_TOKEN="another-marker", GITHUB_EVENT_PATH="event")
+        with patch.dict(os.environ, env), patch.object(scan.subprocess, "check_output") as version:
+            version.return_value = b"airforcode 0.1.0"
+            with patch.object(scan.subprocess, "run") as run, self.assertRaisesRegex(ValueError, "generate"):
+                run.return_value.returncode = 1
+                scan.execute("airforcode", self.folder, self.folder, dict(repo="a/b", commit=COMMIT), "0.1.0")
+        for call in (version, run):
+            self.assertEqual(call.call_args.kwargs["env"], {"HOME": str(self.folder), "PATH": ""})
+            self.assertEqual(call.call_args.kwargs["stderr"], scan.subprocess.DEVNULL)
+        self.assertEqual(run.call_args.kwargs["stdout"], scan.subprocess.DEVNULL)
+
     def test_only_github_root_urls(self):
         for suffix in ("", "/", ".git", ".git/"):
             self.assertEqual(scan.repository(URL + suffix), "example/demo")
@@ -112,7 +135,9 @@ class PublicScan(unittest.TestCase):
         if not binary.is_file():
             self.skipTest("Build the release CLI first with make setup")
         version = release.current_version(binary.parents[2])
-        env = dict(REPOSITORY_URL=URL, AIR_VERSION=version, AIR_COMMIT="b" * 40, AIR_ARCHIVE_SHA256="c" * 64,
+        event = self.folder / "event.json"
+        event.write_text(json.dumps({"inputs": {"repository_url": URL}}))
+        env = dict(GITHUB_EVENT_PATH=str(event), AIR_VERSION=version, AIR_COMMIT="b" * 40, AIR_ARCHIVE_SHA256="c" * 64,
                    GITHUB_SHA="d" * 40, GITHUB_OUTPUT=str(self.folder / "output"),
                    GITHUB_STEP_SUMMARY=str(self.folder / "summary"))
         data = snapshot([("demo/main.py", code), ("demo/README.md", b"Demo")])

@@ -3,8 +3,8 @@
 ## Request a report
 
 1. With write access to AIR for Code, open [Scan a public GitHub repository](https://github.com/shib1000/airforcode/actions/workflows/public-scan.yml). Choose **Run workflow** and keep `main` selected.
-2. Enter one repository URL, for example `https://github.com/shib1000/airforcode`. A trailing slash or `.git` is fine. Omit credentials, branch names, query strings and fragments. **The input is visible in the public run title even if validation fails.**
-3. Choose **Run workflow** to request approval. The owner checks the target in the title, opens **Review deployments**, selects **public-scan** and chooses **Approve and deploy** or **Reject**. This approval only starts a scan. The workflow never publishes a release or writes to the target.
+2. Enter one repository URL, for example `https://github.com/shib1000/airforcode`. A trailing slash or `.git` is fine. Omit credentials, branch names, query strings and fragments. **Treat every workflow input as public. Never paste a token.**
+3. Choose **Run workflow** to request approval. The title identifies the request number and requester. The owner should confirm the target with the requester before approval and reject unfamiliar requests. For a known target, the owner opens **Review deployments**, selects **public-scan** and chooses **Approve and deploy** or **Reject**. This approval only starts a scan. The workflow never publishes a release or writes to the target.
 4. Once the run finishes, open its **Summary** for AI readiness, human readiness and code structure. Download the artifact under **Artifacts**, unzip it and open `report.html` locally. Keep `report.json` for later comparisons.
 
 Only `shib1000` can approve scans in this repository, including requests they started. The [public-scan environment](https://github.com/shib1000/airforcode/settings/environments) allows only `main` and disables administrator bypass. No scan worker starts before approval. The job verifies the owner's approval again before fetching any code. To retry, start a **new** workflow request. Re-runs of existing requests are skipped so that old approvals cannot authorize another scan.
@@ -18,6 +18,8 @@ The license must have a GitHub-detected SPDX identifier on the [allowlist](../sc
 ## What runs and what is retained?
 
 One Ubuntu worker runs at a time, with a 12-minute job limit and a 3-minute scanner limit. The [scan script](../scripts/public_scan.py) accepts at most 32 MiB of compressed data, 160 MiB of expanded archive data and 20,000 entries. It blocks redirects and unsafe paths and copies only ordinary files into a temporary directory. It skips links and never fetches submodules, installs project dependencies, or runs target code, tests or build commands.
+
+The workflow reads the submitted URL from the GitHub event file and validates it before making target requests. The scanner receives only an isolated home directory and an empty executable search path. [Gitleaks](https://github.com/gitleaks/gitleaks) checks both reports and the summary before publication. A detection or a failed check withholds all three.
 
 Only the two reports are uploaded. Treat the run summary and artifacts as public. Reports contain paths, names, line numbers and findings. Artifacts expire after seven days. This retention period does not remove the run summary or logs.
 

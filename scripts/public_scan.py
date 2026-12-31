@@ -133,7 +133,8 @@ def download(source, target):
 
 def execute(binary, work, target, source, version):
     env = {"HOME": str(work), "PATH": ""}
-    actual = subprocess.check_output([binary, "--version"], env=env, cwd=work, timeout=10).decode().strip()
+    actual = subprocess.check_output([binary, "--version"], env=env, cwd=work, timeout=10,
+                                     stderr=subprocess.DEVNULL).decode().strip()
     if actual != f"airforcode {version}":
         raise ValueError("CLI version differs from the pinned release")
     name = f"{source['repo']} @ {source['commit'][:12]} · AIR v{version}"
@@ -180,7 +181,9 @@ def summary(report, complete):
 
 
 def main(binary, output):
-    source = resolve(os.environ["REPOSITORY_URL"])
+    # Raw dispatch inputs must stay out of run titles, step environments and logs.
+    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())
+    source = resolve(event["inputs"]["repository_url"])
     scanner = dict(version=os.environ["AIR_VERSION"], commit=os.environ["AIR_COMMIT"],
                    archiveSha256=os.environ["AIR_ARCHIVE_SHA256"], workflowCommit=os.environ["GITHUB_SHA"])
     with tempfile.TemporaryDirectory() as directory:

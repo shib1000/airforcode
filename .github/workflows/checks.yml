@@ -18,7 +18,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  secrets-check:
+    name: Check the checkout for credentials
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Block potential credentials before tests or packaging
+        run: bash scripts/check-secrets.sh .
+
   native:
+    needs: secrets-check
     name: Rust CLI (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
@@ -50,6 +62,7 @@ jobs:
         run: cargo test --locked
 
       - name: Build the standalone CLI and exercise reports and exit codes
+        id: build
         env:
           VERSION: ${{ inputs.release_version }}
         run: |
@@ -61,26 +74,28 @@ jobs:
             cli=dist/airforcode
           fi
           "$cli" examples/order-tracker --coverage reports/order-tracker-go.coverprofile \
-            --html target/mixed.html --json target/mixed.json
+            --html target/mixed.html --json target/mixed.json > /dev/null
           test -s target/mixed.html
           test -s target/mixed.json
           status=0
-          "$cli" examples/parcel-service --fail-on high || status=$?
+          "$cli" examples/parcel-service --fail-on high > /dev/null || status=$?
           test "$status" -eq 1
           if [[ -n "$VERSION" ]]; then
-            python -B scripts/release.py package "$VERSION" "$cli"
+            archive=$(python -B scripts/release.py package "$VERSION" "$cli")
+            echo "archive=$archive" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Install the packaged CLI in isolation and verify its reports
         if: inputs.release_version
         env:
           VERSION: ${{ inputs.release_version }}
+          ARCHIVE: ${{ steps.build.outputs.archive }}
         run: |
           options=()
           if [[ "$RUNNER_OS" == Linux ]]; then
             options+=(--baselines)
           fi
-          python -B -m scripts.acceptance "$VERSION" target/packages/airforcode-* "${options[@]}" \
+          python -B -m scripts.acceptance "$VERSION" "$ARCHIVE" "${options[@]}" \
             | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Save the tested release archive
@@ -88,7 +103,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: package-${{ matrix.os }}
-          path: target/packages/*
+          path: ${{ steps.build.outputs.archive }}
           compression-level: 0
           if-no-files-found: error
           retention-days: 7
@@ -104,14 +119,19 @@ jobs:
             mkdir "$RUNNER_TEMP/base"
             git archive "${BASE_SHA:?Missing pull request base}" | tar -x -C "$RUNNER_TEMP/base"
             dist/airforcode "$RUNNER_TEMP/base" --exclude examples --exclude tmp \
-              --json "$RUNNER_TEMP/base.json"
+              --json "$RUNNER_TEMP/base.json" > /dev/null
             comparison=(--baseline "$RUNNER_TEMP/base.json" --fail-on regression)
           fi
           dist/airforcode . --project-name 'AIR for Code' --exclude examples --exclude tmp \
-            --html target/readiness.html --json target/readiness.json "${comparison[@]}"
+            --html target/readiness.html --json target/readiness.json "${comparison[@]}" > /dev/null
+
+      - name: Check reports before displaying or uploading them
+        id: safe_reports
+        if: "!cancelled() && runner.os == 'Linux' && steps.readiness.outcome != 'skipped'"
+        run: bash scripts/check-secrets.sh target/readiness.html target/readiness.json
 
       - name: Summarize readiness
-        if: "!cancelled() && runner.os == 'Linux' && steps.readiness.outcome != 'skipped'"
+        if: "!cancelled() && steps.safe_reports.outcome == 'success'"
         run: |
           python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import json, os
@@ -136,7 +156,7 @@ jobs:
           PY
 
       - name: Save the HTML and JSON reports
-        if: "!cancelled() && runner.os == 'Linux' && steps.readiness.outcome != 'skipped'"
+        if: "!cancelled() && steps.safe_reports.outcome == 'success'"
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: airforcode-readiness
@@ -147,6 +167,7 @@ jobs:
           if-no-files-found: error
 
   reference:
+    needs: secrets-check
     name: Lint, Python parity and baselines
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -174,6 +195,7 @@ jobs:
           make reference-test
 
   examples:
+    needs: secrets-check
     name: JavaScript, TypeScript and Go examples
     runs-on: ubuntu-latest
     timeout-minutes: 10
