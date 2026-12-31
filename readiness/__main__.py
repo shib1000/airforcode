@@ -38,10 +38,14 @@ def check_outputs(args):
     for path, ext in ((args.html, ".html"), (args.json, ".json")):
         if not path or (ext == ".json" and str(path) == "-"):
             continue
-        if path.suffix.lower() != ext or path.is_symlink() or path.resolve() in inputs:
-            raise ValueError(f"Choose a separate {ext} output path, not an input or symbolic link.")
-        if path.exists():
-            check_existing(path)
+        check_destination(path, ext, inputs)
+
+
+def check_destination(path, ext, inputs):
+    if path.suffix.lower() != ext or path.is_symlink() or path.resolve() in inputs:
+        raise ValueError(f"Choose a separate {ext} output path, not an input or symbolic link.")
+    if path.exists():
+        check_existing(path)
 
 
 def check_existing(path):

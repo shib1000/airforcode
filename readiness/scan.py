@@ -1,6 +1,5 @@
 """Public scan API and like-for-like comparisons."""
 
-import ast
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -9,10 +8,9 @@ from . import __version__, parsers, polyglot
 from .profiles import assess_project
 from .coverage_data import attach_coverage
 from .discovery import LANGUAGES, inventory, language_of, project_signals, read_json, read_source
-from .links import has_cases, references, test_module
 from .project_links import connect_all, module_definition
 from .rules import PRIORITIES, SCHEMA, SCORE_GUIDE, assess, language_limits, rubric, test_signal
-from .structure import find_duplicates, inspect_tree
+from .structure import analyze_python, find_duplicates
 
 
 def summarize(files):
@@ -29,6 +27,11 @@ def summarize(files):
     )
 
 
+def valid_entry(item):
+    score = item["score"]
+    return type(score) is int and 0 <= score <= 100 and item["priority"] in PRIORITIES
+
+
 def baseline_files(previous):
     if previous.get("schema") != SCHEMA or previous.get("rubric") != rubric():
         raise ValueError("Baseline must use the same readiness schema and scoring rules.")
@@ -36,8 +39,7 @@ def baseline_files(previous):
         raise ValueError("Baseline has different language-specific thresholds.")
     try:
         old = {item["path"]: item for item in previous["files"]}
-        if not old or any(type(item["score"]) is not int or not 0 <= item["score"] <= 100
-                          or item["priority"] not in PRIORITIES for item in old.values()):
+        if not old or not all(valid_entry(item) for item in old.values()):
             raise ValueError
     except (KeyError, TypeError, ValueError):
         raise ValueError("Invalid or empty baseline file list.") from None
@@ -91,18 +93,6 @@ class Analysis:
             line = getattr(error, "lineno", None)
             self.issues.append(dict(path=path, reason=f"Line {line}: {reason}" if line else reason))
 
-    def python(self, path, source, local):
-        tree = ast.parse(source, filename=path)
-        # Compilation catches out-of-scope return, break and nonlocal statements.
-        # The resulting code object is discarded, never executed.
-        compile(tree, path, "exec", dont_inherit=True)
-        refs = references(path, tree)
-        if test_module(path):
-            if has_cases(tree):
-                self.tests[path] = refs
-            return
-        return inspect_tree(path, tree, source, local), refs
-
     def native(self, path, source, local):
         root = parsers.parse(path, source)
         refs = parsers.module_refs(root)
@@ -114,8 +104,10 @@ class Analysis:
 
     def add(self, path, source):
         local = defaultdict(list)
-        analyzer = self.python if language_of(path) == "Python" else self.native
-        parsed = analyzer(path, source, local)
+        if language_of(path) == "Python":
+            parsed = analyze_python(path, source, local, self.tests)
+        else:
+            parsed = self.native(path, source, local)
         if parsed is None:
             return
         file, refs = parsed

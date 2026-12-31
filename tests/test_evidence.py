@@ -9,10 +9,25 @@ import unittest
 
 from readiness import coverage_data, discovery, parsers, polyglot, profiles, review, structure
 from readiness.__main__ import check_outputs
-from scripts import baselines
+from scripts import baselines, check_parity, export_rules
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_parity_checks_readiness_even_if_structure_matches(self):
+        report = json.loads((baselines.OUT / "gin.json").read_bytes())
+        with self.assertRaisesRegex(SystemExit, "differs from Python reference in readiness"):
+            check_parity.check_results("gin", report, dict(report, readiness={}))
+
+    def test_export_check_preserves_a_stale_policy_until_explicit_sync(self):
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / "rubric.json"
+            out.write_text("{}")
+            with self.assertRaises(SystemExit):
+                export_rules.sync(out, check=True)
+            self.assertEqual(out.read_text(), "{}")
+            export_rules.sync(out, check=False)
+            self.assertEqual(json.loads(out.read_bytes()), baselines.POLICY)
+
     def test_validate_rejects_changed_evidence_and_summary(self):
         report = json.loads((baselines.OUT / "gin.json").read_bytes())
         entry = report["source"]

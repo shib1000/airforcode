@@ -75,9 +75,9 @@ def add_function(file, node, scope, lines, bodies):
     size, annotated = signature(node, file["language"])
     file["functions"] += 1
     file["annotated"] += int(annotated)
-    record(file, "parameters", size, line(node), scope)
+    record(file, "parameters", (size, line(node)), scope)
     length = sum(n in lines for n in range(line(node), node.end_point.row + 2))
-    record(file, "length", length, line(node), scope)
+    record(file, "length", (length, line(node)), scope)
     body = field(node, "body")
     if body and length >= RULES["duplicate"].threshold:
         size = len(source_lines(body))
@@ -115,6 +115,12 @@ class Scope:
             self.peak = depth, line(node)
         return depth
 
+    def check_condition(self, node):
+        if node.type in LOOPS or node.type in ("if_statement", "ternary_expression"):
+            test = condition(node)
+            if test and (size := terms(test)) > self.condition[0]:
+                self.condition = size, line(test)
+
     def visit(self, node, depth=0):
         if node.type in FUNCTIONS:
             if field(node, "body"):
@@ -125,18 +131,15 @@ class Scope:
             self.complexity += 1
         if node.type in CONTROLS and not is_alternative(node):
             depth = self.control(node, depth)
-        if node.type in LOOPS or node.type in ("if_statement", "ternary_expression"):
-            test = condition(node)
-            if test and (size := terms(test)) > self.condition[0]:
-                self.condition = size, line(test)
+        self.check_condition(node)
         for child in node.named_children:
             self.visit(child, depth)
 
     def finish(self):
-        record(self.file, "depth", *self.peak, self.name)
-        record(self.file, "condition", *self.condition, self.name)
-        record(self.file, "branches", self.complexity, self.start, self.name)
-        record(self.file, "regions", sum(self.regions), self.start, self.name)
+        record(self.file, "depth", self.peak, self.name)
+        record(self.file, "condition", self.condition, self.name)
+        record(self.file, "branches", (self.complexity, self.start), self.name)
+        record(self.file, "regions", (sum(self.regions), self.start), self.name)
 
 
 def inspect_tree(path, language, tree, bodies):
