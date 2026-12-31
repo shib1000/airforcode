@@ -1,0 +1,79 @@
+name: Scan a public GitHub repository
+run-name: Public scan · ${{ inputs.repository_url }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      repository_url:
+        description: "Public GitHub URL only (https://github.com/owner/repo). Visible in the run title."
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: airforcode-public-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    name: Approve and scan on Linux
+    # A re-run shares the original run ID and its approval history.
+    if: github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    environment: public-scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    env:
+      AIR_VERSION: "0.1.0"
+      AIR_COMMIT: ebde39d6e76c8c9d2188488048a4f65fe0cefa4a
+      AIR_ARCHIVE_SHA256: 07910472f07380f11635d0f6a576260d4f12fa0589fa96675be65d7a01c2e4da
+    steps:
+      - name: Confirm owner approval for this scan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" |
+            jq -e --arg owner "$GITHUB_REPOSITORY_OWNER" '
+              any(.[]; .state == "approved" and .user.login == $owner and
+                        any(.environments[]; .name == "public-scan"))'
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+
+      - name: Install the pinned AIR Linux release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: ${{ runner.temp }}
+        run: |
+          archive="airforcode-v$AIR_VERSION-linux-x86_64.tar.gz"
+          test "$(gh api "repos/shib1000/airforcode/commits/v$AIR_VERSION" --jq .sha)" = "$AIR_COMMIT"
+          gh release download "v$AIR_VERSION" --repo shib1000/airforcode --pattern "$archive"
+          echo "$AIR_ARCHIVE_SHA256  $archive" | sha256sum --check --strict
+          tar -xzf "$archive" airforcode
+          ./airforcode --version
+
+      - name: Check eligibility and scan one public snapshot
+        id: audit
+        env:
+          REPOSITORY_URL: ${{ inputs.repository_url }}
+        run: |
+          ulimit -v 3145728
+          python3 -I scripts/public_scan.py "$RUNNER_TEMP/airforcode" "$RUNNER_TEMP/air-report"
+
+      - name: Retain only the reports for seven days
+        if: "!cancelled() && steps.audit.outputs.report_ready == 'true'"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: airforcode-v${{ env.AIR_VERSION }}-scan-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/air-report/report.html
+            ${{ runner.temp }}/air-report/report.json
+          retention-days: 7
+          if-no-files-found: error

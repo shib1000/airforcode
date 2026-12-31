@@ -1,0 +1,149 @@
+"""Check public scan eligibility and reporting without fetching an external target."""
+import io
+import json
+import os
+from pathlib import Path
+import tarfile
+import tempfile
+import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
+
+from scripts import public_scan as scan
+from scripts import release
+
+URL = "https://github.com/example/demo"
+META = dict(full_name="example/demo", visibility="public", private=False, disabled=False,
+            default_branch="release/current")
+COMMIT = "a" * 40
+
+
+def snapshot(entries):
+    stream = io.BytesIO()
+    with tarfile.open(fileobj=stream, mode="w:gz") as archive:
+        for name, content in entries:
+            member = tarfile.TarInfo(name)
+            if content is None:
+                member.type = tarfile.SYMTYPE
+                member.linkname = "/etc/hosts"
+                archive.addfile(member)
+            else:
+                member.size = len(content)
+                archive.addfile(member, io.BytesIO(content))
+    return stream.getvalue()
+
+
+class PublicScan(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.folder = Path(tmp.name)
+
+    def test_only_github_root_urls(self):
+        for suffix in ("", "/", ".git", ".git/"):
+            self.assertEqual(scan.repository(URL + suffix), "example/demo")
+        for url in ("http://github.com/example/demo", URL + "/tree/main", URL + "?ref=x", URL + "#readme",
+                    URL + ";echo", "https://github.com.example.com/a/b", "https://github.com/a/..",
+                    "https://user:pass@github.com/a/b", "https://github.com/a/%2E%2E", "example/demo"):
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                scan.repository(url)
+
+    def test_private_disabled_and_renamed_repos_stop_before_snapshot(self):
+        for changes in (dict(visibility="internal"), dict(private=True), dict(disabled=True),
+                        dict(full_name="example/renamed")):
+            with patch.object(scan, "fetch", return_value=json.dumps({**META, **changes})) as fetch:
+                with self.assertRaises(ValueError):
+                    scan.resolve(URL)
+                self.assertEqual(fetch.call_count, 1)
+
+    def test_requests_are_anonymous_bounded_and_do_not_redirect(self):
+        with patch.object(scan, "build_opener") as opener:
+            response = opener.return_value.open.return_value.__enter__.return_value
+            response.read.return_value = b"12345"
+            with self.assertRaisesRegex(ValueError, "size limit"):
+                scan.fetch(URL, 4)
+            opener.assert_called_once_with(scan.NoRedirect)
+            request = opener.return_value.open.call_args.args[0]
+            self.assertIsNone(request.get_header("Authorization"))
+            self.assertIsNone(scan.NoRedirect().redirect_request(request, None, 301, "", {}, URL))
+            response.read.assert_called_once_with(5)
+
+    def test_reject_invalid_commit_and_version_mismatch(self):
+        with patch.object(scan, "fetch", side_effect=[json.dumps(META), b"main"]) as fetch:
+            with self.assertRaisesRegex(ValueError, "default-branch commit"):
+                scan.resolve(URL)
+            self.assertEqual(fetch.call_count, 2)
+        with patch.object(scan.subprocess, "check_output", return_value=b"airforcode 0.1.0"):
+            with self.assertRaisesRegex(ValueError, "version differs"):
+                scan.execute("airforcode", self.folder, self.folder, {}, "0.2.0")
+
+    def test_unknown_or_unapproved_license_rejected(self):
+        for license_id in (None, "NOASSERTION", "LicenseRef-Custom", "CC-BY-NC-4.0"):
+            license_data = json.dumps({"license": {"spdx_id": license_id}})
+            with patch.object(scan, "fetch", return_value=license_data), self.assertRaises(ValueError):
+                scan.license_at("https://api.github.com/repos/example/demo", COMMIT)
+        with patch.object(scan, "fetch", side_effect=HTTPError(URL, 404, "Missing", {}, None)):
+            with self.assertRaisesRegex(ValueError, "No license"):
+                scan.license_at("https://api.github.com/repos/example/demo", COMMIT)
+
+    def test_archive_stays_in_one_folder_without_links(self):
+        for name in ("root/../outside", "/absolute", "second/file", "root/back\\slash"):
+            data = snapshot([("root/file", b"x"), (name, b"y")])
+            with tempfile.TemporaryDirectory() as dest, tarfile.open(fileobj=io.BytesIO(data)) as archive:
+                with self.assertRaises(ValueError):
+                    scan.extract(archive, Path(dest))
+        data = snapshot([("root/link", None), ("root/a/main.go", b"package main")])
+        with tarfile.open(fileobj=io.BytesIO(data)) as archive:
+            scan.extract(archive, self.folder)
+        self.assertFalse((self.folder / "link").is_symlink())
+        self.assertEqual((self.folder / "a/main.go").read_bytes(), b"package main")
+
+    def test_archive_budgets(self):
+        data = snapshot([("root/alpha", b"abc"), ("root/beta", b"xyz")])
+        with patch.object(scan, "MAX_ENTRIES", 1), tarfile.open(fileobj=io.BytesIO(data)) as archive:
+            with self.assertRaisesRegex(ValueError, "Too many"):
+                scan.extract(archive, self.folder)
+        with patch.object(scan, "fetch", return_value=data), patch.object(scan, "MAX_EXPANDED", 10):
+            with self.assertRaisesRegex(ValueError, "Expanded"):
+                scan.download(dict(repo="example/demo", commit=COMMIT), self.folder / "source")
+
+    def run_fixture(self, code):
+        binary = Path(release.__file__).resolve().parents[1] / "target/release/airforcode"
+        if not binary.is_file():
+            self.skipTest("Build the release CLI first with make setup")
+        version = release.current_version(binary.parents[2])
+        env = dict(REPOSITORY_URL=URL, AIR_VERSION=version, AIR_COMMIT="b" * 40, AIR_ARCHIVE_SHA256="c" * 64,
+                   GITHUB_SHA="d" * 40, GITHUB_OUTPUT=str(self.folder / "output"),
+                   GITHUB_STEP_SUMMARY=str(self.folder / "summary"))
+        data = snapshot([("demo/main.py", code), ("demo/README.md", b"Demo")])
+        replies = [json.dumps(META), COMMIT.encode(), b'{"license":{"spdx_id":"MIT"}}', data]
+        with patch.dict(os.environ, env), patch.object(scan, "fetch", side_effect=replies) as fetch:
+            status = scan.main(binary, self.folder / "result")
+        urls = [call.args[0] for call in fetch.call_args_list]
+        self.assertTrue(urls[1].endswith("/commits/release%2Fcurrent"))
+        self.assertTrue(urls[2].endswith("/license?ref=" + COMMIT))
+        self.assertEqual(urls[3], f"https://codeload.github.com/example/demo/tar.gz/{COMMIT}")
+        self.assertEqual((self.folder / "output").read_text(), "report_ready=true\n")
+        return status, version
+
+    def test_scan_matches_html_and_json_with_both_commits(self):
+        status, version = self.run_fixture(b"def total(x): return x\nraise Exception('do not run me')\n")
+        self.assertEqual(status, 0)
+        result = self.folder / "result"
+        self.assertEqual(sorted(p.name for p in result.iterdir()), ["report.html", "report.json"])
+        report = json.loads((result / "report.json").read_bytes())
+        self.assertEqual(report["scanner"]["version"], version)
+        self.assertEqual(report["scanner"]["commit"], "b" * 40)
+        self.assertEqual(report["source"]["commit"], COMMIT)
+        self.assertEqual(report["source"]["license"], "MIT")
+        html = (result / "report.html").read_text(encoding="utf-8")
+        payload = html.split('id="report">')[1].split("</script>")[0]
+        self.assertEqual(json.loads(payload), report)
+        self.assertIn("AI readiness", (self.folder / "summary").read_text())
+
+    def test_incomplete_scan_has_diagnostics_without_a_score_summary(self):
+        status, _ = self.run_fixture(b"def broken(\n")
+        self.assertEqual(status, 2)
+        summary = (self.folder / "summary").read_text()
+        self.assertIn("Inconclusive", summary)
+        self.assertNotIn("AI readiness", summary)

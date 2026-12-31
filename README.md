@@ -31,6 +31,12 @@ Open the [saved HTML report](reports/order-tracker.html) locally to explore it. 
 
 For a fresh checkout, use current stable Rust (the locked dependencies require at least 1.90), a C compiler and Make. Run `make setup` or `cargo build --release --locked`. The launcher builds in the scanner directory. `make bundle` creates a standalone `dist/airforcode` for the current platform. You can copy that executable into a directory on your PATH and run `airforcode .` without Cargo or Python.
 
+### Scan a public GitHub repository
+
+With write access to this repository, open [Scan a public GitHub repository](https://github.com/shib1000/airforcode/actions/workflows/public-scan.yml), choose **Run workflow** on `main` and paste a URL such as `https://github.com/shib1000/airforcode`. Each request waits for the owner's approval before a Linux worker starts. The job checks the license, then scans one commit without executing the project.
+
+The run summary shows the scores, AIR version and commit IDs. Download the HTML and JSON reports from **Artifacts** within seven days. [Read the eligibility rules and approval steps](docs/public-scan.md).
+
 ## Reading the scores
 
 A complete directory scan reports three scores out of 100. **Code structure accounts for 25% of each readiness score.** The other 75% depends on the support available to the person or agent making the change.
