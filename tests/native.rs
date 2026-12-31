@@ -365,6 +365,30 @@ fn reports_are_standalone_and_protect_existing_files() {
 }
 
 #[test]
+fn refresh_reports_with_lf_and_crlf() {
+    let root = TempDir::new().unwrap();
+    let root = root.path();
+    put(root, "app.py", "x=1");
+    let args = ["--html", "report.html", "--json", "report.json"];
+    run(root, &args, 0);
+    for newline in ["\n", "\r\n"] {
+        for name in ["report.html", "report.json"] {
+            let contents = fs::read_to_string(root.join(name)).unwrap();
+            put(
+                root,
+                name,
+                &contents.replace("\r\n", "\n").replace('\n', newline),
+            );
+        }
+        run(root, &args, 0);
+        let other = format!("<!doctype html>{newline}<!-- Other tool / offline report -->");
+        put(root, "other.html", &other);
+        run(root, &["--html", "other.html"], 2);
+        assert_eq!(fs::read_to_string(root.join("other.html")).unwrap(), other);
+    }
+}
+
+#[test]
 fn rust_grouped_imports_resolve_at_nested_crate_root() {
     let root = TempDir::new().unwrap();
     let root = root.path();

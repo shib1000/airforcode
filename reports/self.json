@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "AIR for Code",
-  "created": "2026-12-31T21:54:57.856664Z",
+  "created": "2026-12-31T22:24:45.273314Z",
   "engine": "rust/0.1.0",
   "scope": {
     "languages": [],
@@ -140,7 +140,7 @@
   },
   "summary": {
     "score": 78.8,
-    "sloc": 4534,
+    "sloc": 4535,
     "files": 26,
     "checks": 0,
     "findings": 53,
@@ -180,7 +180,7 @@
     },
     "Rust": {
       "score": 58.0,
-      "sloc": 2431,
+      "sloc": 2432,
       "files": 8,
       "checks": 0,
       "findings": 34,
@@ -593,7 +593,7 @@
     {
       "path": "src/main.rs",
       "language": "Rust",
-      "sloc": 297,
+      "sloc": 298,
       "functions": 14,
       "annotated": 14,
       "effects": [
@@ -610,15 +610,15 @@
           "name": "fs::File::open"
         },
         {
-          "line": 234,
+          "line": 236,
           "name": "fs::create_dir_all"
         },
         {
-          "line": 236,
+          "line": 238,
           "name": "fs::write"
         },
         {
-          "line": 236,
+          "line": 238,
           "name": "fs::write"
         }
       ],
@@ -640,7 +640,7 @@
         {
           "rule": "branches",
           "value": 10,
-          "line": 257,
+          "line": 259,
           "scope": "run",
           "points": 12,
           "threshold": 10,
@@ -667,7 +667,7 @@
         {
           "rule": "regions",
           "value": 2,
-          "line": 257,
+          "line": 259,
           "scope": "run",
           "points": 8,
           "threshold": 2,

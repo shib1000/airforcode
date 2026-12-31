@@ -85,6 +85,8 @@ class CommandLine(unittest.TestCase):
         report = self.repo / "output" / "report.json"
         args = ["--html", html, "--json", report]
         self.assertEqual(self.cli(*args).returncode, 0)
+        for path in (html, report):
+            path.write_bytes(path.read_text().replace("\n", "\r\n").encode())
         self.source.write_text("def price(a,b,c,d,e,f): return b")
         self.assertEqual(self.cli(*args).returncode, 0)
         self.assertEqual(json.loads(report.read_text())["summary"]["score"], 94)

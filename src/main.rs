@@ -219,10 +219,12 @@ fn check_path(path: &Path, ext: &str, cli: &Cli) -> Result<()> {
         }
         let mut buf = Vec::new();
         fs::File::open(path)?.take(100).read_to_end(&mut buf)?;
+        // The embedded HTML template can have CRLF endings on Windows checkouts.
+        let header = String::from_utf8_lossy(&buf).replace("\r\n", "\n");
         ensure!(
-            buf.is_empty()
-                || buf.starts_with(b"<!doctype html>\n<!-- AIR for Code / offline report -->")
-                || buf.starts_with(b"{\n  \"schema\": 1,\n  \"project\":"),
+            header.is_empty()
+                || header.starts_with("<!doctype html>\n<!-- AIR for Code / offline report -->")
+                || header.starts_with("{\n  \"schema\": 1,\n  \"project\":"),
             "Refusing to overwrite unrelated file {}",
             path.display()
         );

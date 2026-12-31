@@ -48,7 +48,7 @@ def check_existing(path):
     if not path.is_file():
         raise ValueError(f"Output is not a regular file: {path}")
     with path.open("rb") as header:
-        prefix = header.read(120)
+        prefix = header.read(120).replace(b"\r\n", b"\n")
     report_headers = (
         b'<!doctype html>\n<!-- AIR for Code / offline report -->',
         b'{\n  "schema": 1,\n  "project":',
