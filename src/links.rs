@@ -327,3 +327,34 @@ pub fn duplicates(files: &mut Files, bodies: BTreeMap<[u8; 32], Vec<(String, Bod
         }
     }
 }
+
+#[cfg(test)]
+mod unit_tests {
+    use super::*;
+
+    #[test]
+    fn prefer_exact_web_paths_and_do_not_walk_above_root() {
+        let mut files = Files::new();
+        for path in ["lib/id.ts", "lib/id.js", "lib/id/index.ts"] {
+            files.insert(path.into(), File::default());
+        }
+        let resolve = |files: &Files| web_module("src/cart.ts", "../lib/id.js", files);
+        assert_eq!(resolve(&files).as_deref(), Some("lib/id.js"));
+        files.remove("lib/id.js");
+        assert_eq!(resolve(&files).as_deref(), Some("lib/id.ts"));
+        assert!(web_module("app.ts", "../lib/id.js", &files).is_none());
+    }
+
+    #[test]
+    fn cycle_excludes_incoming_and_outgoing_edges() {
+        let mut graph = Graph::new();
+        for (from, to) in [("caller", "a"), ("a", "b"), ("b", "a"), ("a", "leaf")] {
+            graph.entry(from.into()).or_default().insert(to.into(), 1);
+            graph.entry(to.into()).or_default();
+        }
+        let groups = cycles(&graph);
+        assert_eq!(groups.len(), 2);
+        assert_eq!(groups["a"], groups["b"]);
+        assert_eq!(groups["a"].1, 2);
+    }
+}

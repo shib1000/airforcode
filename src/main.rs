@@ -309,3 +309,18 @@ fn main() -> ExitCode {
         }
     }
 }
+
+#[cfg(test)]
+mod unit_tests {
+    use super::*;
+
+    #[test]
+    fn partial_results_take_precedence_over_priority_gates() {
+        let mut report =
+            serde_json::json!({"summary":{"score":50,"counts":{"High":1}},"issues":[]});
+        assert_eq!(status(&report, Some(Gate::High)), 1);
+        assert_eq!(status(&report, None), 0);
+        report["issues"] = serde_json::json!([{"path":"ignored.js"}]);
+        assert_eq!(status(&report, Some(Gate::High)), 2);
+    }
+}

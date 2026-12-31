@@ -188,7 +188,7 @@ jobs:
         with:
           node-version: "24"
           package-manager-cache: false
-      - run: node --test web/*.test.js web/*.test.ts
+      - run: node --test web/*.test.js web/*.test.ts ../../tests/*.test.js
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: stable

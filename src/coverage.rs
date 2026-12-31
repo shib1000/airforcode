@@ -124,3 +124,16 @@ pub fn attach(files: &mut Files, root: &Path, modules: &Modules, inputs: &[PathB
     }
     Ok(())
 }
+
+#[cfg(test)]
+mod unit_tests {
+    use super::*;
+
+    #[test]
+    fn repeated_go_blocks_merge_hits_but_reject_conflicting_sizes() {
+        let a = "a.go:1.1,1.5";
+        let report = go_profile(&format!("mode: atomic\n{a} 3 0\n{a} 3 5\n{a} 3 0")).unwrap();
+        assert_eq!((report["a.go"].total, report["a.go"].covered), (3, 3));
+        assert!(go_profile(&format!("mode: count\n{a} 2 1\n{a} 3 0")).is_err());
+    }
+}

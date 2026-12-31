@@ -522,3 +522,31 @@ impl Analyzer<'_> {
         Ok(())
     }
 }
+
+#[cfg(test)]
+mod unit_tests {
+    use super::*;
+
+    #[test]
+    fn arrow_functions_keep_assignment_names_and_inner_scope() {
+        let source = "const cart = { charge: (a,b,c,d,e) => a+b };";
+        let parsed = Parsers::default()
+            .parse("cart.ts", Language::TypeScript, source)
+            .unwrap();
+        let finding = &parsed.file.findings[0];
+        assert_eq!(finding["rule"], "parameters");
+        assert_eq!(finding["scope"], "charge");
+        assert_eq!(finding["value"], 5);
+        assert_eq!(parsed.file.functions, 1);
+    }
+
+    #[test]
+    fn rust_test_attributes_skip_only_the_marked_item() {
+        let src = "#[cfg(test)]\n// test helper\nmod tests { #[test] fn unit() {} }\nfn real() {}";
+        let parsed = Parsers::default()
+            .parse("src/cart.rs", Language::Rust, src)
+            .unwrap();
+        assert_eq!(parsed.file.tests, ["src/cart.rs"]);
+        assert_eq!((parsed.file.functions, parsed.file.sloc), (1, 1));
+    }
+}

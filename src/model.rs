@@ -216,3 +216,26 @@ pub fn summary<'a>(files: impl Iterator<Item = &'a File>) -> Value {
     json!({"score":avg,"sloc":sloc,"files":n,"checks":checks,"findings":findings,"supported":supported,
         "counts":{"High":counts[0],"Guided":counts[1],"Routine":counts[2]}})
 }
+
+#[cfg(test)]
+mod unit_tests {
+    use super::*;
+
+    #[test]
+    fn measured_coverage_takes_precedence_over_test_links() {
+        let mut f = File {
+            tests: vec!["test_cart.py".into()],
+            ..File::default()
+        };
+        assert!(f.supported());
+        f.coverage = Some(Counts {
+            total: 5,
+            covered: 0,
+        });
+        assert!(!f.supported());
+        f.assess();
+        assert_eq!(f.score, 100);
+        assert_eq!(f.priority, "Guided");
+        assert_eq!(f.reasons, ["Low or missing statement coverage"]);
+    }
+}

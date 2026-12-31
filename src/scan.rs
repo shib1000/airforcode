@@ -375,3 +375,22 @@ fn compare(files: &mut [File], base: &Value) -> Result<Value> {
         json!({"matched":matched,"regressions":regressions,"removed":old.keys().collect::<Vec<_>>(),"added":files.len()-matched}),
     )
 }
+
+#[cfg(test)]
+mod unit_tests {
+    use super::*;
+
+    #[test]
+    fn baseline_must_have_unique_paths() {
+        let row = json!({"path":"cart.py","score":85,"priority":"Guided"});
+        let base = json!({"schema":1,"rubric":POLICY["rubric"],
+                          "languageLimits":POLICY["languageLimits"],"files":[row,row]});
+        let mut files = [File {
+            path: "cart.py".into(),
+            ..File::default()
+        }];
+        let err = compare(&mut files, &base).unwrap_err();
+        assert!(err.to_string().contains("Invalid baseline entry cart.py"));
+        assert!(files[0].change.is_none());
+    }
+}

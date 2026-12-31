@@ -361,3 +361,19 @@ pub fn assess(
     json!({"version":policy()["version"],"status":"complete",
         "ai":profile("ai",&values), "human":profile("human",&values)})
 }
+
+#[cfg(test)]
+mod unit_tests {
+    use super::*;
+
+    #[test]
+    fn recommendation_uses_available_points_instead_of_raw_gap() {
+        let dims = json!([
+            {"score":40.0,"weight":10,"action":"small"},
+            {"score":55.0,"weight":20,"action":"large"},
+            {"score":100.0,"weight":25,"action":"done"}
+        ]);
+        assert_eq!(next_step(dims.as_array().unwrap()).unwrap(), "large");
+        assert!(next_step(&dims.as_array().unwrap()[2..]).is_none());
+    }
+}

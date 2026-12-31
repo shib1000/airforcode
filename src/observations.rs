@@ -272,3 +272,26 @@ pub fn observe(n: Node, src: &[u8], lang: Language, p: &mut Parsed) {
         _ => {}
     }
 }
+
+#[cfg(test)]
+mod unit_tests {
+    use super::*;
+
+    #[test]
+    fn classify_test_paths_by_language_and_directory_boundary() {
+        assert!(test_path("web/__tests__/a.tsx", Language::TypeScript));
+        assert!(test_path("pkg/conftest.py", Language::Python));
+        assert!(!test_path("pkg/testing.go", Language::Go));
+        assert!(!test_path("contest/helper.rs", Language::Rust));
+        assert!(!test_path("mock.spec.jsx", Language::Python));
+    }
+
+    #[test]
+    fn effects_require_a_known_prefix_or_operation() {
+        assert!(effect("std::fs::write", Language::Rust));
+        assert!(effect("client.sendall", Language::Python));
+        assert!(effect("http.Get", Language::Go));
+        assert!(!effect("httpHelpers.get", Language::JavaScript));
+        assert!(!effect("FileInfo::size", Language::Rust));
+    }
+}
