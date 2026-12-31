@@ -70,6 +70,7 @@ fn html(report: &Value) -> String {
     include_str!("../readiness/web/index.html")
         .replace("<!--STYLE-->", include_str!("../readiness/web/report.css"))
         .replace("<!--SCRIPT-->", include_str!("../readiness/web/report.js"))
+        .replace("<!--VIEWER-->", include_str!("../readiness/web/viewer.js"))
         .replace("<!--DATA-->", &report.to_string().replace('<', "\\u003c"))
 }
 fn check_path(path: &Path, ext: &str, cli: &Cli) -> Result<()> {

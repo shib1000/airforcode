@@ -395,14 +395,12 @@ function dimensionDetails({audience, index}) {
     ${paths}<h3>${d.score===100?"What to maintain":"Suggested next step"}</h3><p>${esc(d.action)}</p>`];
 }
 
-function overview() {
-  const {project, created, signals} = data;
-  const files = languageFiles();
-  const summary = state.language ? data.languages[state.language] : data.summary;
+function metadata(files, summary) {
+  const {project, created} = data;
   const names = new Set(files.map(languageOf));
   const language = names.size===1 ? esc(languageOf(files[0])) : "source";
-  $("languages").innerHTML = languageButtons();
   const date = new Date(created);
+  const excluded = data.scope?.exclude || [];
   document.title = isSelfReport(project)
     ? "Readiness overview · AIR for Code" : project + " · AIR for Code";
   const label = data.source?.repo && data.source?.tag
@@ -410,7 +408,27 @@ function overview() {
   $("metadata").innerHTML = `<span>${icon("folder")}${esc(label)}</span>
     <span>${icon("code")}${number(files.length)} ${language} ${files.length===1?"file":"files"} · ${number(summary.sloc)} source lines</span>
     ${data.engine ? `<span>${esc(data.engine)}</span>` : ""}
+    ${excluded.length ? `<button class="link" data-modal="exclusions">Excluded paths (${excluded.length})</button>` : ""}
     <span>${icon("clock")}${date.toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})}</span>`;
+}
+
+function notices(files) {
+  $("notices").innerHTML = "";
+  if (data.issues.length || !files.length) {
+    const text = files.length ? `Partial scan · ${data.issues.length} skipped` : "Inconclusive · No application code scored";
+    $("notices").innerHTML += `<div class="notice warn">${text}<button data-modal="issues">View details</button></div>`;
+  }
+  const c = data.comparison;
+  if (c) $("notices").innerHTML += `<div class="notice">${c.matched} files compared · ${c.regressions.length} regressions · ${c.added} added · ${c.removed.length} missing<button data-modal="changes">View changes</button></div>`;
+}
+
+function overview() {
+  const {signals} = data;
+  const files = languageFiles();
+  const summary = state.language ? data.languages[state.language] : data.summary;
+  $("languages").innerHTML = languageButtons();
+  metadata(files, summary);
+  notices(files);
   const bar = levels.filter(p => summary.counts[p]).map(p =>
     `<div class="${p}" style="flex:${summary.counts[p]}"></div>`).join("");
   const legend = levels.map(p => `<button class="legend ${p}" data-priority="${p}" aria-pressed="false">
@@ -426,13 +444,6 @@ function overview() {
     <div class="panel signals">${info("Project signals","signals")}
     ${signal("Test evidence", summary.supported + " / " + files.length + " files", !!files.length && summary.supported === files.length)}
     ${signals.map(s => signal(s.label, s.paths.length ? "Found" : "Missing", s.paths.length)).join("")}</div>`;
-  $("notices").innerHTML = "";
-  if (data.issues.length || !files.length) {
-    const text = files.length ? `Partial scan · ${data.issues.length} skipped` : "Inconclusive · No application code scored";
-    $("notices").innerHTML += `<div class="notice warn">${text}<button data-modal="issues">View details</button></div>`;
-  }
-  const c = data.comparison;
-  if (c) $("notices").innerHTML += `<div class="notice">${c.matched} files compared · ${c.regressions.length} regressions · ${c.added} added · ${c.removed.length} missing<button data-modal="changes">View changes</button></div>`;
 }
 
 function currentFiles() {
@@ -566,7 +577,7 @@ function detail() {
       <button data-tab="context" aria-pressed="${tab==="context"}">Review context</button>
     </div><div class="detail-body">${delta(file) ? `<div class="note">${delta(file)}</div>` : ""}${body}</div>`;
 }
-
+// Dialogs, JSON import/export and event handlers for the offline report.
 function scoreComparison() {
   const {ai, human} = data.readiness;
   const gap = Math.round(ai.score*10) - Math.round(human.score*10);
@@ -611,6 +622,9 @@ function modal(kind, selection) {
   const c = data.comparison;
   const contents = {
     dimension: () => dimensionDetails(selection),
+    exclusions: () => ["Excluded paths", `<p>The scanner skipped these names or relative paths before scoring.</p>
+      <ul>${data.scope.exclude.map(path => `<li><code>${esc(path)}</code></li>`).join("")}</ul>
+      <p>To change the scope, run a new scan. Use the same exclusions for a before-and-after comparison.</p>`],
     method: () => ["Methodology", method()],
     compare: () => ["Compare scores", scoreComparison()],
     signals: () => ["Project signals", `<p>These checks detect filenames and possible test relationships. Verify the commands, contents and test results before delegation.</p>
@@ -698,6 +712,7 @@ function validate(report) {
   check(integer(report.tests) && integer(report.empty));
   check(Array.isArray(report.issues) && report.issues.every(i=>i && typeof i.path==="string"));
   check(Array.isArray(report.signals) && report.signals.every(s=>strings(s.paths)));
+  if (report.scope) check(strings(report.scope.exclude));
   validateReadiness(report.readiness);
   validateStats(report.summary);
   validateLanguages(report);
@@ -795,12 +810,15 @@ document.addEventListener("click", event=>{
     state.page+=Number(step);
     renderFiles();
   }
-  if(sort) {
-    state.direction=state.sort===sort ? -state.direction : sort==="findings" ? -1 : 1;
-    state.sort=sort;
-    refresh();
-  }
+  if(sort) sortBy(sort);
 });
+
+function sortBy(sort) {
+  state.direction = state.sort === sort ? -state.direction : sort === "findings" ? -1 : 1;
+  state.sort = sort;
+  refresh();
+}
+
 reset();
 </script>
 </body>

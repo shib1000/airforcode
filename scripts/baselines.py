@@ -152,8 +152,9 @@ def guide(rows):
 def save(reports, check):
     assets = ROOT / "readiness/web"
     read = lambda filename: (assets / filename).read_text(encoding="utf-8")
-    page = read("index.html").replace("<!--STYLE-->", read("report.css")).replace(
-        "<!--SCRIPT-->", read("report.js"))
+    page = read("index.html")
+    for tag, name in (("STYLE", "report.css"), ("SCRIPT", "report.js"), ("VIEWER", "viewer.js")):
+        page = page.replace(f"<!--{tag}-->", read(name))
     index = (ROOT / "scripts/benchmark.html").read_text(encoding="utf-8")
     rows, outputs = [], {}
     for name, report in reports.items():
