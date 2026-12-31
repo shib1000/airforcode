@@ -1,0 +1,2384 @@
+{
+  "schema": 1,
+  "project": "gin",
+  "created": "2026-12-31T21:47:27.992198Z",
+  "engine": "rust/0.1.0",
+  "scope": {
+    "languages": [
+      "Go"
+    ],
+    "exclude": [
+      "docs",
+      "examples",
+      "benchmarks",
+      "benches",
+      "fuzz",
+      "fixtures",
+      "__fixtures__",
+      "testdata",
+      "tests/ui",
+      "test-d",
+      "scripts",
+      "sandbox",
+      "perf-measures",
+      "*.config.*",
+      "*.d.ts",
+      "*.min.js",
+      "build.rs",
+      "setup.py"
+    ]
+  },
+  "rubric": {
+    "rules": {
+      "branches": {
+        "title": "Complex control flow",
+        "unit": "path complexity",
+        "threshold": 10,
+        "points": 12,
+        "severe": 16,
+        "severe_points": 24,
+        "action": "Test each decision outcome, then separate independent cases into named functions."
+      },
+      "depth": {
+        "title": "Deep nesting",
+        "unit": "nested levels",
+        "threshold": 4,
+        "points": 12,
+        "severe": 6,
+        "severe_points": 24,
+        "action": "Cover the innermost branch and early exits. Use guard clauses to flatten the path."
+      },
+      "regions": {
+        "title": "Repeated nested logic",
+        "unit": "nested regions",
+        "threshold": 2,
+        "points": 8,
+        "severe": 4,
+        "severe_points": 16,
+        "action": "Identify the input and output of each region. Extract one stage at a time."
+      },
+      "condition": {
+        "title": "Complex condition",
+        "unit": "Boolean terms",
+        "threshold": 4,
+        "points": 6,
+        "severe": 7,
+        "severe_points": 12,
+        "action": "Write a truth table for boundary cases. Name the predicates and preserve short-circuit order."
+      },
+      "parameters": {
+        "title": "Long parameter list",
+        "unit": "parameters",
+        "threshold": 6,
+        "points": 6,
+        "severe": 9,
+        "severe_points": 12,
+        "action": "Check all callers before grouping related inputs or introducing keyword-only arguments."
+      },
+      "length": {
+        "title": "Long function",
+        "unit": "source lines",
+        "threshold": 60,
+        "points": 8,
+        "severe": 100,
+        "severe_points": 16,
+        "action": "Pin the current output with a test. Extract a cohesive calculation with explicit inputs."
+      },
+      "duplicate": {
+        "title": "Duplicate function body",
+        "unit": "body lines",
+        "threshold": 8,
+        "points": 10,
+        "severe": 25,
+        "severe_points": 18,
+        "action": "Compare the two contracts before sharing an implementation. Test both entry points."
+      },
+      "cycle": {
+        "title": "Circular imports",
+        "unit": "modules in cycle",
+        "threshold": 2,
+        "points": 10,
+        "severe": 5,
+        "severe_points": 20,
+        "action": "Check import order in isolation. Move shared types or constants to an independent module."
+      }
+    },
+    "highBelow": 70,
+    "routineFrom": 90,
+    "coverageMin": 80
+  },
+  "languageLimits": {
+    "JavaScript": {
+      "parameters": [
+        5,
+        8
+      ],
+      "length": [
+        50,
+        90
+      ]
+    },
+    "TypeScript": {
+      "parameters": [
+        5,
+        8
+      ],
+      "length": [
+        50,
+        90
+      ]
+    },
+    "Go": {
+      "branches": [
+        12,
+        20
+      ],
+      "length": [
+        80,
+        130
+      ]
+    }
+  },
+  "scoreGuide": {
+    "ai": {
+      "label": "AI readiness",
+      "field": "readiness.ai.score",
+      "description": "Can a coding agent find the relevant code, follow editing rules and verify a change?"
+    },
+    "human": {
+      "label": "Human readiness",
+      "field": "readiness.human.score",
+      "description": "Can a new contributor set up the project, run tests and submit a change for review?"
+    },
+    "structure": {
+      "label": "Code Structure Score",
+      "field": "summary.score",
+      "description": "Average file score after deductions for complexity, duplication and import cycles."
+    }
+  },
+  "summary": {
+    "score": 94.0,
+    "sloc": 4969,
+    "files": 55,
+    "checks": 15,
+    "findings": 32,
+    "supported": 28,
+    "counts": {
+      "High": 5,
+      "Guided": 33,
+      "Routine": 17
+    }
+  },
+  "languages": {
+    "Go": {
+      "score": 94.0,
+      "sloc": 4969,
+      "files": 55,
+      "checks": 15,
+      "findings": 32,
+      "supported": 28,
+      "counts": {
+        "High": 5,
+        "Guided": 33,
+        "Routine": 17
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "binding/form_mapping.go",
+      "language": "Go",
+      "sloc": 420,
+      "functions": 22,
+      "annotated": 22,
+      "effects": [],
+      "checks": [
+        {
+          "line": 429,
+          "title": "Discarded call result",
+          "action": "Check whether the discarded final result is an error. Handle or document it explicitly."
+        },
+        {
+          "line": 480,
+          "title": "Discarded call result",
+          "action": "Check whether the discarded final result is an error. Handle or document it explicitly."
+        }
+      ],
+      "imports": [
+        "codec/json/api.go",
+        "codec/json/go_json.go",
+        "codec/json/json.go",
+        "codec/json/jsoniter.go",
+        "codec/json/sonic.go",
+        "internal/bytesconv/bytesconv.go"
+      ],
+      "dependents": [
+        "context.go",
+        "deprecated.go",
+        "mode.go"
+      ],
+      "tests": [
+        "binding/form_mapping_test.go"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 20,
+          "line": 225,
+          "scope": "setByForm",
+          "points": 24,
+          "threshold": 12,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 22,
+          "line": 295,
+          "scope": "setWithProperType",
+          "points": 24,
+          "threshold": 12,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 17,
+          "line": 82,
+          "scope": "mapping",
+          "points": 12,
+          "threshold": 12,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 4,
+          "line": 166,
+          "scope": "tryToSetValue",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 12,
+          "line": 394,
+          "scope": "setTimeField",
+          "points": 12,
+          "threshold": 12,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 3,
+          "line": 82,
+          "scope": "mapping",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 394,
+          "scope": "setTimeField",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        }
+      ],
+      "score": 0,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "Discarded call result"
+      ]
+    },
+    {
+      "path": "tree.go",
+      "language": "Go",
+      "sloc": 652,
+      "functions": 15,
+      "annotated": 15,
+      "effects": [
+        {
+          "line": 240,
+          "name": "panic"
+        },
+        {
+          "line": 253,
+          "name": "panic"
+        },
+        {
+          "line": 272,
+          "name": "panic"
+        },
+        {
+          "line": 308,
+          "name": "panic"
+        },
+        {
+          "line": 314,
+          "name": "panic"
+        },
+        {
+          "line": 355,
+          "name": "panic"
+        },
+        {
+          "line": 363,
+          "name": "panic"
+        },
+        {
+          "line": 373,
+          "name": "panic"
+        },
+        {
+          "line": 592,
+          "name": "panic"
+        },
+        {
+          "line": 884,
+          "name": "panic"
+        }
+      ],
+      "checks": [
+        {
+          "line": 48,
+          "title": "Discarded call result",
+          "action": "Check whether the discarded final result is an error. Handle or document it explicitly."
+        },
+        {
+          "line": 237,
+          "title": "Discarded call result",
+          "action": "Check whether the discarded final result is an error. Handle or document it explicitly."
+        },
+        {
+          "line": 361,
+          "title": "Discarded call result",
+          "action": "Check whether the discarded final result is an error. Handle or document it explicitly."
+        },
+        {
+          "line": 781,
+          "title": "Discarded call result",
+          "action": "Check whether the discarded final result is an error. Handle or document it explicitly."
+        }
+      ],
+      "imports": [
+        "internal/bytesconv/bytesconv.go"
+      ],
+      "dependents": [
+        "ginS/gins.go"
+      ],
+      "tests": [
+        "tree_test.go"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 22,
+          "line": 145,
+          "scope": "addRoute",
+          "points": 24,
+          "threshold": 12,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 60,
+          "line": 428,
+          "scope": "getValue",
+          "points": 24,
+          "threshold": 12,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 8,
+          "line": 476,
+          "scope": "getValue",
+          "points": 24,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 47,
+          "line": 718,
+          "scope": "findCaseInsensitivePathRec",
+          "points": 24,
+          "threshold": 12,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 6,
+          "line": 741,
+          "scope": "findCaseInsensitivePathRec",
+          "points": 24,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 189,
+          "line": 428,
+          "scope": "getValue",
+          "points": 16,
+          "threshold": 80,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 4,
+          "line": 202,
+          "scope": "addRoute",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 14,
+          "line": 298,
+          "scope": "insertChild",
+          "points": 12,
+          "threshold": 12,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 85,
+          "line": 145,
+          "scope": "addRoute",
+          "points": 8,
+          "threshold": 80,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 82,
+          "line": 298,
+          "scope": "insertChild",
+          "points": 8,
+          "threshold": 80,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 124,
+          "line": 718,
+          "scope": "findCaseInsensitivePathRec",
+          "points": 8,
+          "threshold": 80,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 718,
+          "scope": "findCaseInsensitivePathRec",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "condition",
+          "value": 5,
+          "line": 226,
+          "scope": "addRoute",
+          "points": 6,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "condition",
+          "value": 4,
+          "line": 741,
+          "scope": "findCaseInsensitivePathRec",
+          "points": 6,
+          "threshold": 4,
+          "peer": null
+        }
+      ],
+      "score": 0,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "Possible external effects",
+        "Discarded call result"
+      ]
+    },
+    {
+      "path": "path.go",
+      "language": "Go",
+      "sloc": 81,
+      "functions": 2,
+      "annotated": 2,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "ginS/gins.go"
+      ],
+      "tests": [
+        "path_test.go"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 27,
+          "line": 21,
+          "scope": "cleanPath",
+          "points": 24,
+          "threshold": 12,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 5,
+          "line": 83,
+          "scope": "cleanPath",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 21,
+          "scope": "cleanPath",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        }
+      ],
+      "score": 56,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90"
+      ]
+    },
+    {
+      "path": "context.go",
+      "language": "Go",
+      "sloc": 879,
+      "functions": 143,
+      "annotated": 143,
+      "effects": [
+        {
+          "line": 254,
+          "name": "panic"
+        },
+        {
+          "line": 300,
+          "name": "panic"
+        },
+        {
+          "line": 711,
+          "name": "os.MkdirAll"
+        },
+        {
+          "line": 714,
+          "name": "os.Chmod"
+        },
+        {
+          "line": 718,
+          "name": "os.Create"
+        },
+        {
+          "line": 945,
+          "name": "net.ParseIP"
+        },
+        {
+          "line": 964,
+          "name": "net.SplitHostPort"
+        },
+        {
+          "line": 1048,
+          "name": "http.SetCookie"
+        },
+        {
+          "line": 1070,
+          "name": "http.SetCookie"
+        },
+        {
+          "line": 1211,
+          "name": "http.ServeFile"
+        },
+        {
+          "line": 1222,
+          "name": "http.FileServer"
+        },
+        {
+          "line": 1222,
+          "name": "http.FileServer"
+        },
+        {
+          "line": 1239,
+          "name": "http.ServeFile"
+        }
+      ],
+      "checks": [
+        {
+          "line": 506,
+          "title": "Discarded call result",
+          "action": "Check whether the discarded final result is an error. Handle or document it explicitly."
+        },
+        {
+          "line": 544,
+          "title": "Discarded call result",
+          "action": "Check whether the discarded final result is an error. Handle or document it explicitly."
+        },
+        {
+          "line": 568,
+          "title": "Discarded call result",
+          "action": "Check whether the discarded final result is an error. Handle or document it explicitly."
+        },
+        {
+          "line": 582,
+          "title": "Discarded call result",
+          "action": "Check whether the discarded final result is an error. Handle or document it explicitly."
+        },
+        {
+          "line": 614,
+          "title": "Discarded call result",
+          "action": "Check whether the discarded final result is an error. Handle or document it explicitly."
+        },
+        {
+          "line": 641,
+          "title": "Discarded call result",
+          "action": "Check whether the discarded final result is an error. Handle or document it explicitly."
+        },
+        {
+          "line": 1082,
+          "title": "Discarded call result",
+          "action": "Check whether the discarded final result is an error. Handle or document it explicitly."
+        },
+        {
+          "line": 1098,
+          "title": "Discarded call result",
+          "action": "Check whether the discarded final result is an error. Handle or document it explicitly."
+        }
+      ],
+      "imports": [
+        "binding/binding.go",
+        "binding/binding_nomsgpack.go",
+        "binding/default_validator.go",
+        "binding/form.go",
+        "binding/form_mapping.go",
+        "binding/header.go",
+        "binding/json.go",
+        "binding/msgpack.go",
+        "binding/multipart_form_mapping.go",
+        "binding/plain.go",
+        "binding/protobuf.go",
+        "binding/query.go",
+        "binding/toml.go",
+        "binding/uri.go",
+        "binding/xml.go",
+        "binding/yaml.go",
+        "render/data.go",
+        "render/html.go",
+        "render/json.go",
+        "render/msgpack.go",
+        "render/protobuf.go",
+        "render/reader.go",
+        "render/redirect.go",
+        "render/render.go",
+        "render/text.go",
+        "render/toml.go",
+        "render/xml.go",
+        "render/yaml.go"
+      ],
+      "dependents": [
+        "ginS/gins.go"
+      ],
+      "tests": [
+        "context_test.go"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "depth",
+          "value": 4,
+          "line": 1329,
+          "scope": "NegotiateFormat",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 878,
+          "scope": "ShouldBindBodyWith",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 3,
+          "line": 925,
+          "scope": "ClientIP",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "parameters",
+          "value": 7,
+          "line": 1044,
+          "scope": "SetCookie",
+          "points": 6,
+          "threshold": 6,
+          "peer": null,
+          "action": "Check call sites and defaults before grouping inputs into a struct."
+        }
+      ],
+      "score": 66,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "Possible external effects",
+        "Discarded call result"
+      ]
+    },
+    {
+      "path": "gin.go",
+      "language": "Go",
+      "sloc": 543,
+      "functions": 50,
+      "annotated": 50,
+      "effects": [
+        {
+          "line": 424,
+          "name": "net.ParseCIDR"
+        },
+        {
+          "line": 448,
+          "name": "net.ParseIP"
+        },
+        {
+          "line": 448,
+          "name": "net.ParseIP"
+        },
+        {
+          "line": 479,
+          "name": "net.ParseIP"
+        },
+        {
+          "line": 516,
+          "name": "net.ParseIP"
+        },
+        {
+          "line": 540,
+          "name": "http.ListenAndServe"
+        },
+        {
+          "line": 556,
+          "name": "http.ListenAndServeTLS"
+        },
+        {
+          "line": 572,
+          "name": "net.Listen"
+        },
+        {
+          "line": 577,
+          "name": "os.Remove"
+        },
+        {
+          "line": 579,
+          "name": "http.Serve"
+        },
+        {
+          "line": 595,
+          "name": "os.NewFile"
+        },
+        {
+          "line": 596,
+          "name": "net.FileListener"
+        },
+        {
+          "line": 632,
+          "name": "http.Serve"
+        },
+        {
+          "line": 786,
+          "name": "http.Redirect"
+        }
+      ],
+      "checks": [],
+      "imports": [
+        "internal/bytesconv/bytesconv.go",
+        "internal/fs/fs.go",
+        "render/data.go",
+        "render/html.go",
+        "render/json.go",
+        "render/msgpack.go",
+        "render/protobuf.go",
+        "render/reader.go",
+        "render/redirect.go",
+        "render/render.go",
+        "render/text.go",
+        "render/toml.go",
+        "render/xml.go",
+        "render/yaml.go"
+      ],
+      "dependents": [
+        "ginS/gins.go"
+      ],
+      "tests": [
+        "gin_test.go"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 20,
+          "line": 661,
+          "scope": "handleHTTPRequest",
+          "points": 24,
+          "threshold": 12,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 661,
+          "scope": "handleHTTPRequest",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        }
+      ],
+      "score": 68,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "Possible external effects"
+      ]
+    },
+    {
+      "path": "recovery.go",
+      "language": "Go",
+      "sloc": 133,
+      "functions": 12,
+      "annotated": 12,
+      "effects": [
+        {
+          "line": 130,
+          "name": "os.ReadFile"
+        }
+      ],
+      "checks": [
+        {
+          "line": 101,
+          "title": "Discarded call result",
+          "action": "Check whether the discarded final result is an error. Handle or document it explicitly."
+        }
+      ],
+      "imports": [
+        "internal/bytesconv/bytesconv.go"
+      ],
+      "dependents": [
+        "ginS/gins.go"
+      ],
+      "tests": [
+        "recovery_test.go"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "depth",
+          "value": 4,
+          "line": 65,
+          "scope": "CustomRecoveryWithWriter.<anonymous@55>.<anonymous@56>",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        }
+      ],
+      "score": 88,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "Possible external effects",
+        "Discarded call result"
+      ]
+    },
+    {
+      "path": "logger.go",
+      "language": "Go",
+      "sloc": 190,
+      "functions": 15,
+      "annotated": 15,
+      "effects": [
+        {
+          "line": 227,
+          "name": "os.Getenv"
+        }
+      ],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "ginS/gins.go"
+      ],
+      "tests": [
+        "logger_test.go"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "condition",
+          "value": 4,
+          "line": 227,
+          "scope": "LoggerWithConfig",
+          "points": 6,
+          "threshold": 4,
+          "peer": null
+        }
+      ],
+      "score": 94,
+      "priority": "Guided",
+      "reasons": [
+        "Possible external effects"
+      ]
+    },
+    {
+      "path": "binding/binding_nomsgpack.go",
+      "language": "Go",
+      "sloc": 73,
+      "functions": 2,
+      "annotated": 2,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "context.go",
+        "deprecated.go",
+        "mode.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "binding/form.go",
+      "language": "Go",
+      "sloc": 50,
+      "functions": 6,
+      "annotated": 6,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "context.go",
+        "deprecated.go",
+        "mode.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "binding/header.go",
+      "language": "Go",
+      "sloc": 24,
+      "functions": 4,
+      "annotated": 4,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "context.go",
+        "deprecated.go",
+        "mode.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "binding/plain.go",
+      "language": "Go",
+      "sloc": 43,
+      "functions": 4,
+      "annotated": 4,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "internal/bytesconv/bytesconv.go"
+      ],
+      "dependents": [
+        "context.go",
+        "deprecated.go",
+        "mode.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "binding/protobuf.go",
+      "language": "Go",
+      "sloc": 28,
+      "functions": 3,
+      "annotated": 3,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "context.go",
+        "deprecated.go",
+        "mode.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "binding/query.go",
+      "language": "Go",
+      "sloc": 13,
+      "functions": 2,
+      "annotated": 2,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "context.go",
+        "deprecated.go",
+        "mode.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "binding/uri.go",
+      "language": "Go",
+      "sloc": 11,
+      "functions": 2,
+      "annotated": 2,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "context.go",
+        "deprecated.go",
+        "mode.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "codec/json/api.go",
+      "language": "Go",
+      "sloc": 19,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "binding/form_mapping.go",
+        "binding/json.go",
+        "errors.go",
+        "render/json.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "codec/json/go_json.go",
+      "language": "Go",
+      "sloc": 25,
+      "functions": 6,
+      "annotated": 6,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "binding/form_mapping.go",
+        "binding/json.go",
+        "errors.go",
+        "render/json.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "codec/json/json.go",
+      "language": "Go",
+      "sloc": 25,
+      "functions": 6,
+      "annotated": 6,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "binding/form_mapping.go",
+        "binding/json.go",
+        "errors.go",
+        "render/json.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "codec/json/jsoniter.go",
+      "language": "Go",
+      "sloc": 26,
+      "functions": 6,
+      "annotated": 6,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "binding/form_mapping.go",
+        "binding/json.go",
+        "errors.go",
+        "render/json.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "codec/json/sonic.go",
+      "language": "Go",
+      "sloc": 26,
+      "functions": 6,
+      "annotated": 6,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "binding/form_mapping.go",
+        "binding/json.go",
+        "errors.go",
+        "render/json.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "context_appengine.go",
+      "language": "Go",
+      "sloc": 4,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "ginS/gins.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "doc.go",
+      "language": "Go",
+      "sloc": 1,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "ginS/gins.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "fs.go",
+      "language": "Go",
+      "sloc": 28,
+      "functions": 3,
+      "annotated": 3,
+      "effects": [
+        {
+          "line": 43,
+          "name": "http.Dir"
+        }
+      ],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "ginS/gins.go"
+      ],
+      "tests": [
+        "fs_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "Possible external effects"
+      ]
+    },
+    {
+      "path": "ginS/gins.go",
+      "language": "Go",
+      "sloc": 92,
+      "functions": 27,
+      "annotated": 27,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "auth.go",
+        "context.go",
+        "context_appengine.go",
+        "debug.go",
+        "deprecated.go",
+        "doc.go",
+        "errors.go",
+        "fs.go",
+        "gin.go",
+        "logger.go",
+        "mode.go",
+        "path.go",
+        "recovery.go",
+        "response_writer.go",
+        "routergroup.go",
+        "test_helpers.go",
+        "tree.go",
+        "utils.go",
+        "version.go"
+      ],
+      "dependents": [],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "mode.go",
+      "language": "Go",
+      "sloc": 61,
+      "functions": 6,
+      "annotated": 6,
+      "effects": [
+        {
+          "line": 53,
+          "name": "os.Getenv"
+        },
+        {
+          "line": 75,
+          "name": "panic"
+        }
+      ],
+      "checks": [],
+      "imports": [
+        "binding/binding.go",
+        "binding/binding_nomsgpack.go",
+        "binding/default_validator.go",
+        "binding/form.go",
+        "binding/form_mapping.go",
+        "binding/header.go",
+        "binding/json.go",
+        "binding/msgpack.go",
+        "binding/multipart_form_mapping.go",
+        "binding/plain.go",
+        "binding/protobuf.go",
+        "binding/query.go",
+        "binding/toml.go",
+        "binding/uri.go",
+        "binding/xml.go",
+        "binding/yaml.go"
+      ],
+      "dependents": [
+        "ginS/gins.go"
+      ],
+      "tests": [
+        "mode_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "Possible external effects"
+      ]
+    },
+    {
+      "path": "render/data.go",
+      "language": "Go",
+      "sloc": 14,
+      "functions": 2,
+      "annotated": 2,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "context.go",
+        "gin.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "render/html.go",
+      "language": "Go",
+      "sloc": 71,
+      "functions": 5,
+      "annotated": 5,
+      "effects": [
+        {
+          "line": 85,
+          "name": "panic"
+        }
+      ],
+      "checks": [],
+      "imports": [
+        "internal/fs/fs.go"
+      ],
+      "dependents": [
+        "context.go",
+        "gin.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found",
+        "Possible external effects"
+      ]
+    },
+    {
+      "path": "render/json.go",
+      "language": "Go",
+      "sloc": 139,
+      "functions": 13,
+      "annotated": 13,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "codec/json/api.go",
+        "codec/json/go_json.go",
+        "codec/json/json.go",
+        "codec/json/jsoniter.go",
+        "codec/json/sonic.go",
+        "internal/bytesconv/bytesconv.go"
+      ],
+      "dependents": [
+        "context.go",
+        "gin.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "render/msgpack.go",
+      "language": "Go",
+      "sloc": 23,
+      "functions": 3,
+      "annotated": 3,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "context.go",
+        "gin.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "render/protobuf.go",
+      "language": "Go",
+      "sloc": 21,
+      "functions": 2,
+      "annotated": 2,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "context.go",
+        "gin.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "render/redirect.go",
+      "language": "Go",
+      "sloc": 18,
+      "functions": 2,
+      "annotated": 2,
+      "effects": [
+        {
+          "line": 22,
+          "name": "panic"
+        },
+        {
+          "line": 24,
+          "name": "http.Redirect"
+        }
+      ],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "context.go",
+        "gin.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found",
+        "Possible external effects"
+      ]
+    },
+    {
+      "path": "render/text.go",
+      "language": "Go",
+      "sloc": 26,
+      "functions": 3,
+      "annotated": 3,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "internal/bytesconv/bytesconv.go"
+      ],
+      "dependents": [
+        "context.go",
+        "gin.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "render/toml.go",
+      "language": "Go",
+      "sloc": 21,
+      "functions": 2,
+      "annotated": 2,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "context.go",
+        "gin.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "render/xml.go",
+      "language": "Go",
+      "sloc": 16,
+      "functions": 2,
+      "annotated": 2,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "context.go",
+        "gin.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "render/yaml.go",
+      "language": "Go",
+      "sloc": 21,
+      "functions": 2,
+      "annotated": 2,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "context.go",
+        "gin.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "routergroup.go",
+      "language": "Go",
+      "sloc": 169,
+      "functions": 26,
+      "annotated": 26,
+      "effects": [
+        {
+          "line": 105,
+          "name": "panic"
+        },
+        {
+          "line": 183,
+          "name": "panic"
+        },
+        {
+          "line": 205,
+          "name": "panic"
+        },
+        {
+          "line": 218,
+          "name": "http.StripPrefix"
+        },
+        {
+          "line": 218,
+          "name": "http.FileServer"
+        }
+      ],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "ginS/gins.go"
+      ],
+      "tests": [
+        "routergroup_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "Possible external effects"
+      ]
+    },
+    {
+      "path": "test_helpers.go",
+      "language": "Go",
+      "sloc": 15,
+      "functions": 2,
+      "annotated": 2,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "ginS/gins.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "utils.go",
+      "language": "Go",
+      "sloc": 134,
+      "functions": 16,
+      "annotated": 16,
+      "effects": [
+        {
+          "line": 25,
+          "name": "panic"
+        },
+        {
+          "line": 80,
+          "name": "panic"
+        },
+        {
+          "line": 100,
+          "name": "panic"
+        },
+        {
+          "line": 119,
+          "name": "panic"
+        },
+        {
+          "line": 143,
+          "name": "os.Getenv"
+        },
+        {
+          "line": 152,
+          "name": "panic"
+        }
+      ],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "ginS/gins.go"
+      ],
+      "tests": [
+        "utils_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "Possible external effects"
+      ]
+    },
+    {
+      "path": "version.go",
+      "language": "Go",
+      "sloc": 2,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "ginS/gins.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "auth.go",
+      "language": "Go",
+      "sloc": 80,
+      "functions": 8,
+      "annotated": 8,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "internal/bytesconv/bytesconv.go"
+      ],
+      "dependents": [
+        "ginS/gins.go"
+      ],
+      "tests": [
+        "auth_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "binding/binding.go",
+      "language": "Go",
+      "sloc": 78,
+      "functions": 2,
+      "annotated": 2,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "context.go",
+        "deprecated.go",
+        "mode.go"
+      ],
+      "tests": [
+        "binding/binding_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "binding/default_validator.go",
+      "language": "Go",
+      "sloc": 72,
+      "functions": 6,
+      "annotated": 6,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "context.go",
+        "deprecated.go",
+        "mode.go"
+      ],
+      "tests": [
+        "binding/default_validator_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "binding/json.go",
+      "language": "Go",
+      "sloc": 36,
+      "functions": 4,
+      "annotated": 4,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "codec/json/api.go",
+        "codec/json/go_json.go",
+        "codec/json/json.go",
+        "codec/json/jsoniter.go",
+        "codec/json/sonic.go"
+      ],
+      "dependents": [
+        "context.go",
+        "deprecated.go",
+        "mode.go"
+      ],
+      "tests": [
+        "binding/json_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "binding/msgpack.go",
+      "language": "Go",
+      "sloc": 24,
+      "functions": 4,
+      "annotated": 4,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "context.go",
+        "deprecated.go",
+        "mode.go"
+      ],
+      "tests": [
+        "binding/msgpack_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "binding/multipart_form_mapping.go",
+      "language": "Go",
+      "sloc": 58,
+      "functions": 3,
+      "annotated": 3,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "context.go",
+        "deprecated.go",
+        "mode.go"
+      ],
+      "tests": [
+        "binding/multipart_form_mapping_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "binding/toml.go",
+      "language": "Go",
+      "sloc": 24,
+      "functions": 4,
+      "annotated": 4,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "context.go",
+        "deprecated.go",
+        "mode.go"
+      ],
+      "tests": [
+        "binding/toml_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "binding/xml.go",
+      "language": "Go",
+      "sloc": 24,
+      "functions": 4,
+      "annotated": 4,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "context.go",
+        "deprecated.go",
+        "mode.go"
+      ],
+      "tests": [
+        "binding/xml_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "binding/yaml.go",
+      "language": "Go",
+      "sloc": 24,
+      "functions": 4,
+      "annotated": 4,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "context.go",
+        "deprecated.go",
+        "mode.go"
+      ],
+      "tests": [
+        "binding/yaml_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "debug.go",
+      "language": "Go",
+      "sloc": 89,
+      "functions": 9,
+      "annotated": 9,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "ginS/gins.go"
+      ],
+      "tests": [
+        "debug_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "deprecated.go",
+      "language": "Go",
+      "sloc": 12,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "binding/binding.go",
+        "binding/binding_nomsgpack.go",
+        "binding/default_validator.go",
+        "binding/form.go",
+        "binding/form_mapping.go",
+        "binding/header.go",
+        "binding/json.go",
+        "binding/msgpack.go",
+        "binding/multipart_form_mapping.go",
+        "binding/plain.go",
+        "binding/protobuf.go",
+        "binding/query.go",
+        "binding/toml.go",
+        "binding/uri.go",
+        "binding/xml.go",
+        "binding/yaml.go"
+      ],
+      "dependents": [
+        "ginS/gins.go"
+      ],
+      "tests": [
+        "deprecated_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "errors.go",
+      "language": "Go",
+      "sloc": 124,
+      "functions": 13,
+      "annotated": 13,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "codec/json/api.go",
+        "codec/json/go_json.go",
+        "codec/json/json.go",
+        "codec/json/jsoniter.go",
+        "codec/json/sonic.go"
+      ],
+      "dependents": [
+        "ginS/gins.go"
+      ],
+      "tests": [
+        "errors_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "internal/bytesconv/bytesconv.go",
+      "language": "Go",
+      "sloc": 10,
+      "functions": 2,
+      "annotated": 2,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "auth.go",
+        "binding/form_mapping.go",
+        "binding/plain.go",
+        "gin.go",
+        "recovery.go",
+        "render/json.go",
+        "render/text.go",
+        "tree.go"
+      ],
+      "tests": [
+        "internal/bytesconv/bytesconv_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "internal/fs/fs.go",
+      "language": "Go",
+      "sloc": 15,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "gin.go",
+        "render/html.go"
+      ],
+      "tests": [
+        "internal/fs/fs_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "render/reader.go",
+      "language": "Go",
+      "sloc": 35,
+      "functions": 3,
+      "annotated": 3,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "context.go",
+        "gin.go"
+      ],
+      "tests": [
+        "render/reader_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "render/render.go",
+      "language": "Go",
+      "sloc": 30,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "context.go",
+        "gin.go"
+      ],
+      "tests": [
+        "render/render_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "response_writer.go",
+      "language": "Go",
+      "sloc": 97,
+      "functions": 13,
+      "annotated": 13,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "ginS/gins.go"
+      ],
+      "tests": [
+        "response_writer_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    }
+  ],
+  "issues": [],
+  "tests": 36,
+  "empty": 0,
+  "signals": [
+    {
+      "label": "Setup manifest",
+      "paths": [
+        "go.mod"
+      ]
+    },
+    {
+      "label": "CI configuration",
+      "paths": [
+        ".github/workflows/codeql.yml",
+        ".github/workflows/gin.yml",
+        ".github/workflows/goreleaser.yml"
+      ]
+    },
+    {
+      "label": "Project guide",
+      "paths": [
+        "CONTRIBUTING.md",
+        "README.md"
+      ]
+    },
+    {
+      "label": "Agent instructions",
+      "paths": []
+    }
+  ],
+  "readiness": {
+    "version": 1,
+    "status": "complete",
+    "ai": {
+      "score": 72.5,
+      "dimensions": [
+        {
+          "id": "structure",
+          "label": "Code structure",
+          "weight": 25,
+          "score": 94.0,
+          "evidence": [
+            "File scores averaged · 55",
+            "32 structural findings"
+          ],
+          "action": "Start with the lowest-scoring files. Cover their existing behavior before simplifying them."
+        },
+        {
+          "id": "tests",
+          "label": "Testability",
+          "weight": 20,
+          "score": 50.9,
+          "evidence": [
+            "28 of 55 files without coverage have a candidate test link",
+            "No statement coverage was supplied.",
+            "This measures static test evidence. Tests were not run."
+          ],
+          "action": "Check unmatched files for indirect tests. Add focused tests or supply a statement coverage report."
+        },
+        {
+          "id": "documentation",
+          "label": "Documentation",
+          "weight": 15,
+          "score": 100.0,
+          "evidence": [
+            "Found · README with 20+ words",
+            "Found · Setup guidance",
+            "Found · Usage or examples",
+            "Found · Architecture or project layout"
+          ],
+          "action": "Give the README a setup path, a working example and a short map of the codebase."
+        },
+        {
+          "id": "instructions",
+          "label": "Agent instructions",
+          "weight": 15,
+          "score": 0.0,
+          "evidence": [
+            "Guide with 20+ words · 0/55 files in scope",
+            "Verification command · 0/55 files in scope",
+            "Editing boundaries · 0/55 files in scope",
+            "Coding conventions · 0/55 files in scope"
+          ],
+          "action": "Document verification commands, edit boundaries and coding conventions in AGENTS.md for the relevant directories."
+        },
+        {
+          "id": "context",
+          "label": "Context efficiency",
+          "weight": 15,
+          "score": 91.8,
+          "evidence": [
+            "51/55 files have at most 300 source lines",
+            "50/55 files have at most 8 direct local imports"
+          ],
+          "action": "Review long files and modules with many dependencies. Separate responsibilities where that makes changes easier to follow."
+        },
+        {
+          "id": "setup",
+          "label": "Development setup",
+          "weight": 10,
+          "score": 100.0,
+          "evidence": [
+            "Setup manifest · go.mod",
+            "CI configuration · .github/workflows/codeql.yml",
+            "Lock or checksum file · go.sum",
+            "Task or build file · Makefile"
+          ],
+          "action": "Provide a dependency manifest, lockfile or checksums, repeatable tasks and a CI configuration."
+        }
+      ]
+    },
+    "human": {
+      "score": 80.4,
+      "dimensions": [
+        {
+          "id": "structure",
+          "label": "Code structure",
+          "weight": 25,
+          "score": 94.0,
+          "evidence": [
+            "File scores averaged · 55",
+            "32 structural findings"
+          ],
+          "action": "Start with the lowest-scoring files. Cover their existing behavior before simplifying them."
+        },
+        {
+          "id": "tests",
+          "label": "Testability",
+          "weight": 20,
+          "score": 50.9,
+          "evidence": [
+            "28 of 55 files without coverage have a candidate test link",
+            "No statement coverage was supplied.",
+            "This measures static test evidence. Tests were not run."
+          ],
+          "action": "Check unmatched files for indirect tests. Add focused tests or supply a statement coverage report."
+        },
+        {
+          "id": "documentation",
+          "label": "Documentation",
+          "weight": 20,
+          "score": 100.0,
+          "evidence": [
+            "Found · README with 20+ words",
+            "Found · Setup guidance",
+            "Found · Usage or examples",
+            "Found · Architecture or project layout"
+          ],
+          "action": "Give the README a setup path, a working example and a short map of the codebase."
+        },
+        {
+          "id": "contributing",
+          "label": "Contributor guidance",
+          "weight": 15,
+          "score": 50.0,
+          "evidence": [
+            "Found · Guide with 20+ words",
+            "Found · Review or contribution workflow",
+            "Missing · Verification command",
+            "Missing · Style guidance"
+          ],
+          "action": "Explain the review process, style rules and how to test a change in CONTRIBUTING.md or a README contribution section."
+        },
+        {
+          "id": "context",
+          "label": "Context efficiency",
+          "weight": 10,
+          "score": 91.8,
+          "evidence": [
+            "51/55 files have at most 300 source lines",
+            "50/55 files have at most 8 direct local imports"
+          ],
+          "action": "Review long files and modules with many dependencies. Separate responsibilities where that makes changes easier to follow."
+        },
+        {
+          "id": "setup",
+          "label": "Development setup",
+          "weight": 10,
+          "score": 100.0,
+          "evidence": [
+            "Setup manifest · go.mod",
+            "CI configuration · .github/workflows/codeql.yml",
+            "Lock or checksum file · go.sum",
+            "Task or build file · Makefile"
+          ],
+          "action": "Provide a dependency manifest, lockfile or checksums, repeatable tasks and a CI configuration."
+        }
+      ]
+    }
+  },
+  "source": {
+    "repo": "gin-gonic/gin",
+    "language": "Go",
+    "tag": "v1.11.0",
+    "commit": "6ad6205e9c94a4b8a320219e28c37c29d22a7a2c",
+    "sha256": "c96267cb1b79db586c5509364c5501a2273fdbe7299fe7e43cf28409decd8254"
+  }
+}

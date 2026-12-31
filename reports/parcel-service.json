@@ -1,0 +1,620 @@
+{
+  "schema": 1,
+  "project": "parcel-service",
+  "created": "2026-12-31T21:54:57.755125Z",
+  "engine": "rust/0.1.0",
+  "scope": {
+    "languages": [],
+    "exclude": []
+  },
+  "rubric": {
+    "rules": {
+      "branches": {
+        "title": "Complex control flow",
+        "unit": "path complexity",
+        "threshold": 10,
+        "points": 12,
+        "severe": 16,
+        "severe_points": 24,
+        "action": "Test each decision outcome, then separate independent cases into named functions."
+      },
+      "depth": {
+        "title": "Deep nesting",
+        "unit": "nested levels",
+        "threshold": 4,
+        "points": 12,
+        "severe": 6,
+        "severe_points": 24,
+        "action": "Cover the innermost branch and early exits. Use guard clauses to flatten the path."
+      },
+      "regions": {
+        "title": "Repeated nested logic",
+        "unit": "nested regions",
+        "threshold": 2,
+        "points": 8,
+        "severe": 4,
+        "severe_points": 16,
+        "action": "Identify the input and output of each region. Extract one stage at a time."
+      },
+      "condition": {
+        "title": "Complex condition",
+        "unit": "Boolean terms",
+        "threshold": 4,
+        "points": 6,
+        "severe": 7,
+        "severe_points": 12,
+        "action": "Write a truth table for boundary cases. Name the predicates and preserve short-circuit order."
+      },
+      "parameters": {
+        "title": "Long parameter list",
+        "unit": "parameters",
+        "threshold": 6,
+        "points": 6,
+        "severe": 9,
+        "severe_points": 12,
+        "action": "Check all callers before grouping related inputs or introducing keyword-only arguments."
+      },
+      "length": {
+        "title": "Long function",
+        "unit": "source lines",
+        "threshold": 60,
+        "points": 8,
+        "severe": 100,
+        "severe_points": 16,
+        "action": "Pin the current output with a test. Extract a cohesive calculation with explicit inputs."
+      },
+      "duplicate": {
+        "title": "Duplicate function body",
+        "unit": "body lines",
+        "threshold": 8,
+        "points": 10,
+        "severe": 25,
+        "severe_points": 18,
+        "action": "Compare the two contracts before sharing an implementation. Test both entry points."
+      },
+      "cycle": {
+        "title": "Circular imports",
+        "unit": "modules in cycle",
+        "threshold": 2,
+        "points": 10,
+        "severe": 5,
+        "severe_points": 20,
+        "action": "Check import order in isolation. Move shared types or constants to an independent module."
+      }
+    },
+    "highBelow": 70,
+    "routineFrom": 90,
+    "coverageMin": 80
+  },
+  "languageLimits": {
+    "JavaScript": {
+      "parameters": [
+        5,
+        8
+      ],
+      "length": [
+        50,
+        90
+      ]
+    },
+    "TypeScript": {
+      "parameters": [
+        5,
+        8
+      ],
+      "length": [
+        50,
+        90
+      ]
+    },
+    "Go": {
+      "branches": [
+        12,
+        20
+      ],
+      "length": [
+        80,
+        130
+      ]
+    }
+  },
+  "scoreGuide": {
+    "ai": {
+      "label": "AI readiness",
+      "field": "readiness.ai.score",
+      "description": "Can a coding agent find the relevant code, follow editing rules and verify a change?"
+    },
+    "human": {
+      "label": "Human readiness",
+      "field": "readiness.human.score",
+      "description": "Can a new contributor set up the project, run tests and submit a change for review?"
+    },
+    "structure": {
+      "label": "Code Structure Score",
+      "field": "summary.score",
+      "description": "Average file score after deductions for complexity, duplication and import cycles."
+    }
+  },
+  "summary": {
+    "score": 89.0,
+    "sloc": 67,
+    "files": 8,
+    "checks": 0,
+    "findings": 10,
+    "supported": 5,
+    "counts": {
+      "High": 2,
+      "Guided": 3,
+      "Routine": 3
+    }
+  },
+  "languages": {
+    "Python": {
+      "score": 89.0,
+      "sloc": 67,
+      "files": 8,
+      "checks": 0,
+      "findings": 10,
+      "supported": 5,
+      "counts": {
+        "High": 2,
+        "Guided": 3,
+        "Routine": 3
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "parcel/routing.py",
+      "language": "Python",
+      "sloc": 17,
+      "functions": 1,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "parcel/dispatch.py"
+      ],
+      "tests": [
+        "tests/test_parcel.py"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 14,
+          "line": 4,
+          "scope": "choose_carrier",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 5,
+          "line": 10,
+          "scope": "choose_carrier",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 4,
+          "scope": "choose_carrier",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "parameters",
+          "value": 6,
+          "line": 4,
+          "scope": "choose_carrier",
+          "points": 6,
+          "threshold": 6,
+          "peer": null
+        },
+        {
+          "rule": "condition",
+          "value": 4,
+          "line": 17,
+          "scope": "choose_carrier",
+          "points": 6,
+          "threshold": 4,
+          "peer": null
+        }
+      ],
+      "score": 56,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90"
+      ]
+    },
+    {
+      "path": "parcel/pricing.py",
+      "language": "Python",
+      "sloc": 22,
+      "functions": 1,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "parcel/weights.py"
+      ],
+      "dependents": [],
+      "tests": [
+        "tests/test_parcel.py"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 10,
+          "line": 4,
+          "scope": "quote",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 4,
+          "line": 10,
+          "scope": "quote",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 4,
+          "scope": "quote",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "parameters",
+          "value": 7,
+          "line": 4,
+          "scope": "quote",
+          "points": 6,
+          "threshold": 6,
+          "peer": null
+        }
+      ],
+      "score": 62,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90"
+      ]
+    },
+    {
+      "path": "parcel/labels.py",
+      "language": "Python",
+      "sloc": 8,
+      "functions": 1,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "parcel/validation.py"
+      ],
+      "dependents": [],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "parameters",
+          "value": 6,
+          "line": 4,
+          "scope": "shipping_label",
+          "points": 6,
+          "threshold": 6,
+          "peer": null
+        }
+      ],
+      "score": 94,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "parcel/dispatch.py",
+      "language": "Python",
+      "sloc": 6,
+      "functions": 1,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "parcel/routing.py"
+      ],
+      "dependents": [],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "parcel/storage.py",
+      "language": "Python",
+      "sloc": 4,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [
+        {
+          "line": 6,
+          "name": "path.write_text"
+        }
+      ],
+      "checks": [],
+      "imports": [],
+      "dependents": [],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found",
+        "Possible external effects"
+      ]
+    },
+    {
+      "path": "parcel/tracking.py",
+      "language": "Python",
+      "sloc": 4,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [],
+      "tests": [
+        "tests/test_parcel.py"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "parcel/validation.py",
+      "language": "Python",
+      "sloc": 2,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "parcel/labels.py"
+      ],
+      "tests": [
+        "tests/test_parcel.py"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "parcel/weights.py",
+      "language": "Python",
+      "sloc": 4,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "parcel/pricing.py"
+      ],
+      "tests": [
+        "tests/test_parcel.py"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    }
+  ],
+  "issues": [],
+  "tests": 1,
+  "empty": 1,
+  "signals": [
+    {
+      "label": "Setup manifest",
+      "paths": [
+        "pyproject.toml"
+      ]
+    },
+    {
+      "label": "CI configuration",
+      "paths": []
+    },
+    {
+      "label": "Project guide",
+      "paths": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "Agent instructions",
+      "paths": []
+    }
+  ],
+  "readiness": {
+    "version": 1,
+    "status": "complete",
+    "ai": {
+      "score": 59.8,
+      "dimensions": [
+        {
+          "id": "structure",
+          "label": "Code structure",
+          "weight": 25,
+          "score": 89.0,
+          "evidence": [
+            "File scores averaged · 8",
+            "10 structural findings"
+          ],
+          "action": "Start with the lowest-scoring files. Cover their existing behavior before simplifying them."
+        },
+        {
+          "id": "tests",
+          "label": "Testability",
+          "weight": 20,
+          "score": 62.5,
+          "evidence": [
+            "5 of 8 files without coverage have a candidate test link",
+            "No statement coverage was supplied.",
+            "This measures static test evidence. Tests were not run."
+          ],
+          "action": "Check unmatched files for indirect tests. Add focused tests or supply a statement coverage report."
+        },
+        {
+          "id": "documentation",
+          "label": "Documentation",
+          "weight": 15,
+          "score": 50.0,
+          "evidence": [
+            "Found · README with 20+ words",
+            "Missing · Setup guidance",
+            "Found · Usage or examples",
+            "Missing · Architecture or project layout"
+          ],
+          "action": "Give the README a setup path, a working example and a short map of the codebase."
+        },
+        {
+          "id": "instructions",
+          "label": "Agent instructions",
+          "weight": 15,
+          "score": 0.0,
+          "evidence": [
+            "Guide with 20+ words · 0/8 files in scope",
+            "Verification command · 0/8 files in scope",
+            "Editing boundaries · 0/8 files in scope",
+            "Coding conventions · 0/8 files in scope"
+          ],
+          "action": "Document verification commands, edit boundaries and coding conventions in AGENTS.md for the relevant directories."
+        },
+        {
+          "id": "context",
+          "label": "Context efficiency",
+          "weight": 15,
+          "score": 100.0,
+          "evidence": [
+            "8/8 files have at most 300 source lines",
+            "8/8 files have at most 8 direct local imports"
+          ],
+          "action": "Review long files and modules with many dependencies. Separate responsibilities where that makes changes easier to follow."
+        },
+        {
+          "id": "setup",
+          "label": "Development setup",
+          "weight": 10,
+          "score": 25.0,
+          "evidence": [
+            "Setup manifest · pyproject.toml",
+            "Missing · CI configuration",
+            "Missing · Lock or checksum file",
+            "Missing · Task or build file"
+          ],
+          "action": "Provide a dependency manifest, lockfile or checksums, repeatable tasks and a CI configuration."
+        }
+      ]
+    },
+    "human": {
+      "score": 57.3,
+      "dimensions": [
+        {
+          "id": "structure",
+          "label": "Code structure",
+          "weight": 25,
+          "score": 89.0,
+          "evidence": [
+            "File scores averaged · 8",
+            "10 structural findings"
+          ],
+          "action": "Start with the lowest-scoring files. Cover their existing behavior before simplifying them."
+        },
+        {
+          "id": "tests",
+          "label": "Testability",
+          "weight": 20,
+          "score": 62.5,
+          "evidence": [
+            "5 of 8 files without coverage have a candidate test link",
+            "No statement coverage was supplied.",
+            "This measures static test evidence. Tests were not run."
+          ],
+          "action": "Check unmatched files for indirect tests. Add focused tests or supply a statement coverage report."
+        },
+        {
+          "id": "documentation",
+          "label": "Documentation",
+          "weight": 20,
+          "score": 50.0,
+          "evidence": [
+            "Found · README with 20+ words",
+            "Missing · Setup guidance",
+            "Found · Usage or examples",
+            "Missing · Architecture or project layout"
+          ],
+          "action": "Give the README a setup path, a working example and a short map of the codebase."
+        },
+        {
+          "id": "contributing",
+          "label": "Contributor guidance",
+          "weight": 15,
+          "score": 0.0,
+          "evidence": [
+            "Missing · Guide with 20+ words",
+            "Missing · Review or contribution workflow",
+            "Missing · Verification command",
+            "Missing · Style guidance"
+          ],
+          "action": "Explain the review process, style rules and how to test a change in CONTRIBUTING.md or a README contribution section."
+        },
+        {
+          "id": "context",
+          "label": "Context efficiency",
+          "weight": 10,
+          "score": 100.0,
+          "evidence": [
+            "8/8 files have at most 300 source lines",
+            "8/8 files have at most 8 direct local imports"
+          ],
+          "action": "Review long files and modules with many dependencies. Separate responsibilities where that makes changes easier to follow."
+        },
+        {
+          "id": "setup",
+          "label": "Development setup",
+          "weight": 10,
+          "score": 25.0,
+          "evidence": [
+            "Setup manifest · pyproject.toml",
+            "Missing · CI configuration",
+            "Missing · Lock or checksum file",
+            "Missing · Task or build file"
+          ],
+          "action": "Provide a dependency manifest, lockfile or checksums, repeatable tasks and a CI configuration."
+        }
+      ]
+    }
+  }
+}

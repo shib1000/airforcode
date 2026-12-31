@@ -1,0 +1,85 @@
+<!doctype html>
+<!-- AIR for Code / offline report -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>AIR for Code</title>
+<style><!--STYLE--></style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="ico-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+  <symbol id="ico-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="ico-folder" viewBox="0 0 24 24"><path d="M3 6q0-2 2-2h5l2 3h7q2 0 2 2v9q0 2-2 2H5q-2 0-2-2Z"/></symbol>
+  <symbol id="ico-code" viewBox="0 0 24 24"><path d="m7 8-5 4 5 4m10-8 5 4-5 4M14 4l-4 16"/></symbol>
+  <symbol id="ico-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="ico-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="ico-minus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+  <symbol id="ico-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="ico-filter" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
+  <symbol id="ico-file" viewBox="0 0 24 24"><path d="M14 3H6q-2 0-2 2v14q0 2 2 2h12q2 0 2-2V9l-6-6v6h6M10 13l-2 2 2 2m4-4 2 2-2 2"/></symbol>
+  <symbol id="ico-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="ico-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="ico-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="ico-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.1"/></symbol>
+  <symbol id="ico-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="6" r="2"/><path d="M6 7v10m12-9c0 6-12 2-12 9"/></symbol>
+</svg>
+<header>
+ <div class="wrap bar">
+  <div class="brand">
+   <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5746dc"/><path d="M7 24a12 12 0 1 1 22 0" stroke="#d2cdff" fill="none" stroke-width="3" stroke-linecap="round"/><path d="m18 21 7-9" stroke="white" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="21" r="3.5" fill="white"/></svg>
+   AIR for Code
+  </div>
+  <div class="actions">
+   <button class="plain" data-modal="method"><svg class="icon"><use href="#ico-book"/></svg>Methodology</button>
+   <button class="accent" id="export"><svg class="icon"><use href="#ico-download"/></svg>Export JSON</button>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="heading">
+   <div>
+    <h1>Readiness overview</h1>
+    <div id="metadata" class="metadata"></div>
+   </div>
+   <button class="outline" data-modal="load"><svg class="icon"><use href="#ico-folder"/></svg>Open scan</button>
+ </div>
+ <div id="notices"></div>
+ <section id="readiness" aria-label="Project readiness"></section>
+ <nav id="languages" aria-label="Language filter"></nav>
+ <section class="cards" id="overview" aria-label="Scan summary"></section>
+ <section class="workspace" aria-label="Findings">
+  <div class="panel explorer">
+   <div class="tools">
+    <h2>Files <span id="fileCount" class="count"></span></h2>
+    <div class="search"><svg class="icon"><use href="#ico-search"/></svg><input type="search" id="query" placeholder="Search files" aria-label="Search files"></div>
+    <div class="select">
+      <svg class="icon"><use href="#ico-filter"/></svg>
+      <select id="filter" aria-label="Filter review priority">
+       <option value="">All priorities</option><option>High</option><option>Guided</option><option>Routine</option>
+      </select>
+      <svg class="icon"><use href="#ico-down"/></svg>
+    </div>
+   </div>
+   <div class="table-head columns">
+    <button data-sort="path">File</button><button data-sort="score">Score</button>
+    <button data-sort="findings">Findings</button><button data-sort="priority">Priority</button>
+   </div>
+   <div id="rows"></div>
+   <div class="pager" id="pager"></div>
+  </div>
+  <aside class="panel" id="detail" aria-label="Selected file" tabindex="-1"></aside>
+ </section>
+ <footer>Local source analysis <span>•</span> Static checks only <span>•</span> No tests executed</footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+ <div class="dialog-head"><h2 id="dialogTitle"></h2><button class="small" aria-label="Close" id="close"><svg class="icon"><use href="#ico-close"/></svg></button></div>
+ <div id="dialogBody"></div>
+</dialog>
+<script type="application/json" id="report"><!--DATA--></script>
+<script><!--SCRIPT--></script>
+</body>
+</html>

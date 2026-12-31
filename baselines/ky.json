@@ -1,0 +1,1769 @@
+{
+  "schema": 1,
+  "project": "ky",
+  "created": "2026-12-31T21:47:27.758864Z",
+  "engine": "rust/0.1.0",
+  "scope": {
+    "languages": [
+      "TypeScript"
+    ],
+    "exclude": [
+      "docs",
+      "examples",
+      "benchmarks",
+      "benches",
+      "fuzz",
+      "fixtures",
+      "__fixtures__",
+      "testdata",
+      "tests/ui",
+      "test-d",
+      "scripts",
+      "sandbox",
+      "perf-measures",
+      "*.config.*",
+      "*.d.ts",
+      "*.min.js",
+      "build.rs",
+      "setup.py"
+    ]
+  },
+  "rubric": {
+    "rules": {
+      "branches": {
+        "title": "Complex control flow",
+        "unit": "path complexity",
+        "threshold": 10,
+        "points": 12,
+        "severe": 16,
+        "severe_points": 24,
+        "action": "Test each decision outcome, then separate independent cases into named functions."
+      },
+      "depth": {
+        "title": "Deep nesting",
+        "unit": "nested levels",
+        "threshold": 4,
+        "points": 12,
+        "severe": 6,
+        "severe_points": 24,
+        "action": "Cover the innermost branch and early exits. Use guard clauses to flatten the path."
+      },
+      "regions": {
+        "title": "Repeated nested logic",
+        "unit": "nested regions",
+        "threshold": 2,
+        "points": 8,
+        "severe": 4,
+        "severe_points": 16,
+        "action": "Identify the input and output of each region. Extract one stage at a time."
+      },
+      "condition": {
+        "title": "Complex condition",
+        "unit": "Boolean terms",
+        "threshold": 4,
+        "points": 6,
+        "severe": 7,
+        "severe_points": 12,
+        "action": "Write a truth table for boundary cases. Name the predicates and preserve short-circuit order."
+      },
+      "parameters": {
+        "title": "Long parameter list",
+        "unit": "parameters",
+        "threshold": 6,
+        "points": 6,
+        "severe": 9,
+        "severe_points": 12,
+        "action": "Check all callers before grouping related inputs or introducing keyword-only arguments."
+      },
+      "length": {
+        "title": "Long function",
+        "unit": "source lines",
+        "threshold": 60,
+        "points": 8,
+        "severe": 100,
+        "severe_points": 16,
+        "action": "Pin the current output with a test. Extract a cohesive calculation with explicit inputs."
+      },
+      "duplicate": {
+        "title": "Duplicate function body",
+        "unit": "body lines",
+        "threshold": 8,
+        "points": 10,
+        "severe": 25,
+        "severe_points": 18,
+        "action": "Compare the two contracts before sharing an implementation. Test both entry points."
+      },
+      "cycle": {
+        "title": "Circular imports",
+        "unit": "modules in cycle",
+        "threshold": 2,
+        "points": 10,
+        "severe": 5,
+        "severe_points": 20,
+        "action": "Check import order in isolation. Move shared types or constants to an independent module."
+      }
+    },
+    "highBelow": 70,
+    "routineFrom": 90,
+    "coverageMin": 80
+  },
+  "languageLimits": {
+    "JavaScript": {
+      "parameters": [
+        5,
+        8
+      ],
+      "length": [
+        50,
+        90
+      ]
+    },
+    "TypeScript": {
+      "parameters": [
+        5,
+        8
+      ],
+      "length": [
+        50,
+        90
+      ]
+    },
+    "Go": {
+      "branches": [
+        12,
+        20
+      ],
+      "length": [
+        80,
+        130
+      ]
+    }
+  },
+  "scoreGuide": {
+    "ai": {
+      "label": "AI readiness",
+      "field": "readiness.ai.score",
+      "description": "Can a coding agent find the relevant code, follow editing rules and verify a change?"
+    },
+    "human": {
+      "label": "Human readiness",
+      "field": "readiness.human.score",
+      "description": "Can a new contributor set up the project, run tests and submit a change for review?"
+    },
+    "structure": {
+      "label": "Code Structure Score",
+      "field": "summary.score",
+      "description": "Average file score after deductions for complexity, duplication and import cycles."
+    }
+  },
+  "summary": {
+    "score": 80.6,
+    "sloc": 2432,
+    "files": 31,
+    "checks": 0,
+    "findings": 49,
+    "supported": 11,
+    "counts": {
+      "High": 5,
+      "Guided": 23,
+      "Routine": 3
+    }
+  },
+  "languages": {
+    "TypeScript": {
+      "score": 80.6,
+      "sloc": 2432,
+      "files": 31,
+      "checks": 0,
+      "findings": 49,
+      "supported": 11,
+      "counts": {
+        "High": 5,
+        "Guided": 23,
+        "Routine": 3
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "source/core/Ky.ts",
+      "language": "TypeScript",
+      "sloc": 989,
+      "functions": 70,
+      "annotated": 46,
+      "effects": [
+        {
+          "line": 1229,
+          "name": "fetch"
+        }
+      ],
+      "checks": [],
+      "imports": [
+        "source/core/constants.ts",
+        "source/core/retry-timing.ts",
+        "source/errors/ForceRetryError.ts",
+        "source/errors/HTTPError.ts",
+        "source/errors/NetworkError.ts",
+        "source/errors/NonError.ts",
+        "source/errors/SchemaValidationError.ts",
+        "source/errors/TimeoutError.ts",
+        "source/types/ResponsePromise.ts",
+        "source/types/options.ts",
+        "source/types/standard-schema.ts",
+        "source/utils/body.ts",
+        "source/utils/delay.ts",
+        "source/utils/is-network-error.ts",
+        "source/utils/is.ts",
+        "source/utils/merge.ts",
+        "source/utils/normalize.ts",
+        "source/utils/options.ts",
+        "source/utils/timeout.ts",
+        "source/utils/type-guards.ts"
+      ],
+      "dependents": [
+        "source/index.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 32,
+          "line": 486,
+          "scope": "constructor",
+          "points": 24,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 20,
+          "line": 711,
+          "scope": "#calculateRetryDelay",
+          "points": 24,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "cycle",
+          "value": 16,
+          "line": 1,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "source/errors/HTTPError.ts"
+        },
+        {
+          "rule": "length",
+          "value": 99,
+          "line": 486,
+          "scope": "constructor",
+          "points": 16,
+          "threshold": 50,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 11,
+          "line": 308,
+          "scope": "applySearchParameters",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 12,
+          "line": 618,
+          "scope": "#run",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 15,
+          "line": 1110,
+          "scope": "#retryFromError",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 308,
+          "scope": "applySearchParameters",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 62,
+          "line": 377,
+          "scope": "create",
+          "points": 8,
+          "threshold": 50,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 3,
+          "line": 486,
+          "scope": "constructor",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 618,
+          "scope": "#run",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 711,
+          "scope": "#calculateRetryDelay",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 61,
+          "line": 1110,
+          "scope": "#retryFromError",
+          "points": 8,
+          "threshold": 50,
+          "peer": null
+        },
+        {
+          "rule": "condition",
+          "value": 5,
+          "line": 564,
+          "scope": "constructor",
+          "points": 6,
+          "threshold": 4,
+          "peer": null
+        }
+      ],
+      "score": 0,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found",
+        "Possible external effects",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "source/utils/merge.ts",
+      "language": "TypeScript",
+      "sloc": 339,
+      "functions": 24,
+      "annotated": 17,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "source/core/constants.ts",
+        "source/types/hooks.ts",
+        "source/types/options.ts",
+        "source/utils/is.ts"
+      ],
+      "dependents": [
+        "source/core/Ky.ts",
+        "source/index.ts",
+        "source/utils/options.ts"
+      ],
+      "tests": [
+        "test/merge.ts",
+        "test/retry.ts"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 18,
+          "line": 270,
+          "scope": "appendSearchParameters",
+          "points": 24,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 66,
+          "line": 348,
+          "scope": "deepMergeInternal",
+          "points": 24,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "cycle",
+          "value": 16,
+          "line": 1,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "source/types/options.ts"
+        },
+        {
+          "rule": "length",
+          "value": 99,
+          "line": 348,
+          "scope": "deepMergeInternal",
+          "points": 16,
+          "threshold": 50,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 4,
+          "line": 281,
+          "scope": "appendSearchParameters",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 5,
+          "line": 403,
+          "scope": "deepMergeInternal",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 129,
+          "scope": "cloneDeep",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 51,
+          "line": 270,
+          "scope": "appendSearchParameters",
+          "points": 8,
+          "threshold": 50,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 3,
+          "line": 348,
+          "scope": "deepMergeInternal",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "condition",
+          "value": 5,
+          "line": 439,
+          "scope": "deepMergeInternal",
+          "points": 6,
+          "threshold": 4,
+          "peer": null
+        }
+      ],
+      "score": 0,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "source/utils/normalize.ts",
+      "language": "TypeScript",
+      "sloc": 70,
+      "functions": 8,
+      "annotated": 3,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "source/core/constants.ts",
+        "source/types/options.ts",
+        "source/types/retry.ts",
+        "source/utils/is.ts"
+      ],
+      "dependents": [
+        "source/core/Ky.ts"
+      ],
+      "tests": [
+        "test/normalize.ts"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 19,
+          "line": 31,
+          "scope": "normalizeRetryOptions",
+          "points": 24,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "cycle",
+          "value": 16,
+          "line": 1,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "source/core/constants.ts"
+        },
+        {
+          "rule": "regions",
+          "value": 4,
+          "line": 31,
+          "scope": "normalizeRetryOptions",
+          "points": 16,
+          "threshold": 2,
+          "peer": null
+        }
+      ],
+      "score": 40,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "source/utils/body.ts",
+      "language": "TypeScript",
+      "sloc": 175,
+      "functions": 19,
+      "annotated": 9,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "source/core/constants.ts",
+        "source/errors/ResponseSizeError.ts",
+        "source/types/options.ts",
+        "source/utils/is.ts"
+      ],
+      "dependents": [
+        "source/core/Ky.ts",
+        "source/utils/timeout.ts"
+      ],
+      "tests": [
+        "test/body-size.ts"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 16,
+          "line": 1,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "source/types/options.ts"
+        },
+        {
+          "rule": "branches",
+          "value": 13,
+          "line": 32,
+          "scope": "getBodySize",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "condition",
+          "value": 4,
+          "line": 172,
+          "scope": "wrappableBody",
+          "points": 6,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "condition",
+          "value": 6,
+          "line": 222,
+          "scope": "streamRequest",
+          "points": 6,
+          "threshold": 4,
+          "peer": null
+        }
+      ],
+      "score": 56,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "source/errors/ForceRetryError.ts",
+      "language": "TypeScript",
+      "sloc": 33,
+      "functions": 1,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "source/core/constants.ts",
+        "source/errors/KyError.ts",
+        "source/errors/NonError.ts",
+        "source/utils/is.ts"
+      ],
+      "dependents": [
+        "source/core/Ky.ts",
+        "source/index.ts",
+        "source/utils/type-guards.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 16,
+          "line": 1,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "source/core/constants.ts"
+        },
+        {
+          "rule": "branches",
+          "value": 11,
+          "line": 17,
+          "scope": "constructor",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        }
+      ],
+      "score": 68,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "source/core/retry-timing.ts",
+      "language": "TypeScript",
+      "sloc": 137,
+      "functions": 5,
+      "annotated": 5,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "source/core/Ky.ts"
+      ],
+      "tests": [
+        "test/retry-timing.ts"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 12,
+          "line": 43,
+          "scope": "createTimestamp",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 56,
+          "line": 80,
+          "scope": "parseDate",
+          "points": 8,
+          "threshold": 50,
+          "peer": null
+        },
+        {
+          "rule": "condition",
+          "value": 6,
+          "line": 64,
+          "scope": "createTimestamp",
+          "points": 6,
+          "threshold": 4,
+          "peer": null
+        }
+      ],
+      "score": 74,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90"
+      ]
+    },
+    {
+      "path": "source/core/constants.ts",
+      "language": "TypeScript",
+      "sloc": 98,
+      "functions": 9,
+      "annotated": 3,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "source/types/options.ts"
+      ],
+      "dependents": [
+        "source/core/Ky.ts",
+        "source/errors/ForceRetryError.ts",
+        "source/index.ts",
+        "source/types/hooks.ts",
+        "source/types/ky.ts",
+        "source/utils/body.ts",
+        "source/utils/merge.ts",
+        "source/utils/normalize.ts",
+        "source/utils/options.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 16,
+          "line": 2,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "source/types/options.ts"
+        }
+      ],
+      "score": 80,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "source/errors/HTTPError.ts",
+      "language": "TypeScript",
+      "sloc": 21,
+      "functions": 1,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "source/errors/KyError.ts",
+        "source/types/options.ts",
+        "source/types/request.ts",
+        "source/types/response.ts"
+      ],
+      "dependents": [
+        "source/core/Ky.ts",
+        "source/index.ts",
+        "source/utils/type-guards.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 16,
+          "line": 1,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "source/types/options.ts"
+        }
+      ],
+      "score": 80,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "source/index.ts",
+      "language": "TypeScript",
+      "sloc": 88,
+      "functions": 9,
+      "annotated": 2,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "source/core/Ky.ts",
+        "source/core/constants.ts",
+        "source/errors/ForceRetryError.ts",
+        "source/errors/HTTPError.ts",
+        "source/errors/KyError.ts",
+        "source/errors/NetworkError.ts",
+        "source/errors/ResponseSizeError.ts",
+        "source/errors/SchemaValidationError.ts",
+        "source/errors/TimeoutError.ts",
+        "source/types/ResponsePromise.ts",
+        "source/types/hooks.ts",
+        "source/types/ky.ts",
+        "source/types/options.ts",
+        "source/types/request.ts",
+        "source/types/response.ts",
+        "source/types/standard-schema.ts",
+        "source/utils/merge.ts",
+        "source/utils/type-guards.ts",
+        "source/utils/types.ts"
+      ],
+      "dependents": [
+        "source/types/hooks.ts"
+      ],
+      "tests": [
+        "test/base-url.ts",
+        "test/body-size.ts",
+        "test/browser.ts",
+        "test/bytes.ts",
+        "test/context.ts",
+        "test/error-data.ts",
+        "test/errors.ts",
+        "test/fetch.ts",
+        "test/formdata-searchparams.ts",
+        "test/headers.ts",
+        "test/hooks.ts",
+        "test/http-error.ts",
+        "test/http-metadata.ts",
+        "test/http-redirects.ts",
+        "test/http-response-bodies.ts",
+        "test/http-semantics.ts",
+        "test/main.ts",
+        "test/memory-leak.ts",
+        "test/merge.ts",
+        "test/methods.ts",
+        "test/network-error.ts",
+        "test/prefix.ts",
+        "test/request-body-serialization.ts",
+        "test/request-construction.ts",
+        "test/request-options.ts",
+        "test/request-stream-support-runtimes.ts",
+        "test/request-stream-support.ts",
+        "test/resilience.ts",
+        "test/response-consumption.ts",
+        "test/response-handling.ts",
+        "test/response-size.ts",
+        "test/retry-decisions.ts",
+        "test/retry-options.ts",
+        "test/retry.ts",
+        "test/stream.ts",
+        "test/subclassed-request.ts",
+        "test/type-guards.ts",
+        "test/validation.ts"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 16,
+          "line": 3,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "source/core/Ky.ts"
+        }
+      ],
+      "score": 80,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "source/types/hooks.ts",
+      "language": "TypeScript",
+      "sloc": 42,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "source/core/constants.ts",
+        "source/index.ts",
+        "source/types/options.ts"
+      ],
+      "dependents": [
+        "source/index.ts",
+        "source/types/options.ts",
+        "source/utils/merge.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 16,
+          "line": 1,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "source/core/constants.ts"
+        }
+      ],
+      "score": 80,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "source/types/ky.ts",
+      "language": "TypeScript",
+      "sloc": 17,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "source/core/constants.ts",
+        "source/types/ResponsePromise.ts",
+        "source/types/options.ts"
+      ],
+      "dependents": [
+        "source/index.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 16,
+          "line": 1,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "source/core/constants.ts"
+        }
+      ],
+      "score": 80,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "source/types/options.ts",
+      "language": "TypeScript",
+      "sloc": 76,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "source/types/common.ts",
+        "source/types/hooks.ts",
+        "source/types/retry.ts"
+      ],
+      "dependents": [
+        "source/core/Ky.ts",
+        "source/core/constants.ts",
+        "source/errors/HTTPError.ts",
+        "source/index.ts",
+        "source/types/hooks.ts",
+        "source/types/ky.ts",
+        "source/types/retry.ts",
+        "source/utils/body.ts",
+        "source/utils/delay.ts",
+        "source/utils/merge.ts",
+        "source/utils/normalize.ts",
+        "source/utils/options.ts",
+        "source/utils/timeout.ts"
+      ],
+      "tests": [
+        "test/hooks.ts"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 16,
+          "line": 2,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "source/types/hooks.ts"
+        }
+      ],
+      "score": 80,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "source/types/retry.ts",
+      "language": "TypeScript",
+      "sloc": 22,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "source/types/options.ts"
+      ],
+      "dependents": [
+        "source/types/options.ts",
+        "source/utils/normalize.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 16,
+          "line": 1,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "source/types/options.ts"
+        }
+      ],
+      "score": 80,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "source/utils/delay.ts",
+      "language": "TypeScript",
+      "sloc": 23,
+      "functions": 4,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "source/types/options.ts"
+      ],
+      "dependents": [
+        "source/core/Ky.ts"
+      ],
+      "tests": [
+        "test/errors.ts"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 16,
+          "line": 3,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "source/types/options.ts"
+        }
+      ],
+      "score": 80,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "source/utils/options.ts",
+      "language": "TypeScript",
+      "sloc": 40,
+      "functions": 2,
+      "annotated": 2,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "source/core/constants.ts",
+        "source/types/options.ts",
+        "source/utils/merge.ts"
+      ],
+      "dependents": [
+        "source/core/Ky.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 16,
+          "line": 1,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "source/core/constants.ts"
+        }
+      ],
+      "score": 80,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "source/utils/timeout.ts",
+      "language": "TypeScript",
+      "sloc": 35,
+      "functions": 4,
+      "annotated": 1,
+      "effects": [
+        {
+          "line": 33,
+          "name": "fetch"
+        }
+      ],
+      "checks": [],
+      "imports": [
+        "source/errors/TimeoutError.ts",
+        "source/types/options.ts",
+        "source/utils/body.ts"
+      ],
+      "dependents": [
+        "source/core/Ky.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 16,
+          "line": 2,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "source/types/options.ts"
+        }
+      ],
+      "score": 80,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found",
+        "Possible external effects",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "source/utils/type-guards.ts",
+      "language": "TypeScript",
+      "sloc": 26,
+      "functions": 7,
+      "annotated": 7,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "source/errors/ForceRetryError.ts",
+        "source/errors/HTTPError.ts",
+        "source/errors/KyError.ts",
+        "source/errors/NetworkError.ts",
+        "source/errors/ResponseSizeError.ts",
+        "source/errors/TimeoutError.ts"
+      ],
+      "dependents": [
+        "source/core/Ky.ts",
+        "source/index.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 16,
+          "line": 2,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "source/errors/HTTPError.ts"
+        }
+      ],
+      "score": 80,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "source/utils/is-network-error.ts",
+      "language": "TypeScript",
+      "sloc": 33,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "source/utils/is.ts"
+      ],
+      "dependents": [
+        "source/core/Ky.ts"
+      ],
+      "tests": [
+        "test/errors.ts"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 13,
+          "line": 15,
+          "scope": "isRawNetworkError",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "condition",
+          "value": 4,
+          "line": 16,
+          "scope": "isRawNetworkError",
+          "points": 6,
+          "threshold": 4,
+          "peer": null
+        }
+      ],
+      "score": 82,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90"
+      ]
+    },
+    {
+      "path": "source/errors/KyError.ts",
+      "language": "TypeScript",
+      "sloc": 6,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "source/errors/ForceRetryError.ts",
+        "source/errors/HTTPError.ts",
+        "source/errors/NetworkError.ts",
+        "source/errors/ResponseSizeError.ts",
+        "source/errors/TimeoutError.ts",
+        "source/index.ts",
+        "source/utils/type-guards.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "source/errors/NetworkError.ts",
+      "language": "TypeScript",
+      "sloc": 10,
+      "functions": 1,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "source/errors/KyError.ts",
+        "source/types/request.ts"
+      ],
+      "dependents": [
+        "source/core/Ky.ts",
+        "source/index.ts",
+        "source/utils/type-guards.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "source/errors/ResponseSizeError.ts",
+      "language": "TypeScript",
+      "sloc": 12,
+      "functions": 1,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "source/errors/KyError.ts",
+        "source/types/request.ts"
+      ],
+      "dependents": [
+        "source/index.ts",
+        "source/utils/body.ts",
+        "source/utils/type-guards.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "source/errors/SchemaValidationError.ts",
+      "language": "TypeScript",
+      "sloc": 9,
+      "functions": 1,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "source/types/standard-schema.ts"
+      ],
+      "dependents": [
+        "source/core/Ky.ts",
+        "source/index.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "source/errors/TimeoutError.ts",
+      "language": "TypeScript",
+      "sloc": 10,
+      "functions": 1,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "source/errors/KyError.ts",
+        "source/types/request.ts"
+      ],
+      "dependents": [
+        "source/core/Ky.ts",
+        "source/index.ts",
+        "source/utils/timeout.ts",
+        "source/utils/type-guards.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "source/types/ResponsePromise.ts",
+      "language": "TypeScript",
+      "sloc": 13,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "source/types/response.ts",
+        "source/types/standard-schema.ts"
+      ],
+      "dependents": [
+        "source/core/Ky.ts",
+        "source/index.ts",
+        "source/types/ky.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "source/types/common.ts",
+      "language": "TypeScript",
+      "sloc": 4,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "source/types/options.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "source/types/request.ts",
+      "language": "TypeScript",
+      "sloc": 4,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "source/errors/HTTPError.ts",
+        "source/errors/NetworkError.ts",
+        "source/errors/ResponseSizeError.ts",
+        "source/errors/TimeoutError.ts",
+        "source/index.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "source/types/response.ts",
+      "language": "TypeScript",
+      "sloc": 4,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "source/errors/HTTPError.ts",
+        "source/index.ts",
+        "source/types/ResponsePromise.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "source/types/standard-schema.ts",
+      "language": "TypeScript",
+      "sloc": 41,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "source/core/Ky.ts",
+        "source/errors/SchemaValidationError.ts",
+        "source/index.ts",
+        "source/types/ResponsePromise.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "source/errors/NonError.ts",
+      "language": "TypeScript",
+      "sloc": 21,
+      "functions": 2,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "source/utils/is.ts"
+      ],
+      "dependents": [
+        "source/core/Ky.ts",
+        "source/errors/ForceRetryError.ts"
+      ],
+      "tests": [
+        "test/errors.ts",
+        "test/retry-decisions.ts",
+        "test/retry.ts"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "source/utils/is.ts",
+      "language": "TypeScript",
+      "sloc": 31,
+      "functions": 7,
+      "annotated": 7,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "source/core/Ky.ts",
+        "source/errors/ForceRetryError.ts",
+        "source/errors/NonError.ts",
+        "source/utils/body.ts",
+        "source/utils/is-network-error.ts",
+        "source/utils/merge.ts",
+        "source/utils/normalize.ts"
+      ],
+      "tests": [
+        "test/subclassed-request.ts"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "source/utils/types.ts",
+      "language": "TypeScript",
+      "sloc": 3,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "source/index.ts"
+      ],
+      "tests": [
+        "test/http-error.ts"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    }
+  ],
+  "issues": [],
+  "tests": 43,
+  "empty": 0,
+  "signals": [
+    {
+      "label": "Setup manifest",
+      "paths": [
+        "package.json"
+      ]
+    },
+    {
+      "label": "CI configuration",
+      "paths": [
+        ".github/workflows/main.yml"
+      ]
+    },
+    {
+      "label": "Project guide",
+      "paths": [
+        "readme.md"
+      ]
+    },
+    {
+      "label": "Agent instructions",
+      "paths": [
+        "AGENTS.md"
+      ]
+    }
+  ],
+  "readiness": {
+    "version": 1,
+    "status": "complete",
+    "ai": {
+      "score": 72.5,
+      "dimensions": [
+        {
+          "id": "structure",
+          "label": "Code structure",
+          "weight": 25,
+          "score": 80.6,
+          "evidence": [
+            "File scores averaged · 31",
+            "49 structural findings"
+          ],
+          "action": "Start with the lowest-scoring files. Cover their existing behavior before simplifying them."
+        },
+        {
+          "id": "tests",
+          "label": "Testability",
+          "weight": 20,
+          "score": 35.5,
+          "evidence": [
+            "11 of 31 files without coverage have a candidate test link",
+            "No statement coverage was supplied.",
+            "This measures static test evidence. Tests were not run."
+          ],
+          "action": "Check unmatched files for indirect tests. Add focused tests or supply a statement coverage report."
+        },
+        {
+          "id": "documentation",
+          "label": "Documentation",
+          "weight": 15,
+          "score": 100.0,
+          "evidence": [
+            "Found · README with 20+ words",
+            "Found · Setup guidance",
+            "Found · Usage or examples",
+            "Found · Architecture or project layout"
+          ],
+          "action": "Give the README a setup path, a working example and a short map of the codebase."
+        },
+        {
+          "id": "instructions",
+          "label": "Agent instructions",
+          "weight": 15,
+          "score": 75.0,
+          "evidence": [
+            "Guide with 20+ words · 31/31 files in scope",
+            "Verification command · 0/31 files in scope",
+            "Editing boundaries · 31/31 files in scope",
+            "Coding conventions · 31/31 files in scope"
+          ],
+          "action": "Document verification commands, edit boundaries and coding conventions in AGENTS.md for the relevant directories."
+        },
+        {
+          "id": "context",
+          "label": "Context efficiency",
+          "weight": 15,
+          "score": 93.5,
+          "evidence": [
+            "29/31 files have at most 300 source lines",
+            "29/31 files have at most 8 direct local imports"
+          ],
+          "action": "Review long files and modules with many dependencies. Separate responsibilities where that makes changes easier to follow."
+        },
+        {
+          "id": "setup",
+          "label": "Development setup",
+          "weight": 10,
+          "score": 50.0,
+          "evidence": [
+            "Setup manifest · package.json",
+            "CI configuration · .github/workflows/main.yml",
+            "Missing · Lock or checksum file",
+            "Missing · Task or build file"
+          ],
+          "action": "Provide a dependency manifest, lockfile or checksums, repeatable tasks and a CI configuration."
+        }
+      ]
+    },
+    "human": {
+      "score": 61.6,
+      "dimensions": [
+        {
+          "id": "structure",
+          "label": "Code structure",
+          "weight": 25,
+          "score": 80.6,
+          "evidence": [
+            "File scores averaged · 31",
+            "49 structural findings"
+          ],
+          "action": "Start with the lowest-scoring files. Cover their existing behavior before simplifying them."
+        },
+        {
+          "id": "tests",
+          "label": "Testability",
+          "weight": 20,
+          "score": 35.5,
+          "evidence": [
+            "11 of 31 files without coverage have a candidate test link",
+            "No statement coverage was supplied.",
+            "This measures static test evidence. Tests were not run."
+          ],
+          "action": "Check unmatched files for indirect tests. Add focused tests or supply a statement coverage report."
+        },
+        {
+          "id": "documentation",
+          "label": "Documentation",
+          "weight": 20,
+          "score": 100.0,
+          "evidence": [
+            "Found · README with 20+ words",
+            "Found · Setup guidance",
+            "Found · Usage or examples",
+            "Found · Architecture or project layout"
+          ],
+          "action": "Give the README a setup path, a working example and a short map of the codebase."
+        },
+        {
+          "id": "contributing",
+          "label": "Contributor guidance",
+          "weight": 15,
+          "score": 0.0,
+          "evidence": [
+            "Missing · Guide with 20+ words",
+            "Missing · Review or contribution workflow",
+            "Missing · Verification command",
+            "Missing · Style guidance"
+          ],
+          "action": "Explain the review process, style rules and how to test a change in CONTRIBUTING.md or a README contribution section."
+        },
+        {
+          "id": "context",
+          "label": "Context efficiency",
+          "weight": 10,
+          "score": 93.5,
+          "evidence": [
+            "29/31 files have at most 300 source lines",
+            "29/31 files have at most 8 direct local imports"
+          ],
+          "action": "Review long files and modules with many dependencies. Separate responsibilities where that makes changes easier to follow."
+        },
+        {
+          "id": "setup",
+          "label": "Development setup",
+          "weight": 10,
+          "score": 50.0,
+          "evidence": [
+            "Setup manifest · package.json",
+            "CI configuration · .github/workflows/main.yml",
+            "Missing · Lock or checksum file",
+            "Missing · Task or build file"
+          ],
+          "action": "Provide a dependency manifest, lockfile or checksums, repeatable tasks and a CI configuration."
+        }
+      ]
+    }
+  },
+  "source": {
+    "repo": "sindresorhus/ky",
+    "language": "TypeScript",
+    "tag": "v2.3.0",
+    "commit": "253f2974a1c8e61f885a62206471e4e3972518b5",
+    "sha256": "4d43652a07566ceeea5bd040410d42e7a35f9b7f49546c257bf2c8a2672970c0"
+  }
+}

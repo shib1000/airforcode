@@ -1,0 +1,1466 @@
+{
+  "schema": 1,
+  "project": "cobra",
+  "created": "2026-12-31T21:47:28.15694Z",
+  "engine": "rust/0.1.0",
+  "scope": {
+    "languages": [
+      "Go"
+    ],
+    "exclude": [
+      "docs",
+      "examples",
+      "benchmarks",
+      "benches",
+      "fuzz",
+      "fixtures",
+      "__fixtures__",
+      "testdata",
+      "tests/ui",
+      "test-d",
+      "scripts",
+      "sandbox",
+      "perf-measures",
+      "*.config.*",
+      "*.d.ts",
+      "*.min.js",
+      "build.rs",
+      "setup.py"
+    ]
+  },
+  "rubric": {
+    "rules": {
+      "branches": {
+        "title": "Complex control flow",
+        "unit": "path complexity",
+        "threshold": 10,
+        "points": 12,
+        "severe": 16,
+        "severe_points": 24,
+        "action": "Test each decision outcome, then separate independent cases into named functions."
+      },
+      "depth": {
+        "title": "Deep nesting",
+        "unit": "nested levels",
+        "threshold": 4,
+        "points": 12,
+        "severe": 6,
+        "severe_points": 24,
+        "action": "Cover the innermost branch and early exits. Use guard clauses to flatten the path."
+      },
+      "regions": {
+        "title": "Repeated nested logic",
+        "unit": "nested regions",
+        "threshold": 2,
+        "points": 8,
+        "severe": 4,
+        "severe_points": 16,
+        "action": "Identify the input and output of each region. Extract one stage at a time."
+      },
+      "condition": {
+        "title": "Complex condition",
+        "unit": "Boolean terms",
+        "threshold": 4,
+        "points": 6,
+        "severe": 7,
+        "severe_points": 12,
+        "action": "Write a truth table for boundary cases. Name the predicates and preserve short-circuit order."
+      },
+      "parameters": {
+        "title": "Long parameter list",
+        "unit": "parameters",
+        "threshold": 6,
+        "points": 6,
+        "severe": 9,
+        "severe_points": 12,
+        "action": "Check all callers before grouping related inputs or introducing keyword-only arguments."
+      },
+      "length": {
+        "title": "Long function",
+        "unit": "source lines",
+        "threshold": 60,
+        "points": 8,
+        "severe": 100,
+        "severe_points": 16,
+        "action": "Pin the current output with a test. Extract a cohesive calculation with explicit inputs."
+      },
+      "duplicate": {
+        "title": "Duplicate function body",
+        "unit": "body lines",
+        "threshold": 8,
+        "points": 10,
+        "severe": 25,
+        "severe_points": 18,
+        "action": "Compare the two contracts before sharing an implementation. Test both entry points."
+      },
+      "cycle": {
+        "title": "Circular imports",
+        "unit": "modules in cycle",
+        "threshold": 2,
+        "points": 10,
+        "severe": 5,
+        "severe_points": 20,
+        "action": "Check import order in isolation. Move shared types or constants to an independent module."
+      }
+    },
+    "highBelow": 70,
+    "routineFrom": 90,
+    "coverageMin": 80
+  },
+  "languageLimits": {
+    "JavaScript": {
+      "parameters": [
+        5,
+        8
+      ],
+      "length": [
+        50,
+        90
+      ]
+    },
+    "TypeScript": {
+      "parameters": [
+        5,
+        8
+      ],
+      "length": [
+        50,
+        90
+      ]
+    },
+    "Go": {
+      "branches": [
+        12,
+        20
+      ],
+      "length": [
+        80,
+        130
+      ]
+    }
+  },
+  "scoreGuide": {
+    "ai": {
+      "label": "AI readiness",
+      "field": "readiness.ai.score",
+      "description": "Can a coding agent find the relevant code, follow editing rules and verify a change?"
+    },
+    "human": {
+      "label": "Human readiness",
+      "field": "readiness.human.score",
+      "description": "Can a new contributor set up the project, run tests and submit a change for review?"
+    },
+    "structure": {
+      "label": "Code Structure Score",
+      "field": "summary.score",
+      "description": "Average file score after deductions for complexity, duplication and import cycles."
+    }
+  },
+  "summary": {
+    "score": 81.7,
+    "sloc": 5154,
+    "files": 19,
+    "checks": 8,
+    "findings": 37,
+    "supported": 15,
+    "counts": {
+      "High": 3,
+      "Guided": 15,
+      "Routine": 1
+    }
+  },
+  "languages": {
+    "Go": {
+      "score": 81.7,
+      "sloc": 5154,
+      "files": 19,
+      "checks": 8,
+      "findings": 37,
+      "supported": 15,
+      "counts": {
+        "High": 3,
+        "Guided": 15,
+        "Routine": 1
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "command.go",
+      "language": "Go",
+      "sloc": 1427,
+      "functions": 141,
+      "annotated": 141,
+      "effects": [
+        {
+          "line": 1209,
+          "name": "panic"
+        },
+        {
+          "line": 1345,
+          "name": "panic"
+        }
+      ],
+      "checks": [
+        {
+          "line": 792,
+          "title": "Discarded call result",
+          "action": "Check whether the discarded final result is an error. Handle or document it explicitly."
+        },
+        {
+          "line": 1230,
+          "title": "Discarded call result",
+          "action": "Check whether the discarded final result is an error. Handle or document it explicitly."
+        },
+        {
+          "line": 1256,
+          "title": "Discarded call result",
+          "action": "Check whether the discarded final result is an error. Handle or document it explicitly."
+        }
+      ],
+      "imports": [],
+      "dependents": [
+        "doc/man_docs.go",
+        "doc/md_docs.go",
+        "doc/rest_docs.go",
+        "doc/util.go",
+        "doc/yaml_docs.go"
+      ],
+      "tests": [
+        "command_test.go"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 37,
+          "line": 905,
+          "scope": "execute",
+          "points": 24,
+          "threshold": 12,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 26,
+          "line": 1974,
+          "scope": "defaultUsageFunc",
+          "points": 24,
+          "threshold": 12,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 7,
+          "line": 905,
+          "scope": "execute",
+          "points": 16,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 14,
+          "line": 674,
+          "scope": "stripFlags",
+          "points": 12,
+          "threshold": 12,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 13,
+          "line": 715,
+          "scope": "argsMinusFirstX",
+          "points": 12,
+          "threshold": 12,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 12,
+          "line": 821,
+          "scope": "Traverse",
+          "points": 12,
+          "threshold": 12,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 4,
+          "line": 874,
+          "scope": "SuggestionsFor",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 18,
+          "line": 1084,
+          "scope": "ExecuteC",
+          "points": 12,
+          "threshold": 12,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 5,
+          "line": 2004,
+          "scope": "defaultUsageFunc",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 115,
+          "line": 905,
+          "scope": "execute",
+          "points": 8,
+          "threshold": 80,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 1084,
+          "scope": "ExecuteC",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 1401,
+          "scope": "RemoveCommand",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 1974,
+          "scope": "defaultUsageFunc",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        }
+      ],
+      "score": 0,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "Possible external effects",
+        "Discarded call result"
+      ]
+    },
+    {
+      "path": "completions.go",
+      "language": "Go",
+      "sloc": 627,
+      "functions": 35,
+      "annotated": 35,
+      "effects": [
+        {
+          "line": 957,
+          "name": "os.Getenv"
+        },
+        {
+          "line": 958,
+          "name": "os.OpenFile"
+        },
+        {
+          "line": 1015,
+          "name": "os.Getenv"
+        },
+        {
+          "line": 1017,
+          "name": "os.Getenv"
+        }
+      ],
+      "checks": [
+        {
+          "line": 369,
+          "title": "Discarded call result",
+          "action": "Check whether the discarded final result is an error. Handle or document it explicitly."
+        }
+      ],
+      "imports": [],
+      "dependents": [
+        "doc/man_docs.go",
+        "doc/md_docs.go",
+        "doc/rest_docs.go",
+        "doc/util.go",
+        "doc/yaml_docs.go"
+      ],
+      "tests": [
+        "completions_test.go"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 47,
+          "line": 316,
+          "scope": "getCompletions",
+          "points": 24,
+          "threshold": 12,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 7,
+          "line": 546,
+          "scope": "getCompletions",
+          "points": 24,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 152,
+          "line": 316,
+          "scope": "getCompletions",
+          "points": 16,
+          "threshold": 80,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 4,
+          "line": 316,
+          "scope": "getCompletions",
+          "points": 16,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 162,
+          "line": 745,
+          "scope": "InitDefaultCompletionCmd",
+          "points": 16,
+          "threshold": 80,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 15,
+          "line": 654,
+          "scope": "checkIfFlagCompletion",
+          "points": 12,
+          "threshold": 12,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 5,
+          "line": 698,
+          "scope": "checkIfFlagCompletion",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 19,
+          "line": 745,
+          "scope": "InitDefaultCompletionCmd",
+          "points": 12,
+          "threshold": 12,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 242,
+          "scope": "initCompleteCmd.<anonymous@242>",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 3,
+          "line": 654,
+          "scope": "checkIfFlagCompletion",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 3,
+          "line": 745,
+          "scope": "InitDefaultCompletionCmd",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "condition",
+          "value": 5,
+          "line": 438,
+          "scope": "getCompletions",
+          "points": 6,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "condition",
+          "value": 5,
+          "line": 790,
+          "scope": "InitDefaultCompletionCmd",
+          "points": 6,
+          "threshold": 4,
+          "peer": null
+        }
+      ],
+      "score": 0,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "Possible external effects",
+        "Discarded call result"
+      ]
+    },
+    {
+      "path": "flag_groups.go",
+      "language": "Go",
+      "sloc": 211,
+      "functions": 13,
+      "annotated": 13,
+      "effects": [
+        {
+          "line": 38,
+          "name": "panic"
+        },
+        {
+          "line": 42,
+          "name": "panic"
+        },
+        {
+          "line": 54,
+          "name": "panic"
+        },
+        {
+          "line": 58,
+          "name": "panic"
+        },
+        {
+          "line": 70,
+          "name": "panic"
+        },
+        {
+          "line": 74,
+          "name": "panic"
+        }
+      ],
+      "checks": [
+        {
+          "line": 247,
+          "title": "Discarded call result",
+          "action": "Check whether the discarded final result is an error. Handle or document it explicitly."
+        },
+        {
+          "line": 268,
+          "title": "Discarded call result",
+          "action": "Check whether the discarded final result is an error. Handle or document it explicitly."
+        }
+      ],
+      "imports": [],
+      "dependents": [
+        "doc/man_docs.go",
+        "doc/md_docs.go",
+        "doc/rest_docs.go",
+        "doc/util.go",
+        "doc/yaml_docs.go"
+      ],
+      "tests": [
+        "flag_groups_test.go"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "depth",
+          "value": 4,
+          "line": 129,
+          "scope": "processFlagForGroupAnnotation",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 16,
+          "line": 225,
+          "scope": "enforceFlagGroupsForCompletion",
+          "points": 12,
+          "threshold": 12,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 5,
+          "line": 282,
+          "scope": "enforceFlagGroupsForCompletion",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 3,
+          "line": 225,
+          "scope": "enforceFlagGroupsForCompletion",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        }
+      ],
+      "score": 56,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "Possible external effects",
+        "Discarded call result"
+      ]
+    },
+    {
+      "path": "bash_completions.go",
+      "language": "Go",
+      "sloc": 649,
+      "functions": 20,
+      "annotated": 20,
+      "effects": [
+        {
+          "line": 702,
+          "name": "os.Create"
+        }
+      ],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "doc/man_docs.go",
+        "doc/md_docs.go",
+        "doc/rest_docs.go",
+        "doc/util.go",
+        "doc/yaml_docs.go"
+      ],
+      "tests": [
+        "bash_completions_test.go"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "length",
+          "value": 367,
+          "line": 36,
+          "scope": "writePreamble",
+          "points": 16,
+          "threshold": 80,
+          "peer": null
+        }
+      ],
+      "score": 84,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "Possible external effects"
+      ]
+    },
+    {
+      "path": "bash_completionsV2.go",
+      "language": "Go",
+      "sloc": 460,
+      "functions": 4,
+      "annotated": 4,
+      "effects": [
+        {
+          "line": 471,
+          "name": "os.Create"
+        }
+      ],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "doc/man_docs.go",
+        "doc/md_docs.go",
+        "doc/rest_docs.go",
+        "doc/util.go",
+        "doc/yaml_docs.go"
+      ],
+      "tests": [
+        "bash_completionsV2_test.go"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "length",
+          "value": 436,
+          "line": 31,
+          "scope": "genBashComp",
+          "points": 16,
+          "threshold": 80,
+          "peer": null
+        }
+      ],
+      "score": 84,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "Possible external effects"
+      ]
+    },
+    {
+      "path": "fish_completions.go",
+      "language": "Go",
+      "sloc": 269,
+      "functions": 3,
+      "annotated": 3,
+      "effects": [
+        {
+          "line": 285,
+          "name": "os.Create"
+        }
+      ],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "doc/man_docs.go",
+        "doc/md_docs.go",
+        "doc/rest_docs.go",
+        "doc/util.go",
+        "doc/yaml_docs.go"
+      ],
+      "tests": [
+        "fish_completions_test.go"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "length",
+          "value": 247,
+          "line": 25,
+          "scope": "genFishComp",
+          "points": 16,
+          "threshold": 80,
+          "peer": null
+        }
+      ],
+      "score": 84,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "Possible external effects"
+      ]
+    },
+    {
+      "path": "powershell_completions.go",
+      "language": "Go",
+      "sloc": 316,
+      "functions": 7,
+      "annotated": 7,
+      "effects": [
+        {
+          "line": 321,
+          "name": "os.Create"
+        }
+      ],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "doc/man_docs.go",
+        "doc/md_docs.go",
+        "doc/rest_docs.go",
+        "doc/util.go",
+        "doc/yaml_docs.go"
+      ],
+      "tests": [
+        "powershell_completions_test.go"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "length",
+          "value": 282,
+          "line": 28,
+          "scope": "genPowerShellComp",
+          "points": 16,
+          "threshold": 80,
+          "peer": null
+        }
+      ],
+      "score": 84,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "Possible external effects"
+      ]
+    },
+    {
+      "path": "zsh_completions.go",
+      "language": "Go",
+      "sloc": 261,
+      "functions": 9,
+      "annotated": 9,
+      "effects": [
+        {
+          "line": 71,
+          "name": "os.Create"
+        }
+      ],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "doc/man_docs.go",
+        "doc/md_docs.go",
+        "doc/rest_docs.go",
+        "doc/util.go",
+        "doc/yaml_docs.go"
+      ],
+      "tests": [
+        "zsh_completions_test.go"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "length",
+          "value": 222,
+          "line": 87,
+          "scope": "genZshComp",
+          "points": 16,
+          "threshold": 80,
+          "peer": null
+        }
+      ],
+      "score": 84,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "Possible external effects"
+      ]
+    },
+    {
+      "path": "cobra.go",
+      "language": "Go",
+      "sloc": 160,
+      "functions": 15,
+      "annotated": 15,
+      "effects": [
+        {
+          "line": 150,
+          "name": "panic"
+        },
+        {
+          "line": 238,
+          "name": "os.Exit"
+        }
+      ],
+      "checks": [
+        {
+          "line": 124,
+          "title": "Discarded call result",
+          "action": "Check whether the discarded final result is an error. Handle or document it explicitly."
+        },
+        {
+          "line": 135,
+          "title": "Discarded call result",
+          "action": "Check whether the discarded final result is an error. Handle or document it explicitly."
+        }
+      ],
+      "imports": [],
+      "dependents": [
+        "doc/man_docs.go",
+        "doc/md_docs.go",
+        "doc/rest_docs.go",
+        "doc/util.go",
+        "doc/yaml_docs.go"
+      ],
+      "tests": [
+        "cobra_test.go"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "depth",
+          "value": 4,
+          "line": 211,
+          "scope": "ld",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        }
+      ],
+      "score": 88,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "Possible external effects",
+        "Discarded call result"
+      ]
+    },
+    {
+      "path": "doc/yaml_docs.go",
+      "language": "Go",
+      "sloc": 129,
+      "functions": 9,
+      "annotated": 9,
+      "effects": [
+        {
+          "line": 72,
+          "name": "os.Create"
+        },
+        {
+          "line": 139,
+          "name": "fmt.Println"
+        },
+        {
+          "line": 140,
+          "name": "os.Exit"
+        }
+      ],
+      "checks": [],
+      "imports": [
+        "active_help.go",
+        "args.go",
+        "bash_completions.go",
+        "bash_completionsV2.go",
+        "cobra.go",
+        "command.go",
+        "command_notwin.go",
+        "command_win.go",
+        "completions.go",
+        "fish_completions.go",
+        "flag_groups.go",
+        "powershell_completions.go",
+        "shell_completions.go",
+        "zsh_completions.go"
+      ],
+      "dependents": [],
+      "tests": [
+        "doc/yaml_docs_test.go"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 12,
+          "line": 93,
+          "scope": "GenYamlCustom",
+          "points": 12,
+          "threshold": 12,
+          "peer": null
+        }
+      ],
+      "score": 88,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "Possible external effects"
+      ]
+    },
+    {
+      "path": "active_help.go",
+      "language": "Go",
+      "sloc": 24,
+      "functions": 3,
+      "annotated": 3,
+      "effects": [
+        {
+          "line": 48,
+          "name": "os.Getenv"
+        },
+        {
+          "line": 50,
+          "name": "os.Getenv"
+        }
+      ],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "doc/man_docs.go",
+        "doc/md_docs.go",
+        "doc/rest_docs.go",
+        "doc/util.go",
+        "doc/yaml_docs.go"
+      ],
+      "tests": [
+        "active_help_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "Possible external effects"
+      ]
+    },
+    {
+      "path": "command_notwin.go",
+      "language": "Go",
+      "sloc": 2,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "doc/man_docs.go",
+        "doc/md_docs.go",
+        "doc/rest_docs.go",
+        "doc/util.go",
+        "doc/yaml_docs.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "command_win.go",
+      "language": "Go",
+      "sloc": 20,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [
+        {
+          "line": 39,
+          "name": "os.Exit"
+        }
+      ],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "doc/man_docs.go",
+        "doc/md_docs.go",
+        "doc/rest_docs.go",
+        "doc/util.go",
+        "doc/yaml_docs.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found",
+        "Possible external effects"
+      ]
+    },
+    {
+      "path": "doc/man_docs.go",
+      "language": "Go",
+      "sloc": 196,
+      "functions": 10,
+      "annotated": 10,
+      "effects": [
+        {
+          "line": 72,
+          "name": "os.Create"
+        },
+        {
+          "line": 127,
+          "name": "os.Getenv"
+        }
+      ],
+      "checks": [],
+      "imports": [
+        "active_help.go",
+        "args.go",
+        "bash_completions.go",
+        "bash_completionsV2.go",
+        "cobra.go",
+        "command.go",
+        "command_notwin.go",
+        "command_win.go",
+        "completions.go",
+        "fish_completions.go",
+        "flag_groups.go",
+        "powershell_completions.go",
+        "shell_completions.go",
+        "zsh_completions.go"
+      ],
+      "dependents": [],
+      "tests": [
+        "doc/man_docs_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "Possible external effects"
+      ]
+    },
+    {
+      "path": "doc/md_docs.go",
+      "language": "Go",
+      "sloc": 116,
+      "functions": 9,
+      "annotated": 9,
+      "effects": [
+        {
+          "line": 145,
+          "name": "os.Create"
+        }
+      ],
+      "checks": [],
+      "imports": [
+        "active_help.go",
+        "args.go",
+        "bash_completions.go",
+        "bash_completionsV2.go",
+        "cobra.go",
+        "command.go",
+        "command_notwin.go",
+        "command_win.go",
+        "completions.go",
+        "fish_completions.go",
+        "flag_groups.go",
+        "powershell_completions.go",
+        "shell_completions.go",
+        "zsh_completions.go"
+      ],
+      "dependents": [],
+      "tests": [
+        "doc/md_docs_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "Possible external effects"
+      ]
+    },
+    {
+      "path": "doc/rest_docs.go",
+      "language": "Go",
+      "sloc": 140,
+      "functions": 9,
+      "annotated": 9,
+      "effects": [
+        {
+          "line": 157,
+          "name": "os.Create"
+        }
+      ],
+      "checks": [],
+      "imports": [
+        "active_help.go",
+        "args.go",
+        "bash_completions.go",
+        "bash_completionsV2.go",
+        "cobra.go",
+        "command.go",
+        "command_notwin.go",
+        "command_win.go",
+        "completions.go",
+        "fish_completions.go",
+        "flag_groups.go",
+        "powershell_completions.go",
+        "shell_completions.go",
+        "zsh_completions.go"
+      ],
+      "dependents": [],
+      "tests": [
+        "doc/rest_docs_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "Possible external effects"
+      ]
+    },
+    {
+      "path": "doc/util.go",
+      "language": "Go",
+      "sloc": 27,
+      "functions": 5,
+      "annotated": 5,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "active_help.go",
+        "args.go",
+        "bash_completions.go",
+        "bash_completionsV2.go",
+        "cobra.go",
+        "command.go",
+        "command_notwin.go",
+        "command_win.go",
+        "completions.go",
+        "fish_completions.go",
+        "flag_groups.go",
+        "powershell_completions.go",
+        "shell_completions.go",
+        "zsh_completions.go"
+      ],
+      "dependents": [],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "shell_completions.go",
+      "language": "Go",
+      "sloc": 37,
+      "functions": 11,
+      "annotated": 11,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "doc/man_docs.go",
+        "doc/md_docs.go",
+        "doc/rest_docs.go",
+        "doc/util.go",
+        "doc/yaml_docs.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "args.go",
+      "language": "Go",
+      "sloc": 83,
+      "functions": 15,
+      "annotated": 15,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "doc/man_docs.go",
+        "doc/md_docs.go",
+        "doc/rest_docs.go",
+        "doc/util.go",
+        "doc/yaml_docs.go"
+      ],
+      "tests": [
+        "args_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    }
+  ],
+  "issues": [],
+  "tests": 15,
+  "empty": 0,
+  "signals": [
+    {
+      "label": "Setup manifest",
+      "paths": [
+        "go.mod"
+      ]
+    },
+    {
+      "label": "CI configuration",
+      "paths": [
+        ".github/workflows/labeler.yml",
+        ".github/workflows/test.yml"
+      ]
+    },
+    {
+      "label": "Project guide",
+      "paths": [
+        "CONTRIBUTING.md",
+        "README.md"
+      ]
+    },
+    {
+      "label": "Agent instructions",
+      "paths": []
+    }
+  ],
+  "readiness": {
+    "version": 1,
+    "status": "complete",
+    "ai": {
+      "score": 68.5,
+      "dimensions": [
+        {
+          "id": "structure",
+          "label": "Code structure",
+          "weight": 25,
+          "score": 81.7,
+          "evidence": [
+            "File scores averaged · 19",
+            "37 structural findings"
+          ],
+          "action": "Start with the lowest-scoring files. Cover their existing behavior before simplifying them."
+        },
+        {
+          "id": "tests",
+          "label": "Testability",
+          "weight": 20,
+          "score": 78.9,
+          "evidence": [
+            "15 of 19 files without coverage have a candidate test link",
+            "No statement coverage was supplied.",
+            "This measures static test evidence. Tests were not run."
+          ],
+          "action": "Check unmatched files for indirect tests. Add focused tests or supply a statement coverage report."
+        },
+        {
+          "id": "documentation",
+          "label": "Documentation",
+          "weight": 15,
+          "score": 75.0,
+          "evidence": [
+            "Found · README with 20+ words",
+            "Found · Setup guidance",
+            "Found · Usage or examples",
+            "Missing · Architecture or project layout"
+          ],
+          "action": "Give the README a setup path, a working example and a short map of the codebase."
+        },
+        {
+          "id": "instructions",
+          "label": "Agent instructions",
+          "weight": 15,
+          "score": 0.0,
+          "evidence": [
+            "Guide with 20+ words · 0/19 files in scope",
+            "Verification command · 0/19 files in scope",
+            "Editing boundaries · 0/19 files in scope",
+            "Coding conventions · 0/19 files in scope"
+          ],
+          "action": "Document verification commands, edit boundaries and coding conventions in AGENTS.md for the relevant directories."
+        },
+        {
+          "id": "context",
+          "label": "Context efficiency",
+          "weight": 15,
+          "score": 73.7,
+          "evidence": [
+            "14/19 files have at most 300 source lines",
+            "14/19 files have at most 8 direct local imports"
+          ],
+          "action": "Review long files and modules with many dependencies. Separate responsibilities where that makes changes easier to follow."
+        },
+        {
+          "id": "setup",
+          "label": "Development setup",
+          "weight": 10,
+          "score": 100.0,
+          "evidence": [
+            "Setup manifest · go.mod",
+            "CI configuration · .github/workflows/labeler.yml",
+            "Lock or checksum file · go.sum",
+            "Task or build file · Makefile"
+          ],
+          "action": "Provide a dependency manifest, lockfile or checksums, repeatable tasks and a CI configuration."
+        }
+      ]
+    },
+    "human": {
+      "score": 79.8,
+      "dimensions": [
+        {
+          "id": "structure",
+          "label": "Code structure",
+          "weight": 25,
+          "score": 81.7,
+          "evidence": [
+            "File scores averaged · 19",
+            "37 structural findings"
+          ],
+          "action": "Start with the lowest-scoring files. Cover their existing behavior before simplifying them."
+        },
+        {
+          "id": "tests",
+          "label": "Testability",
+          "weight": 20,
+          "score": 78.9,
+          "evidence": [
+            "15 of 19 files without coverage have a candidate test link",
+            "No statement coverage was supplied.",
+            "This measures static test evidence. Tests were not run."
+          ],
+          "action": "Check unmatched files for indirect tests. Add focused tests or supply a statement coverage report."
+        },
+        {
+          "id": "documentation",
+          "label": "Documentation",
+          "weight": 20,
+          "score": 75.0,
+          "evidence": [
+            "Found · README with 20+ words",
+            "Found · Setup guidance",
+            "Found · Usage or examples",
+            "Missing · Architecture or project layout"
+          ],
+          "action": "Give the README a setup path, a working example and a short map of the codebase."
+        },
+        {
+          "id": "contributing",
+          "label": "Contributor guidance",
+          "weight": 15,
+          "score": 75.0,
+          "evidence": [
+            "Found · Guide with 20+ words",
+            "Found · Review or contribution workflow",
+            "Found · Verification command",
+            "Missing · Style guidance"
+          ],
+          "action": "Explain the review process, style rules and how to test a change in CONTRIBUTING.md or a README contribution section."
+        },
+        {
+          "id": "context",
+          "label": "Context efficiency",
+          "weight": 10,
+          "score": 73.7,
+          "evidence": [
+            "14/19 files have at most 300 source lines",
+            "14/19 files have at most 8 direct local imports"
+          ],
+          "action": "Review long files and modules with many dependencies. Separate responsibilities where that makes changes easier to follow."
+        },
+        {
+          "id": "setup",
+          "label": "Development setup",
+          "weight": 10,
+          "score": 100.0,
+          "evidence": [
+            "Setup manifest · go.mod",
+            "CI configuration · .github/workflows/labeler.yml",
+            "Lock or checksum file · go.sum",
+            "Task or build file · Makefile"
+          ],
+          "action": "Provide a dependency manifest, lockfile or checksums, repeatable tasks and a CI configuration."
+        }
+      ]
+    }
+  },
+  "source": {
+    "repo": "spf13/cobra",
+    "language": "Go",
+    "tag": "v1.10.2",
+    "commit": "88b30ab89da2d0d0abb153818746c5a2d30eccec",
+    "sha256": "0cb2ab95a2847adfcac2374e5e537aea85601e61d77431cea0191ca0c477443b"
+  }
+}

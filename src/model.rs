@@ -1,0 +1,218 @@
+use serde::Serialize;
+use serde_json::{json, Value};
+use std::{collections::BTreeMap, sync::LazyLock};
+
+pub static POLICY: LazyLock<Value> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("rubric.json")).expect("valid embedded policy")
+});
+
+#[derive(
+    Debug,
+    Clone,
+    Copy,
+    PartialEq,
+    Eq,
+    PartialOrd,
+    Ord,
+    clap::ValueEnum,
+    Serialize,
+    serde::Deserialize,
+)]
+#[value(rename_all = "lower")]
+pub enum Language {
+    Python,
+    JavaScript,
+    TypeScript,
+    Go,
+    Rust,
+}
+impl Language {
+    pub fn from_path(path: &str) -> Option<Self> {
+        let ext = path.rsplit_once('.')?.1.to_ascii_lowercase();
+        Some(match ext.as_str() {
+            "py" => Self::Python,
+            "js" | "jsx" | "mjs" | "cjs" => Self::JavaScript,
+            "ts" | "tsx" | "mts" | "cts" => Self::TypeScript,
+            "go" => Self::Go,
+            "rs" => Self::Rust,
+            _ => return None,
+        })
+    }
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Python => "Python",
+            Self::JavaScript => "JavaScript",
+            Self::TypeScript => "TypeScript",
+            Self::Go => "Go",
+            Self::Rust => "Rust",
+        }
+    }
+    pub fn web(self) -> bool {
+        matches!(self, Self::JavaScript | Self::TypeScript)
+    }
+}
+#[derive(Default, Debug, Serialize)]
+pub struct File {
+    pub path: String,
+    pub language: &'static str,
+    pub sloc: usize,
+    pub functions: usize,
+    pub annotated: usize,
+    pub effects: Vec<Value>,
+    pub checks: Vec<Value>,
+    pub imports: Vec<String>,
+    pub dependents: Vec<String>,
+    pub tests: Vec<String>,
+    pub coverage: Option<Counts>,
+    pub findings: Vec<Value>,
+    pub score: u64,
+    pub priority: &'static str,
+    pub reasons: Vec<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub change: Option<Value>,
+}
+
+#[derive(Debug, Serialize, Clone, Copy)]
+pub struct Counts {
+    pub total: u64,
+    pub covered: u64,
+}
+
+pub type Files = BTreeMap<String, File>;
+pub type Edges = BTreeMap<String, usize>;
+pub type Graph = BTreeMap<String, Edges>;
+
+pub struct Body {
+    pub hash: [u8; 32],
+    pub scope: String,
+    pub line: usize,
+    pub size: usize,
+}
+#[derive(Default)]
+pub struct Parsed {
+    pub file: File,
+    pub refs: Edges,
+    pub bodies: Vec<Body>,
+    pub is_test: bool,
+    pub has_tests: bool,
+}
+
+impl File {
+    pub fn record(
+        &mut self,
+        rule: &str,
+        value: usize,
+        line: usize,
+        scope: &str,
+        peer: Option<&str>,
+    ) {
+        let def = &POLICY["rubric"]["rules"][rule];
+        let overrides = &POLICY["languageLimits"][self.language][rule];
+        let threshold = overrides[0]
+            .as_u64()
+            .unwrap_or_else(|| def["threshold"].as_u64().unwrap());
+        if (value as u64) < threshold {
+            return;
+        }
+        let severe = overrides[1]
+            .as_u64()
+            .unwrap_or_else(|| def["severe"].as_u64().unwrap());
+        let points = &def[if value as u64 >= severe {
+            "severe_points"
+        } else {
+            "points"
+        }];
+        let mut finding = json!({"rule":rule,"value":value,"line":line,"scope":scope,"points":points,"threshold":threshold,"peer":peer});
+        if rule == "parameters" && self.language != "Python" {
+            finding["action"] = json!(if matches!(self.language, "Go" | "Rust") {
+                "Check call sites and defaults before grouping inputs into a struct."
+            } else {
+                "Check all callers and default values before grouping inputs into an options object."
+            });
+        }
+        self.findings.push(finding);
+    }
+    pub fn supported(&self) -> bool {
+        self.coverage.map_or(!self.tests.is_empty(), |c| {
+            c.total > 0
+                && (c.covered as u128) * 100
+                    >= (c.total as u128) * POLICY["rubric"]["coverageMin"].as_u64().unwrap() as u128
+        })
+    }
+    pub fn assess(&mut self) {
+        self.findings.sort_by(|a, b| {
+            b["points"]
+                .as_u64()
+                .cmp(&a["points"].as_u64())
+                .then(a["line"].as_u64().cmp(&b["line"].as_u64()))
+                .then(a["rule"].as_str().cmp(&b["rule"].as_str()))
+        });
+        self.score = 100u64.saturating_sub(
+            self.findings
+                .iter()
+                .map(|f| f["points"].as_u64().unwrap())
+                .sum(),
+        );
+        let routine = POLICY["rubric"]["routineFrom"].as_u64().unwrap();
+        if self.score < routine {
+            self.reasons
+                .push(format!("Structural score below {routine}"));
+        }
+        if !self.supported() {
+            self.reasons.push(
+                if self.coverage.is_some() {
+                    "Low or missing statement coverage"
+                } else {
+                    "No linked test found"
+                }
+                .to_string(),
+            )
+        }
+        if !self.effects.is_empty() {
+            self.reasons.push("Possible external effects".into())
+        }
+        for c in &self.checks {
+            let title = c["title"].as_str().unwrap().to_string();
+            if !self.reasons.contains(&title) {
+                self.reasons.push(title)
+            }
+        }
+        if self.findings.iter().any(|f| f["rule"] == "cycle") {
+            self.reasons.push("Import cycle".into())
+        }
+        self.priority = if self.score < POLICY["rubric"]["highBelow"].as_u64().unwrap() {
+            "High"
+        } else if self.reasons.is_empty() {
+            "Routine"
+        } else {
+            "Guided"
+        };
+    }
+}
+
+pub fn rank(priority: &str) -> usize {
+    match priority {
+        "High" => 0,
+        "Guided" => 1,
+        "Routine" => 2,
+        _ => 3,
+    }
+}
+
+pub fn summary<'a>(files: impl Iterator<Item = &'a File>) -> Value {
+    let (mut n, mut score, mut sloc, mut checks, mut findings, mut supported) =
+        (0usize, 0u64, 0usize, 0usize, 0usize, 0usize);
+    let mut counts = [0usize; 3];
+    for f in files {
+        n += 1;
+        score += f.score;
+        sloc += f.sloc;
+        checks += f.checks.len();
+        findings += f.findings.len();
+        supported += usize::from(f.supported());
+        counts[rank(f.priority)] += 1;
+    }
+    let avg = (n != 0).then(|| (score as f64 * 10. / n as f64).round_ties_even() / 10.);
+    json!({"score":avg,"sloc":sloc,"files":n,"checks":checks,"findings":findings,"supported":supported,
+        "counts":{"High":counts[0],"Guided":counts[1],"Routine":counts[2]}})
+}

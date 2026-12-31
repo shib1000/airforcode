@@ -1,0 +1,33 @@
+name: AIR for Code checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: rustup component add clippy rustfmt
+      - run: make lint test bundle
+      - name: Check standalone reports and gates
+        run: |
+          dist/airforcode . --exclude examples --exclude tmp --html reports/check.html
+          dist/airforcode examples/order-tracker --coverage reports/order-tracker-go.coverprofile --json reports/check-mixed.json
+          status=0
+          dist/airforcode examples/parcel-service --fail-on high || status=$?
+          test "$status" = 1
+      - name: Check the committed baseline index offline
+        run: python3 -B scripts/baselines.py --check-index
+  reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m pip install -r requirements.txt
+      - run: make reference-test

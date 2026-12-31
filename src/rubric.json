@@ -1,0 +1,238 @@
+{
+  "rubric": {
+    "rules": {
+      "branches": {
+        "title": "Complex control flow",
+        "unit": "path complexity",
+        "threshold": 10,
+        "points": 12,
+        "severe": 16,
+        "severe_points": 24,
+        "action": "Test each decision outcome, then separate independent cases into named functions."
+      },
+      "depth": {
+        "title": "Deep nesting",
+        "unit": "nested levels",
+        "threshold": 4,
+        "points": 12,
+        "severe": 6,
+        "severe_points": 24,
+        "action": "Cover the innermost branch and early exits. Use guard clauses to flatten the path."
+      },
+      "regions": {
+        "title": "Repeated nested logic",
+        "unit": "nested regions",
+        "threshold": 2,
+        "points": 8,
+        "severe": 4,
+        "severe_points": 16,
+        "action": "Identify the input and output of each region. Extract one stage at a time."
+      },
+      "condition": {
+        "title": "Complex condition",
+        "unit": "Boolean terms",
+        "threshold": 4,
+        "points": 6,
+        "severe": 7,
+        "severe_points": 12,
+        "action": "Write a truth table for boundary cases. Name the predicates and preserve short-circuit order."
+      },
+      "parameters": {
+        "title": "Long parameter list",
+        "unit": "parameters",
+        "threshold": 6,
+        "points": 6,
+        "severe": 9,
+        "severe_points": 12,
+        "action": "Check all callers before grouping related inputs or introducing keyword-only arguments."
+      },
+      "length": {
+        "title": "Long function",
+        "unit": "source lines",
+        "threshold": 60,
+        "points": 8,
+        "severe": 100,
+        "severe_points": 16,
+        "action": "Pin the current output with a test. Extract a cohesive calculation with explicit inputs."
+      },
+      "duplicate": {
+        "title": "Duplicate function body",
+        "unit": "body lines",
+        "threshold": 8,
+        "points": 10,
+        "severe": 25,
+        "severe_points": 18,
+        "action": "Compare the two contracts before sharing an implementation. Test both entry points."
+      },
+      "cycle": {
+        "title": "Circular imports",
+        "unit": "modules in cycle",
+        "threshold": 2,
+        "points": 10,
+        "severe": 5,
+        "severe_points": 20,
+        "action": "Check import order in isolation. Move shared types or constants to an independent module."
+      }
+    },
+    "highBelow": 70,
+    "routineFrom": 90,
+    "coverageMin": 80
+  },
+  "languageLimits": {
+    "JavaScript": {
+      "parameters": [
+        5,
+        8
+      ],
+      "length": [
+        50,
+        90
+      ]
+    },
+    "TypeScript": {
+      "parameters": [
+        5,
+        8
+      ],
+      "length": [
+        50,
+        90
+      ]
+    },
+    "Go": {
+      "branches": [
+        12,
+        20
+      ],
+      "length": [
+        80,
+        130
+      ]
+    }
+  },
+  "readiness": {
+    "version": 1,
+    "maxLines": 300,
+    "maxImports": 8,
+    "minGuideWords": 20,
+    "maxGuides": 64,
+    "dimensions": {
+      "structure": {
+        "label": "Code structure",
+        "ai": 25,
+        "human": 25,
+        "action": "Start with the lowest-scoring files. Cover their existing behavior before simplifying them."
+      },
+      "tests": {
+        "label": "Testability",
+        "ai": 20,
+        "human": 20,
+        "action": "Check unmatched files for indirect tests. Add focused tests or supply a statement coverage report."
+      },
+      "documentation": {
+        "label": "Documentation",
+        "ai": 15,
+        "human": 20,
+        "action": "Give the README a setup path, a working example and a short map of the codebase."
+      },
+      "instructions": {
+        "label": "Agent instructions",
+        "ai": 15,
+        "human": 0,
+        "action": "Document verification commands, edit boundaries and coding conventions in AGENTS.md for the relevant directories."
+      },
+      "contributing": {
+        "label": "Contributor guidance",
+        "ai": 0,
+        "human": 15,
+        "action": "Explain the review process, style rules and how to test a change in CONTRIBUTING.md or a README contribution section."
+      },
+      "context": {
+        "label": "Context efficiency",
+        "ai": 15,
+        "human": 10,
+        "action": "Review long files and modules with many dependencies. Separate responsibilities where that makes changes easier to follow."
+      },
+      "setup": {
+        "label": "Development setup",
+        "ai": 10,
+        "human": 10,
+        "action": "Provide a dependency manifest, lockfile or checksums, repeatable tasks and a CI configuration."
+      }
+    },
+    "patterns": {
+      "install": "\\b(install(ation|ing)?|set[ -]?up|prerequisites?|getting started|quick[ -]?start|pip install|npm ci|cargo build|go get)\\b",
+      "usage": "\\b(usage|examples?|how to use|tutorial|quick[ -]?start|running the|try it)\\b",
+      "map": "\\b(architecture|directory (layout|structure)|repository (layout|structure)|project (layout|structure)|modules?|codebase|data flow|source tree)\\b",
+      "verify": "\\b((cargo|go|make|just|npm|pnpm|yarn|bun|gradle|mvn|uv run) (run )?(test|check|verify)\\b|pytest|unittest discover|node --test|vitest|jest|tox)\\b",
+      "boundary": "\\b(do not|don.t|never|avoid|only (edit|change)|must not|read.only|off.limits|generated files?|boundaries|out of scope)\\b",
+      "style": "\\b(conventions?|style|format(ting|ter)?|lint(ing|er)?|clippy|gofmt|rustfmt|eslint|prettier|ruff|black|naming)\\b",
+      "review": "\\b(pull requests?|merge requests?|code review|review process|submit(ting)? (a )?(patch|change|pr)|open (a |an )?(pr|issue)|fork the|PRs)\\b",
+      "contribute": "(?m)^[ \\t]*#{1,6}[ \\t]+(how to )?(contribut(e|ing|ions?)|development workflow)\\b"
+    },
+    "docChecks": {
+      "documentation": {
+        "words": "README with 20+ words",
+        "install": "Setup guidance",
+        "usage": "Usage or examples",
+        "map": "Architecture or project layout"
+      },
+      "instructions": {
+        "words": "Guide with 20+ words",
+        "verify": "Verification command",
+        "boundary": "Editing boundaries",
+        "style": "Coding conventions"
+      },
+      "contributing": {
+        "words": "Guide with 20+ words",
+        "review": "Review or contribution workflow",
+        "verify": "Verification command",
+        "style": "Style guidance"
+      }
+    },
+    "setupFiles": {
+      "Lock or checksum file": [
+        "cargo.lock",
+        "go.sum",
+        "package-lock.json",
+        "npm-shrinkwrap.json",
+        "pnpm-lock.yaml",
+        "yarn.lock",
+        "bun.lock",
+        "bun.lockb",
+        "uv.lock",
+        "poetry.lock",
+        "pdm.lock",
+        "pipfile.lock"
+      ],
+      "Task or build file": [
+        "makefile",
+        "justfile",
+        "taskfile.yml",
+        "taskfile.yaml",
+        "tox.ini",
+        "noxfile.py",
+        "build.gradle",
+        "build.gradle.kts",
+        "pom.xml"
+      ]
+    }
+  },
+  "scoreGuide": {
+    "ai": {
+      "label": "AI readiness",
+      "field": "readiness.ai.score",
+      "description": "Can a coding agent find the relevant code, follow editing rules and verify a change?"
+    },
+    "human": {
+      "label": "Human readiness",
+      "field": "readiness.human.score",
+      "description": "Can a new contributor set up the project, run tests and submit a change for review?"
+    },
+    "structure": {
+      "label": "Code Structure Score",
+      "field": "summary.score",
+      "description": "Average file score after deductions for complexity, duplication and import cycles."
+    }
+  }
+}

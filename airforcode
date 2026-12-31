@@ -1,0 +1,11 @@
+#!/bin/sh
+# Build in the scanner checkout so a target's Cargo configuration cannot run.
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ -x "$root/.toolchain/cargo/bin/cargo" ] || command -v cargo >/dev/null 2>&1; then
+    (cd "$root" && scripts/cargo build --quiet --release --locked --target-dir target)
+elif [ ! -x "$root/target/release/airforcode" ]; then
+    echo "Install Rust and Cargo to build, or use a prebuilt airforcode binary." >&2
+    exit 2
+fi
+exec "$root/target/release/airforcode" "$@"

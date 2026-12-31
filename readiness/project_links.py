@@ -1,0 +1,146 @@
+"""Local web modules and Go packages. Resolve only paths in the scan inventory."""
+
+from collections import defaultdict
+from pathlib import PurePosixPath
+from posixpath import dirname, join, normpath, splitext
+import re
+
+from .discovery import EXTENSIONS, read_source, language_of
+from .links import components, connect, mark_cycles
+from .rules import record
+
+WEB = {"JavaScript", "TypeScript"}
+SUFFIXES = tuple(ext for ext, lang in EXTENSIONS.items() if lang in WEB)
+SUBSTITUTIONS = {".js": (".ts", ".tsx"), ".jsx": (".tsx",), ".mjs": (".mts",), ".cjs": (".cts",)}
+
+
+def module_definition(path):
+    for line in read_source(path).splitlines():
+        match = re.match(r'^\s*module\s+"?([^\s"]+)', line)
+        if match:
+            return match.group(1)
+    raise ValueError("Missing module directive in go.mod")
+
+
+def go_name(path, modules):
+    directory = dirname(path)
+    while True:
+        if directory in modules:
+            return join(modules[directory], path[len(directory):].lstrip("/"))
+        if not directory:
+            return None
+        directory = dirname(directory)
+
+
+def candidates(base):
+    yield base
+    stem, suffix = splitext(base)
+    for ext in SUBSTITUTIONS.get(suffix, ()):
+        yield stem + ext
+    for path in (base, join(base, "index")):
+        for ext in SUFFIXES:
+            yield path + ext
+
+
+def web_edges(path, refs, files):
+    edges = {}
+    for name, line in refs:
+        if not name.startswith(("./", "../")):
+            continue
+        base = normpath(join(dirname(path), name))
+        dest = next((p for p in candidates(base) if p in files), None)
+        if dest and dest != path:
+            edges.setdefault(dest, line)
+    return edges
+
+
+def reverse_graph(graph):
+    reverse = {path: [] for path in graph}
+    for path, edges in graph.items():
+        for target in edges:
+            reverse[target].append(path)
+    return reverse
+
+
+def fill_edges(files, graph):
+    reverse = reverse_graph(graph)
+    for path, file in files.items():
+        file["imports"] = sorted(graph[path])
+        file["dependents"] = sorted(reverse[path])
+    return reverse
+
+
+def connect_web(files, refs, tests):
+    graph = {path: web_edges(path, refs[path], files) for path in files}
+    mark_cycles(files, graph, fill_edges(files, graph))
+    stems = defaultdict(list)
+    for path in files:
+        stems[PurePosixPath(path).stem].append(path)
+    for path, test_refs in tests.items():
+        matches = set(web_edges(path, test_refs, files))
+        stem = re.sub(r"\.(test|spec)$", "", PurePosixPath(path).stem)
+        if not matches and len(stems[stem]) == 1:
+            matches.update(stems[stem])
+        for match in matches:
+            files[match]["tests"].append(path)
+
+
+def go_packages(files, modules):
+    packages = defaultdict(list)
+    for path in files:
+        name = go_name(path, modules)
+        if name:
+            packages[dirname(name)].append(path)
+    return packages
+
+
+def package_cycles(files, graph):
+    # Go imports packages. Different files can supply the edges of a cycle.
+    grouped = {dirname(path): set() for path in files}
+    for path, paths in graph.items():
+        grouped[dirname(path)].update(map(dirname, paths))
+    cycles = {}
+    for group in components(grouped, reverse_graph(grouped)):
+        if len(group) > 1:
+            cycles.update((directory, group) for directory in group)
+    return cycles
+
+
+def go_cycles(files, graph):
+    cycles = package_cycles(files, graph)
+    for path, edges in graph.items():
+        group = cycles.get(dirname(path), set())
+        peers = [(line, dest) for dest, line in edges.items() if dirname(dest) in group]
+        if peers:
+            line, peer = min(peers)
+            record(files[path], "cycle", len(group), line, "<package>", peer)
+
+
+def package_edges(path, refs, packages):
+    result = {}
+    for name, line in refs:
+        for dest in packages.get(name, []):
+            if dirname(dest) != dirname(path):
+                result.setdefault(dest, line)
+    return result
+
+
+def connect_go(files, refs, tests, modules):
+    packages = go_packages(files, modules)
+    graph = {path: package_edges(path, refs[path], packages) for path in files}
+    fill_edges(files, graph)
+    go_cycles(files, graph)
+    for path in tests:
+        candidate = path.removesuffix("_test.go") + ".go"
+        if candidate in files:
+            files[candidate]["tests"].append(path)
+
+
+def connect_all(files, refs, tests, project, modules):
+
+    def subset(items, languages):
+        return {k: v for k, v in items.items() if language_of(k) in languages}
+
+    connect(subset(files, {"Python"}), refs, subset(tests, {"Python"}), project)
+    connect_web(subset(files, WEB), refs, subset(tests, WEB))
+    connect_go(subset(files, {"Go"}), refs, subset(tests, {"Go"}), modules)

@@ -1,0 +1,222 @@
+[
+  {
+    "repo": "psf/requests",
+    "language": "Python",
+    "tag": "v2.34.2",
+    "commit": "6e83187b8feb273ed4c6cdab5efd8d54901dfab3",
+    "engine": "rust/0.1.0",
+    "tests": 9,
+    "aiScore": 59.2,
+    "humanScore": 65.3,
+    "firstReview": "src/requests/adapters.py",
+    "score": 70.5,
+    "sloc": 3580,
+    "files": 19,
+    "checks": 0,
+    "findings": 54,
+    "supported": 14,
+    "counts": {
+      "High": 6,
+      "Guided": 8,
+      "Routine": 5
+    }
+  },
+  {
+    "repo": "pallets/flask",
+    "language": "Python",
+    "tag": "3.1.3",
+    "commit": "22d924701a6ae2e4cd01e9a15bbaf3946094af65",
+    "engine": "rust/0.1.0",
+    "tests": 23,
+    "aiScore": 65.2,
+    "humanScore": 73.4,
+    "firstReview": "src/flask/app.py",
+    "score": 69.6,
+    "sloc": 4071,
+    "files": 24,
+    "checks": 0,
+    "findings": 62,
+    "supported": 15,
+    "counts": {
+      "High": 9,
+      "Guided": 12,
+      "Routine": 3
+    }
+  },
+  {
+    "repo": "expressjs/express",
+    "language": "JavaScript",
+    "tag": "v5.3.0",
+    "commit": "cf6722bf89a86905281d9160b6482e08166b5ef0",
+    "engine": "rust/0.1.0",
+    "tests": 88,
+    "aiScore": 59.2,
+    "humanScore": 70.8,
+    "firstReview": "lib/response.js",
+    "score": 89.7,
+    "sloc": 1141,
+    "files": 7,
+    "checks": 0,
+    "findings": 6,
+    "supported": 1,
+    "counts": {
+      "High": 1,
+      "Guided": 5,
+      "Routine": 1
+    }
+  },
+  {
+    "repo": "axios/axios",
+    "language": "JavaScript",
+    "tag": "v1.23.0",
+    "commit": "18688132587885a6e376057b1cf7daaffdeae9d0",
+    "engine": "rust/0.1.0",
+    "tests": 148,
+    "aiScore": 85.5,
+    "humanScore": 85.9,
+    "firstReview": "lib/adapters/fetch.js",
+    "score": 84.0,
+    "sloc": 7304,
+    "files": 74,
+    "checks": 1,
+    "findings": 117,
+    "supported": 49,
+    "counts": {
+      "High": 14,
+      "Guided": 33,
+      "Routine": 27
+    }
+  },
+  {
+    "repo": "reduxjs/redux",
+    "language": "TypeScript",
+    "tag": "v5.0.1",
+    "commit": "50b010210df25c470386f7e39a9389a4a77b3842",
+    "engine": "rust/0.1.0",
+    "tests": 9,
+    "aiScore": 70.2,
+    "humanScore": 85.4,
+    "firstReview": "src/createStore.ts",
+    "score": 94.9,
+    "sloc": 850,
+    "files": 17,
+    "checks": 0,
+    "findings": 7,
+    "supported": 8,
+    "counts": {
+      "High": 1,
+      "Guided": 9,
+      "Routine": 7
+    }
+  },
+  {
+    "repo": "sindresorhus/ky",
+    "language": "TypeScript",
+    "tag": "v2.3.0",
+    "commit": "253f2974a1c8e61f885a62206471e4e3972518b5",
+    "engine": "rust/0.1.0",
+    "tests": 43,
+    "aiScore": 72.5,
+    "humanScore": 61.6,
+    "firstReview": "source/core/Ky.ts",
+    "score": 80.6,
+    "sloc": 2432,
+    "files": 31,
+    "checks": 0,
+    "findings": 49,
+    "supported": 11,
+    "counts": {
+      "High": 5,
+      "Guided": 23,
+      "Routine": 3
+    }
+  },
+  {
+    "repo": "gin-gonic/gin",
+    "language": "Go",
+    "tag": "v1.11.0",
+    "commit": "6ad6205e9c94a4b8a320219e28c37c29d22a7a2c",
+    "engine": "rust/0.1.0",
+    "tests": 36,
+    "aiScore": 72.5,
+    "humanScore": 80.4,
+    "firstReview": "binding/form_mapping.go",
+    "score": 94.0,
+    "sloc": 4969,
+    "files": 55,
+    "checks": 15,
+    "findings": 32,
+    "supported": 28,
+    "counts": {
+      "High": 5,
+      "Guided": 33,
+      "Routine": 17
+    }
+  },
+  {
+    "repo": "spf13/cobra",
+    "language": "Go",
+    "tag": "v1.10.2",
+    "commit": "88b30ab89da2d0d0abb153818746c5a2d30eccec",
+    "engine": "rust/0.1.0",
+    "tests": 15,
+    "aiScore": 68.5,
+    "humanScore": 79.8,
+    "firstReview": "command.go",
+    "score": 81.7,
+    "sloc": 5154,
+    "files": 19,
+    "checks": 8,
+    "findings": 37,
+    "supported": 15,
+    "counts": {
+      "High": 3,
+      "Guided": 15,
+      "Routine": 1
+    }
+  },
+  {
+    "repo": "serde-rs/json",
+    "language": "Rust",
+    "tag": "v1.0.158",
+    "commit": "82d8261fa536e6a7866d4dd524dd1b92545f4495",
+    "engine": "rust/0.1.0",
+    "tests": 20,
+    "aiScore": 56.0,
+    "humanScore": 66.7,
+    "firstReview": "src/de.rs",
+    "score": 90.6,
+    "sloc": 12800,
+    "files": 37,
+    "checks": 12,
+    "findings": 38,
+    "supported": 8,
+    "counts": {
+      "High": 3,
+      "Guided": 29,
+      "Routine": 5
+    }
+  },
+  {
+    "repo": "BurntSushi/ripgrep",
+    "language": "Rust",
+    "tag": "16.0.0",
+    "commit": "669cb4c755db20b26c3af3d923c042ae224c7496",
+    "engine": "rust/0.1.0",
+    "tests": 40,
+    "aiScore": 63.6,
+    "humanScore": 68.2,
+    "firstReview": "crates/core/flags/hiargs.rs",
+    "score": 78.0,
+    "sloc": 24899,
+    "files": 81,
+    "checks": 4,
+    "findings": 163,
+    "supported": 37,
+    "counts": {
+      "High": 23,
+      "Guided": 48,
+      "Routine": 10
+    }
+  }
+]

@@ -1,0 +1,605 @@
+{
+  "schema": 1,
+  "project": "order-tracker",
+  "created": "2026-12-31T21:54:57.765459Z",
+  "engine": "rust/0.1.0",
+  "scope": {
+    "languages": [],
+    "exclude": []
+  },
+  "rubric": {
+    "rules": {
+      "branches": {
+        "title": "Complex control flow",
+        "unit": "path complexity",
+        "threshold": 10,
+        "points": 12,
+        "severe": 16,
+        "severe_points": 24,
+        "action": "Test each decision outcome, then separate independent cases into named functions."
+      },
+      "depth": {
+        "title": "Deep nesting",
+        "unit": "nested levels",
+        "threshold": 4,
+        "points": 12,
+        "severe": 6,
+        "severe_points": 24,
+        "action": "Cover the innermost branch and early exits. Use guard clauses to flatten the path."
+      },
+      "regions": {
+        "title": "Repeated nested logic",
+        "unit": "nested regions",
+        "threshold": 2,
+        "points": 8,
+        "severe": 4,
+        "severe_points": 16,
+        "action": "Identify the input and output of each region. Extract one stage at a time."
+      },
+      "condition": {
+        "title": "Complex condition",
+        "unit": "Boolean terms",
+        "threshold": 4,
+        "points": 6,
+        "severe": 7,
+        "severe_points": 12,
+        "action": "Write a truth table for boundary cases. Name the predicates and preserve short-circuit order."
+      },
+      "parameters": {
+        "title": "Long parameter list",
+        "unit": "parameters",
+        "threshold": 6,
+        "points": 6,
+        "severe": 9,
+        "severe_points": 12,
+        "action": "Check all callers before grouping related inputs or introducing keyword-only arguments."
+      },
+      "length": {
+        "title": "Long function",
+        "unit": "source lines",
+        "threshold": 60,
+        "points": 8,
+        "severe": 100,
+        "severe_points": 16,
+        "action": "Pin the current output with a test. Extract a cohesive calculation with explicit inputs."
+      },
+      "duplicate": {
+        "title": "Duplicate function body",
+        "unit": "body lines",
+        "threshold": 8,
+        "points": 10,
+        "severe": 25,
+        "severe_points": 18,
+        "action": "Compare the two contracts before sharing an implementation. Test both entry points."
+      },
+      "cycle": {
+        "title": "Circular imports",
+        "unit": "modules in cycle",
+        "threshold": 2,
+        "points": 10,
+        "severe": 5,
+        "severe_points": 20,
+        "action": "Check import order in isolation. Move shared types or constants to an independent module."
+      }
+    },
+    "highBelow": 70,
+    "routineFrom": 90,
+    "coverageMin": 80
+  },
+  "languageLimits": {
+    "JavaScript": {
+      "parameters": [
+        5,
+        8
+      ],
+      "length": [
+        50,
+        90
+      ]
+    },
+    "TypeScript": {
+      "parameters": [
+        5,
+        8
+      ],
+      "length": [
+        50,
+        90
+      ]
+    },
+    "Go": {
+      "branches": [
+        12,
+        20
+      ],
+      "length": [
+        80,
+        130
+      ]
+    }
+  },
+  "scoreGuide": {
+    "ai": {
+      "label": "AI readiness",
+      "field": "readiness.ai.score",
+      "description": "Can a coding agent find the relevant code, follow editing rules and verify a change?"
+    },
+    "human": {
+      "label": "Human readiness",
+      "field": "readiness.human.score",
+      "description": "Can a new contributor set up the project, run tests and submit a change for review?"
+    },
+    "structure": {
+      "label": "Code Structure Score",
+      "field": "summary.score",
+      "description": "Average file score after deductions for complexity, duplication and import cycles."
+    }
+  },
+  "summary": {
+    "score": 93.7,
+    "sloc": 50,
+    "files": 7,
+    "checks": 3,
+    "findings": 5,
+    "supported": 4,
+    "counts": {
+      "High": 1,
+      "Guided": 3,
+      "Routine": 3
+    }
+  },
+  "languages": {
+    "Go": {
+      "score": 100.0,
+      "sloc": 14,
+      "files": 2,
+      "checks": 2,
+      "findings": 0,
+      "supported": 1,
+      "counts": {
+        "High": 0,
+        "Guided": 1,
+        "Routine": 1
+      }
+    },
+    "JavaScript": {
+      "score": 100.0,
+      "sloc": 9,
+      "files": 2,
+      "checks": 1,
+      "findings": 0,
+      "supported": 1,
+      "counts": {
+        "High": 0,
+        "Guided": 1,
+        "Routine": 1
+      }
+    },
+    "Python": {
+      "score": 100.0,
+      "sloc": 2,
+      "files": 1,
+      "checks": 0,
+      "findings": 0,
+      "supported": 1,
+      "counts": {
+        "High": 0,
+        "Guided": 0,
+        "Routine": 1
+      }
+    },
+    "TypeScript": {
+      "score": 78.0,
+      "sloc": 25,
+      "files": 2,
+      "checks": 0,
+      "findings": 5,
+      "supported": 1,
+      "counts": {
+        "High": 1,
+        "Guided": 1,
+        "Routine": 0
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "web/fees.ts",
+      "language": "TypeScript",
+      "sloc": 21,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [],
+      "tests": [
+        "web/fees.test.ts"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 12,
+          "line": 3,
+          "scope": "deliveryFee",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 4,
+          "line": 10,
+          "scope": "deliveryFee",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 3,
+          "scope": "deliveryFee",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "parameters",
+          "value": 5,
+          "line": 3,
+          "scope": "deliveryFee",
+          "points": 6,
+          "threshold": 5,
+          "peer": null,
+          "action": "Check all callers and default values before grouping inputs into an options object."
+        },
+        {
+          "rule": "condition",
+          "value": 4,
+          "line": 17,
+          "scope": "deliveryFee",
+          "points": 6,
+          "threshold": 4,
+          "peer": null
+        }
+      ],
+      "score": 56,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90"
+      ]
+    },
+    {
+      "path": "api/worker.go",
+      "language": "Go",
+      "sloc": 6,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [],
+      "checks": [
+        {
+          "line": 6,
+          "title": "Discarded call result",
+          "action": "Check whether the discarded final result is an error. Handle or document it explicitly."
+        },
+        {
+          "line": 7,
+          "title": "Goroutine lifecycle",
+          "action": "Identify who cancels and waits for this goroutine. Test early return and shutdown."
+        }
+      ],
+      "imports": [],
+      "dependents": [],
+      "tests": [],
+      "coverage": {
+        "total": 2,
+        "covered": 0
+      },
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "Low or missing statement coverage",
+        "Discarded call result",
+        "Goroutine lifecycle"
+      ]
+    },
+    {
+      "path": "web/Status.tsx",
+      "language": "TypeScript",
+      "sloc": 4,
+      "functions": 1,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "web/alerts.js",
+      "language": "JavaScript",
+      "sloc": 6,
+      "functions": 2,
+      "annotated": 0,
+      "effects": [],
+      "checks": [
+        {
+          "line": 4,
+          "title": "Async forEach callback",
+          "action": "Check completion order and rejection handling. Use an awaited loop or Promise.all when appropriate."
+        }
+      ],
+      "imports": [
+        "web/events.js"
+      ],
+      "dependents": [],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found",
+        "Async forEach callback"
+      ]
+    },
+    {
+      "path": "api/orders.go",
+      "language": "Go",
+      "sloc": 8,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [],
+      "tests": [
+        "api/orders_test.go"
+      ],
+      "coverage": {
+        "total": 1,
+        "covered": 1
+      },
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "tools/audit.py",
+      "language": "Python",
+      "sloc": 2,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [],
+      "tests": [
+        "tools/test_audit.py"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "web/events.js",
+      "language": "JavaScript",
+      "sloc": 3,
+      "functions": 2,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "web/alerts.js"
+      ],
+      "tests": [
+        "web/events.test.js"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    }
+  ],
+  "issues": [],
+  "tests": 4,
+  "empty": 0,
+  "signals": [
+    {
+      "label": "Setup manifest",
+      "paths": [
+        "api/go.mod",
+        "package.json"
+      ]
+    },
+    {
+      "label": "CI configuration",
+      "paths": []
+    },
+    {
+      "label": "Project guide",
+      "paths": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "Agent instructions",
+      "paths": []
+    }
+  ],
+  "readiness": {
+    "version": 1,
+    "status": "complete",
+    "ai": {
+      "score": 59.8,
+      "dimensions": [
+        {
+          "id": "structure",
+          "label": "Code structure",
+          "weight": 25,
+          "score": 93.7,
+          "evidence": [
+            "File scores averaged · 7",
+            "5 structural findings"
+          ],
+          "action": "Start with the lowest-scoring files. Cover their existing behavior before simplifying them."
+        },
+        {
+          "id": "tests",
+          "label": "Testability",
+          "weight": 20,
+          "score": 57.1,
+          "evidence": [
+            "3 of 5 files without coverage have a candidate test link",
+            "1 of 2 files with coverage meet the 80% statement threshold",
+            "This measures static test evidence. Tests were not run."
+          ],
+          "action": "Check unmatched files for indirect tests. Add focused tests or supply a statement coverage report."
+        },
+        {
+          "id": "documentation",
+          "label": "Documentation",
+          "weight": 15,
+          "score": 50.0,
+          "evidence": [
+            "Found · README with 20+ words",
+            "Missing · Setup guidance",
+            "Found · Usage or examples",
+            "Missing · Architecture or project layout"
+          ],
+          "action": "Give the README a setup path, a working example and a short map of the codebase."
+        },
+        {
+          "id": "instructions",
+          "label": "Agent instructions",
+          "weight": 15,
+          "score": 0.0,
+          "evidence": [
+            "Guide with 20+ words · 0/7 files in scope",
+            "Verification command · 0/7 files in scope",
+            "Editing boundaries · 0/7 files in scope",
+            "Coding conventions · 0/7 files in scope"
+          ],
+          "action": "Document verification commands, edit boundaries and coding conventions in AGENTS.md for the relevant directories."
+        },
+        {
+          "id": "context",
+          "label": "Context efficiency",
+          "weight": 15,
+          "score": 100.0,
+          "evidence": [
+            "7/7 files have at most 300 source lines",
+            "7/7 files have at most 8 direct local imports"
+          ],
+          "action": "Review long files and modules with many dependencies. Separate responsibilities where that makes changes easier to follow."
+        },
+        {
+          "id": "setup",
+          "label": "Development setup",
+          "weight": 10,
+          "score": 25.0,
+          "evidence": [
+            "Setup manifest · api/go.mod",
+            "Missing · CI configuration",
+            "Missing · Lock or checksum file",
+            "Missing · Task or build file"
+          ],
+          "action": "Provide a dependency manifest, lockfile or checksums, repeatable tasks and a CI configuration."
+        }
+      ]
+    },
+    "human": {
+      "score": 57.3,
+      "dimensions": [
+        {
+          "id": "structure",
+          "label": "Code structure",
+          "weight": 25,
+          "score": 93.7,
+          "evidence": [
+            "File scores averaged · 7",
+            "5 structural findings"
+          ],
+          "action": "Start with the lowest-scoring files. Cover their existing behavior before simplifying them."
+        },
+        {
+          "id": "tests",
+          "label": "Testability",
+          "weight": 20,
+          "score": 57.1,
+          "evidence": [
+            "3 of 5 files without coverage have a candidate test link",
+            "1 of 2 files with coverage meet the 80% statement threshold",
+            "This measures static test evidence. Tests were not run."
+          ],
+          "action": "Check unmatched files for indirect tests. Add focused tests or supply a statement coverage report."
+        },
+        {
+          "id": "documentation",
+          "label": "Documentation",
+          "weight": 20,
+          "score": 50.0,
+          "evidence": [
+            "Found · README with 20+ words",
+            "Missing · Setup guidance",
+            "Found · Usage or examples",
+            "Missing · Architecture or project layout"
+          ],
+          "action": "Give the README a setup path, a working example and a short map of the codebase."
+        },
+        {
+          "id": "contributing",
+          "label": "Contributor guidance",
+          "weight": 15,
+          "score": 0.0,
+          "evidence": [
+            "Missing · Guide with 20+ words",
+            "Missing · Review or contribution workflow",
+            "Missing · Verification command",
+            "Missing · Style guidance"
+          ],
+          "action": "Explain the review process, style rules and how to test a change in CONTRIBUTING.md or a README contribution section."
+        },
+        {
+          "id": "context",
+          "label": "Context efficiency",
+          "weight": 10,
+          "score": 100.0,
+          "evidence": [
+            "7/7 files have at most 300 source lines",
+            "7/7 files have at most 8 direct local imports"
+          ],
+          "action": "Review long files and modules with many dependencies. Separate responsibilities where that makes changes easier to follow."
+        },
+        {
+          "id": "setup",
+          "label": "Development setup",
+          "weight": 10,
+          "score": 25.0,
+          "evidence": [
+            "Setup manifest · api/go.mod",
+            "Missing · CI configuration",
+            "Missing · Lock or checksum file",
+            "Missing · Task or build file"
+          ],
+          "action": "Provide a dependency manifest, lockfile or checksums, repeatable tasks and a CI configuration."
+        }
+      ]
+    }
+  }
+}

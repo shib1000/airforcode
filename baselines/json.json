@@ -1,0 +1,1732 @@
+{
+  "schema": 1,
+  "project": "json",
+  "created": "2026-12-31T21:47:28.346929Z",
+  "engine": "rust/0.1.0",
+  "scope": {
+    "languages": [
+      "Rust"
+    ],
+    "exclude": [
+      "docs",
+      "examples",
+      "benchmarks",
+      "benches",
+      "fuzz",
+      "fixtures",
+      "__fixtures__",
+      "testdata",
+      "tests/ui",
+      "test-d",
+      "scripts",
+      "sandbox",
+      "perf-measures",
+      "*.config.*",
+      "*.d.ts",
+      "*.min.js",
+      "build.rs",
+      "setup.py"
+    ]
+  },
+  "rubric": {
+    "rules": {
+      "branches": {
+        "title": "Complex control flow",
+        "unit": "path complexity",
+        "threshold": 10,
+        "points": 12,
+        "severe": 16,
+        "severe_points": 24,
+        "action": "Test each decision outcome, then separate independent cases into named functions."
+      },
+      "depth": {
+        "title": "Deep nesting",
+        "unit": "nested levels",
+        "threshold": 4,
+        "points": 12,
+        "severe": 6,
+        "severe_points": 24,
+        "action": "Cover the innermost branch and early exits. Use guard clauses to flatten the path."
+      },
+      "regions": {
+        "title": "Repeated nested logic",
+        "unit": "nested regions",
+        "threshold": 2,
+        "points": 8,
+        "severe": 4,
+        "severe_points": 16,
+        "action": "Identify the input and output of each region. Extract one stage at a time."
+      },
+      "condition": {
+        "title": "Complex condition",
+        "unit": "Boolean terms",
+        "threshold": 4,
+        "points": 6,
+        "severe": 7,
+        "severe_points": 12,
+        "action": "Write a truth table for boundary cases. Name the predicates and preserve short-circuit order."
+      },
+      "parameters": {
+        "title": "Long parameter list",
+        "unit": "parameters",
+        "threshold": 6,
+        "points": 6,
+        "severe": 9,
+        "severe_points": 12,
+        "action": "Check all callers before grouping related inputs or introducing keyword-only arguments."
+      },
+      "length": {
+        "title": "Long function",
+        "unit": "source lines",
+        "threshold": 60,
+        "points": 8,
+        "severe": 100,
+        "severe_points": 16,
+        "action": "Pin the current output with a test. Extract a cohesive calculation with explicit inputs."
+      },
+      "duplicate": {
+        "title": "Duplicate function body",
+        "unit": "body lines",
+        "threshold": 8,
+        "points": 10,
+        "severe": 25,
+        "severe_points": 18,
+        "action": "Compare the two contracts before sharing an implementation. Test both entry points."
+      },
+      "cycle": {
+        "title": "Circular imports",
+        "unit": "modules in cycle",
+        "threshold": 2,
+        "points": 10,
+        "severe": 5,
+        "severe_points": 20,
+        "action": "Check import order in isolation. Move shared types or constants to an independent module."
+      }
+    },
+    "highBelow": 70,
+    "routineFrom": 90,
+    "coverageMin": 80
+  },
+  "languageLimits": {
+    "JavaScript": {
+      "parameters": [
+        5,
+        8
+      ],
+      "length": [
+        50,
+        90
+      ]
+    },
+    "TypeScript": {
+      "parameters": [
+        5,
+        8
+      ],
+      "length": [
+        50,
+        90
+      ]
+    },
+    "Go": {
+      "branches": [
+        12,
+        20
+      ],
+      "length": [
+        80,
+        130
+      ]
+    }
+  },
+  "scoreGuide": {
+    "ai": {
+      "label": "AI readiness",
+      "field": "readiness.ai.score",
+      "description": "Can a coding agent find the relevant code, follow editing rules and verify a change?"
+    },
+    "human": {
+      "label": "Human readiness",
+      "field": "readiness.human.score",
+      "description": "Can a new contributor set up the project, run tests and submit a change for review?"
+    },
+    "structure": {
+      "label": "Code Structure Score",
+      "field": "summary.score",
+      "description": "Average file score after deductions for complexity, duplication and import cycles."
+    }
+  },
+  "summary": {
+    "score": 90.6,
+    "sloc": 12800,
+    "files": 37,
+    "checks": 12,
+    "findings": 38,
+    "supported": 8,
+    "counts": {
+      "High": 3,
+      "Guided": 29,
+      "Routine": 5
+    }
+  },
+  "languages": {
+    "Rust": {
+      "score": 90.6,
+      "sloc": 12800,
+      "files": 37,
+      "checks": 12,
+      "findings": 38,
+      "supported": 8,
+      "counts": {
+        "High": 3,
+        "Guided": 29,
+        "Routine": 5
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "src/de.rs",
+      "language": "Rust",
+      "sloc": 2124,
+      "functions": 113,
+      "annotated": 113,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/error.rs",
+        "src/lexical/mod.rs",
+        "src/number.rs",
+        "src/read.rs"
+      ],
+      "dependents": [
+        "src/lib.rs",
+        "src/number.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 18,
+          "line": 269,
+          "scope": "peek_invalid_type",
+          "points": 24,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 35,
+          "line": 1102,
+          "scope": "ignore_value",
+          "points": 24,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 39,
+          "line": 1295,
+          "scope": "ignore_raw_value",
+          "points": 24,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 19,
+          "line": 1512,
+          "scope": "deserialize_any",
+          "points": 24,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 104,
+          "line": 1102,
+          "scope": "ignore_value",
+          "points": 16,
+          "threshold": 60,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 110,
+          "line": 1295,
+          "scope": "ignore_raw_value",
+          "points": 16,
+          "threshold": 60,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 4,
+          "line": 490,
+          "scope": "parse_integer",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 4,
+          "line": 651,
+          "scope": "f64_from_parts",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 5,
+          "line": 1170,
+          "scope": "ignore_value",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 5,
+          "line": 1363,
+          "scope": "ignore_raw_value",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 11,
+          "line": 1939,
+          "scope": "deserialize_struct",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 11,
+          "line": 2109,
+          "scope": "next_key_seed.has_next_key",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 10,
+          "line": 2572,
+          "scope": "next",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "cycle",
+          "value": 2,
+          "line": 6,
+          "scope": "<module>",
+          "points": 10,
+          "threshold": 2,
+          "peer": "src/number.rs"
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 530,
+          "scope": "parse_decimal",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 66,
+          "line": 1512,
+          "scope": "deserialize_any",
+          "points": 8,
+          "threshold": 60,
+          "peer": null
+        }
+      ],
+      "score": 0,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/value/de.rs",
+      "language": "Rust",
+      "sloc": 1334,
+      "functions": 110,
+      "annotated": 110,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/error.rs",
+        "src/map.rs",
+        "src/number.rs",
+        "src/value/mod.rs"
+      ],
+      "dependents": [],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "length",
+          "value": 109,
+          "line": 24,
+          "scope": "deserialize",
+          "points": 16,
+          "threshold": 60,
+          "peer": null
+        },
+        {
+          "rule": "duplicate",
+          "value": 12,
+          "line": 351,
+          "scope": "deserialize_newtype_struct",
+          "points": 10,
+          "threshold": 8,
+          "peer": "src/value/de.rs:880"
+        },
+        {
+          "rule": "duplicate",
+          "value": 9,
+          "line": 563,
+          "scope": "newtype_variant_seed",
+          "points": 10,
+          "threshold": 8,
+          "peer": "src/value/de.rs:1073"
+        },
+        {
+          "rule": "duplicate",
+          "value": 13,
+          "line": 599,
+          "scope": "struct_variant",
+          "points": 10,
+          "threshold": 8,
+          "peer": "src/value/de.rs:1109"
+        },
+        {
+          "rule": "duplicate",
+          "value": 12,
+          "line": 880,
+          "scope": "deserialize_newtype_struct",
+          "points": 10,
+          "threshold": 8,
+          "peer": "src/value/de.rs:351"
+        },
+        {
+          "rule": "duplicate",
+          "value": 9,
+          "line": 1073,
+          "scope": "newtype_variant_seed",
+          "points": 10,
+          "threshold": 8,
+          "peer": "src/value/de.rs:563"
+        },
+        {
+          "rule": "duplicate",
+          "value": 13,
+          "line": 1109,
+          "scope": "struct_variant",
+          "points": 10,
+          "threshold": 8,
+          "peer": "src/value/de.rs:599"
+        }
+      ],
+      "score": 24,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/error.rs",
+      "language": "Rust",
+      "sloc": 335,
+      "functions": 25,
+      "annotated": 25,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/io/mod.rs"
+      ],
+      "dependents": [
+        "src/de.rs",
+        "src/lib.rs",
+        "src/map.rs",
+        "src/number.rs",
+        "src/raw.rs",
+        "src/read.rs",
+        "src/ser.rs",
+        "src/value/de.rs",
+        "src/value/mod.rs",
+        "src/value/ser.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 28,
+          "line": 360,
+          "scope": "fmt",
+          "points": 24,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 11,
+          "line": 510,
+          "scope": "parse_line_col",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        }
+      ],
+      "score": 64,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/read.rs",
+      "language": "Rust",
+      "sloc": 893,
+      "functions": 78,
+      "annotated": 78,
+      "effects": [],
+      "checks": [
+        {
+          "line": 500,
+          "title": "Unsafe block",
+          "action": "Document and test the invariants that the caller and this block must uphold."
+        },
+        {
+          "line": 779,
+          "title": "Unsafe block",
+          "action": "Document and test the invariants that the caller and this block must uphold."
+        },
+        {
+          "line": 1072,
+          "title": "Unsafe block",
+          "action": "Document and test the invariants that the caller and this block must uphold."
+        }
+      ],
+      "imports": [
+        "src/error.rs",
+        "src/io/mod.rs",
+        "src/iter.rs",
+        "src/raw.rs"
+      ],
+      "dependents": [
+        "src/de.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 10,
+          "line": 955,
+          "scope": "parse_escape",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 14,
+          "line": 981,
+          "scope": "parse_unicode_escape",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        }
+      ],
+      "score": 76,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found",
+        "Unsafe block"
+      ]
+    },
+    {
+      "path": "src/ser.rs",
+      "language": "Rust",
+      "sloc": 1886,
+      "functions": 199,
+      "annotated": 199,
+      "effects": [],
+      "checks": [
+        {
+          "line": 2106,
+          "title": "Unsafe block",
+          "action": "Document and test the invariants that the caller and this block must uphold."
+        },
+        {
+          "line": 2121,
+          "title": "Unsafe block",
+          "action": "Document and test the invariants that the caller and this block must uphold."
+        },
+        {
+          "line": 2127,
+          "title": "Unsafe block",
+          "action": "Document and test the invariants that the caller and this block must uphold."
+        },
+        {
+          "line": 2250,
+          "title": "Unsafe block",
+          "action": "Document and test the invariants that the caller and this block must uphold."
+        },
+        {
+          "line": 2269,
+          "title": "Unsafe block",
+          "action": "Document and test the invariants that the caller and this block must uphold."
+        }
+      ],
+      "imports": [
+        "src/error.rs",
+        "src/io/mod.rs"
+      ],
+      "dependents": [
+        "src/lib.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 11,
+          "line": 1766,
+          "scope": "write_char_escape",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 13,
+          "line": 2079,
+          "scope": "format_escaped_str_contents",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        }
+      ],
+      "score": 76,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found",
+        "Unsafe block"
+      ]
+    },
+    {
+      "path": "src/lexical/cached.rs",
+      "language": "Rust",
+      "sloc": 50,
+      "functions": 6,
+      "annotated": 6,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/lexical/cached_float80.rs",
+        "src/lexical/float.rs"
+      ],
+      "dependents": [
+        "src/lexical/algorithm.rs",
+        "src/lexical/cached_float80.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 2,
+          "line": 5,
+          "scope": "<module>",
+          "points": 10,
+          "threshold": 2,
+          "peer": "src/lexical/cached_float80.rs"
+        }
+      ],
+      "score": 90,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/lexical/cached_float80.rs",
+      "language": "Rust",
+      "sloc": 182,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/lexical/cached.rs"
+      ],
+      "dependents": [
+        "src/lexical/cached.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 2,
+          "line": 13,
+          "scope": "<module>",
+          "points": 10,
+          "threshold": 2,
+          "peer": "src/lexical/cached.rs"
+        }
+      ],
+      "score": 90,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/lexical/float.rs",
+      "language": "Rust",
+      "sloc": 95,
+      "functions": 9,
+      "annotated": 9,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/lexical/num.rs",
+        "src/lexical/rounding.rs",
+        "src/lexical/shift.rs"
+      ],
+      "dependents": [
+        "src/lexical/algorithm.rs",
+        "src/lexical/bhcomp.rs",
+        "src/lexical/cached.rs",
+        "src/lexical/errors.rs",
+        "src/lexical/rounding.rs",
+        "src/lexical/shift.rs"
+      ],
+      "tests": [
+        "tests/lexical/float.rs"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 3,
+          "line": 6,
+          "scope": "<module>",
+          "points": 10,
+          "threshold": 2,
+          "peer": "src/lexical/rounding.rs"
+        }
+      ],
+      "score": 90,
+      "priority": "Guided",
+      "reasons": [
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/lexical/rounding.rs",
+      "language": "Rust",
+      "sloc": 124,
+      "functions": 13,
+      "annotated": 13,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/lexical/float.rs",
+        "src/lexical/num.rs",
+        "src/lexical/shift.rs"
+      ],
+      "dependents": [
+        "src/lexical/bhcomp.rs",
+        "src/lexical/errors.rs",
+        "src/lexical/float.rs"
+      ],
+      "tests": [
+        "tests/lexical/rounding.rs"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 3,
+          "line": 5,
+          "scope": "<module>",
+          "points": 10,
+          "threshold": 2,
+          "peer": "src/lexical/float.rs"
+        }
+      ],
+      "score": 90,
+      "priority": "Guided",
+      "reasons": [
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/lexical/shift.rs",
+      "language": "Rust",
+      "sloc": 30,
+      "functions": 3,
+      "annotated": 3,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/lexical/float.rs"
+      ],
+      "dependents": [
+        "src/lexical/float.rs",
+        "src/lexical/rounding.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 3,
+          "line": 5,
+          "scope": "<module>",
+          "points": 10,
+          "threshold": 2,
+          "peer": "src/lexical/float.rs"
+        }
+      ],
+      "score": 90,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/map.rs",
+      "language": "Rust",
+      "sloc": 622,
+      "functions": 65,
+      "annotated": 65,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/error.rs",
+        "src/value/mod.rs"
+      ],
+      "dependents": [
+        "src/value/de.rs",
+        "src/value/from.rs",
+        "src/value/index.rs",
+        "src/value/mod.rs",
+        "src/value/ser.rs"
+      ],
+      "tests": [
+        "tests/map.rs"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 2,
+          "line": 15,
+          "scope": "<module>",
+          "points": 10,
+          "threshold": 2,
+          "peer": "src/value/mod.rs"
+        }
+      ],
+      "score": 90,
+      "priority": "Guided",
+      "reasons": [
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/number.rs",
+      "language": "Rust",
+      "sloc": 653,
+      "functions": 49,
+      "annotated": 49,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/de.rs",
+        "src/error.rs"
+      ],
+      "dependents": [
+        "src/de.rs",
+        "src/lib.rs",
+        "src/value/de.rs",
+        "src/value/from.rs",
+        "src/value/mod.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 2,
+          "line": 1,
+          "scope": "<module>",
+          "points": 10,
+          "threshold": 2,
+          "peer": "src/de.rs"
+        }
+      ],
+      "score": 90,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/value/mod.rs",
+      "language": "Rust",
+      "sloc": 292,
+      "functions": 45,
+      "annotated": 45,
+      "effects": [],
+      "checks": [
+        {
+          "line": 259,
+          "title": "Unsafe block",
+          "action": "Document and test the invariants that the caller and this block must uphold."
+        }
+      ],
+      "imports": [
+        "src/error.rs",
+        "src/io/mod.rs",
+        "src/map.rs",
+        "src/number.rs",
+        "src/raw.rs"
+      ],
+      "dependents": [
+        "src/lib.rs",
+        "src/map.rs",
+        "src/value/de.rs",
+        "src/value/ser.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 2,
+          "line": 105,
+          "scope": "<module>",
+          "points": 10,
+          "threshold": 2,
+          "peer": "src/map.rs"
+        }
+      ],
+      "score": 90,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found",
+        "Unsafe block",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/io/core.rs",
+      "language": "Rust",
+      "sloc": 58,
+      "functions": 9,
+      "annotated": 9,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/io/mod.rs",
+      "language": "Rust",
+      "sloc": 8,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "src/error.rs",
+        "src/iter.rs",
+        "src/read.rs",
+        "src/ser.rs",
+        "src/value/mod.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/iter.rs",
+      "language": "Rust",
+      "sloc": 51,
+      "functions": 5,
+      "annotated": 5,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/io/mod.rs"
+      ],
+      "dependents": [
+        "src/read.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/lexical/bhcomp.rs",
+      "language": "Rust",
+      "sloc": 131,
+      "functions": 9,
+      "annotated": 9,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/lexical/bignum.rs",
+        "src/lexical/digit.rs",
+        "src/lexical/exponent.rs",
+        "src/lexical/float.rs",
+        "src/lexical/math.rs",
+        "src/lexical/num.rs",
+        "src/lexical/rounding.rs"
+      ],
+      "dependents": [
+        "src/lexical/algorithm.rs",
+        "src/lexical/parse.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/lexical/bignum.rs",
+      "language": "Rust",
+      "sloc": 24,
+      "functions": 3,
+      "annotated": 3,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/lexical/math.rs"
+      ],
+      "dependents": [
+        "src/lexical/bhcomp.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/lexical/digit.rs",
+      "language": "Rust",
+      "sloc": 11,
+      "functions": 2,
+      "annotated": 2,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "src/lexical/bhcomp.rs",
+        "src/lexical/parse.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/lexical/errors.rs",
+      "language": "Rust",
+      "sloc": 47,
+      "functions": 4,
+      "annotated": 4,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/lexical/float.rs",
+        "src/lexical/num.rs",
+        "src/lexical/rounding.rs"
+      ],
+      "dependents": [
+        "src/lexical/algorithm.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/lexical/large_powers.rs",
+      "language": "Rust",
+      "sloc": 4,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/lexical/large_powers32.rs",
+        "src/lexical/large_powers64.rs"
+      ],
+      "dependents": [
+        "src/lexical/math.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/lexical/large_powers32.rs",
+      "language": "Rust",
+      "sloc": 177,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "src/lexical/large_powers.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/lexical/large_powers64.rs",
+      "language": "Rust",
+      "sloc": 619,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "src/lexical/large_powers.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/lexical/mod.rs",
+      "language": "Rust",
+      "sloc": 21,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "src/de.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/lexical/small_powers.rs",
+      "language": "Rust",
+      "sloc": 62,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "src/lexical/algorithm.rs",
+        "src/lexical/math.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/lib.rs",
+      "language": "Rust",
+      "sloc": 122,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/de.rs",
+        "src/error.rs",
+        "src/number.rs",
+        "src/ser.rs",
+        "src/value/mod.rs"
+      ],
+      "dependents": [],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/macros.rs",
+      "language": "Rust",
+      "sloc": 141,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/raw.rs",
+      "language": "Rust",
+      "sloc": 518,
+      "functions": 69,
+      "annotated": 69,
+      "effects": [],
+      "checks": [
+        {
+          "line": 134,
+          "title": "Unsafe block",
+          "action": "Document and test the invariants that the caller and this block must uphold."
+        },
+        {
+          "line": 143,
+          "title": "Unsafe block",
+          "action": "Document and test the invariants that the caller and this block must uphold."
+        },
+        {
+          "line": 147,
+          "title": "Unsafe block",
+          "action": "Document and test the invariants that the caller and this block must uphold."
+        }
+      ],
+      "imports": [
+        "src/error.rs"
+      ],
+      "dependents": [
+        "src/read.rs",
+        "src/value/mod.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found",
+        "Unsafe block"
+      ]
+    },
+    {
+      "path": "src/value/from.rs",
+      "language": "Rust",
+      "sloc": 110,
+      "functions": 16,
+      "annotated": 16,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/map.rs",
+        "src/number.rs"
+      ],
+      "dependents": [],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/value/index.rs",
+      "language": "Rust",
+      "sloc": 128,
+      "functions": 16,
+      "annotated": 16,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/map.rs"
+      ],
+      "dependents": [],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/value/partial_eq.rs",
+      "language": "Rust",
+      "sloc": 86,
+      "functions": 12,
+      "annotated": 12,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/value/ser.rs",
+      "language": "Rust",
+      "sloc": 873,
+      "functions": 140,
+      "annotated": 140,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/error.rs",
+        "src/map.rs",
+        "src/value/mod.rs"
+      ],
+      "dependents": [],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/lexical/algorithm.rs",
+      "language": "Rust",
+      "sloc": 122,
+      "functions": 4,
+      "annotated": 4,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/lexical/bhcomp.rs",
+        "src/lexical/cached.rs",
+        "src/lexical/errors.rs",
+        "src/lexical/float.rs",
+        "src/lexical/num.rs",
+        "src/lexical/small_powers.rs"
+      ],
+      "dependents": [
+        "src/lexical/parse.rs"
+      ],
+      "tests": [
+        "tests/lexical/algorithm.rs"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "parameters",
+          "value": 6,
+          "line": 170,
+          "scope": "fallback_path",
+          "points": 6,
+          "threshold": 6,
+          "peer": null,
+          "action": "Check call sites and defaults before grouping inputs into a struct."
+        }
+      ],
+      "score": 94,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "src/lexical/exponent.rs",
+      "language": "Rust",
+      "sloc": 30,
+      "functions": 3,
+      "annotated": 3,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "src/lexical/bhcomp.rs",
+        "src/lexical/parse.rs"
+      ],
+      "tests": [
+        "tests/lexical/exponent.rs"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "src/lexical/math.rs",
+      "language": "Rust",
+      "sloc": 490,
+      "functions": 59,
+      "annotated": 59,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/lexical/large_powers.rs",
+        "src/lexical/num.rs",
+        "src/lexical/small_powers.rs"
+      ],
+      "dependents": [
+        "src/lexical/bhcomp.rs",
+        "src/lexical/bignum.rs"
+      ],
+      "tests": [
+        "tests/lexical/math.rs"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "src/lexical/num.rs",
+      "language": "Rust",
+      "sloc": 291,
+      "functions": 19,
+      "annotated": 19,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "src/lexical/algorithm.rs",
+        "src/lexical/bhcomp.rs",
+        "src/lexical/errors.rs",
+        "src/lexical/float.rs",
+        "src/lexical/math.rs",
+        "src/lexical/parse.rs",
+        "src/lexical/rounding.rs"
+      ],
+      "tests": [
+        "tests/lexical/num.rs"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "src/lexical/parse.rs",
+      "language": "Rust",
+      "sloc": 56,
+      "functions": 2,
+      "annotated": 2,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/lexical/algorithm.rs",
+        "src/lexical/bhcomp.rs",
+        "src/lexical/digit.rs",
+        "src/lexical/exponent.rs",
+        "src/lexical/num.rs"
+      ],
+      "dependents": [],
+      "tests": [
+        "tests/lexical/parse.rs"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    }
+  ],
+  "issues": [],
+  "tests": 20,
+  "empty": 0,
+  "signals": [
+    {
+      "label": "Setup manifest",
+      "paths": [
+        "Cargo.toml",
+        "tests/crate/Cargo.toml"
+      ]
+    },
+    {
+      "label": "CI configuration",
+      "paths": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "label": "Project guide",
+      "paths": [
+        "CONTRIBUTING.md",
+        "README.md"
+      ]
+    },
+    {
+      "label": "Agent instructions",
+      "paths": []
+    }
+  ],
+  "readiness": {
+    "version": 1,
+    "status": "complete",
+    "ai": {
+      "score": 56.0,
+      "dimensions": [
+        {
+          "id": "structure",
+          "label": "Code structure",
+          "weight": 25,
+          "score": 90.6,
+          "evidence": [
+            "File scores averaged · 37",
+            "38 structural findings"
+          ],
+          "action": "Start with the lowest-scoring files. Cover their existing behavior before simplifying them."
+        },
+        {
+          "id": "tests",
+          "label": "Testability",
+          "weight": 20,
+          "score": 21.6,
+          "evidence": [
+            "8 of 37 files without coverage have a candidate test link",
+            "No statement coverage was supplied.",
+            "This measures static test evidence. Tests were not run."
+          ],
+          "action": "Check unmatched files for indirect tests. Add focused tests or supply a statement coverage report."
+        },
+        {
+          "id": "documentation",
+          "label": "Documentation",
+          "weight": 15,
+          "score": 75.0,
+          "evidence": [
+            "Found · README with 20+ words",
+            "Found · Setup guidance",
+            "Found · Usage or examples",
+            "Missing · Architecture or project layout"
+          ],
+          "action": "Give the README a setup path, a working example and a short map of the codebase."
+        },
+        {
+          "id": "instructions",
+          "label": "Agent instructions",
+          "weight": 15,
+          "score": 0.0,
+          "evidence": [
+            "Guide with 20+ words · 0/37 files in scope",
+            "Verification command · 0/37 files in scope",
+            "Editing boundaries · 0/37 files in scope",
+            "Coding conventions · 0/37 files in scope"
+          ],
+          "action": "Document verification commands, edit boundaries and coding conventions in AGENTS.md for the relevant directories."
+        },
+        {
+          "id": "context",
+          "label": "Context efficiency",
+          "weight": 15,
+          "score": 85.1,
+          "evidence": [
+            "26/37 files have at most 300 source lines",
+            "37/37 files have at most 8 direct local imports"
+          ],
+          "action": "Review long files and modules with many dependencies. Separate responsibilities where that makes changes easier to follow."
+        },
+        {
+          "id": "setup",
+          "label": "Development setup",
+          "weight": 10,
+          "score": 50.0,
+          "evidence": [
+            "Setup manifest · Cargo.toml",
+            "CI configuration · .github/workflows/ci.yml",
+            "Missing · Lock or checksum file",
+            "Missing · Task or build file"
+          ],
+          "action": "Provide a dependency manifest, lockfile or checksums, repeatable tasks and a CI configuration."
+        }
+      ]
+    },
+    "human": {
+      "score": 66.7,
+      "dimensions": [
+        {
+          "id": "structure",
+          "label": "Code structure",
+          "weight": 25,
+          "score": 90.6,
+          "evidence": [
+            "File scores averaged · 37",
+            "38 structural findings"
+          ],
+          "action": "Start with the lowest-scoring files. Cover their existing behavior before simplifying them."
+        },
+        {
+          "id": "tests",
+          "label": "Testability",
+          "weight": 20,
+          "score": 21.6,
+          "evidence": [
+            "8 of 37 files without coverage have a candidate test link",
+            "No statement coverage was supplied.",
+            "This measures static test evidence. Tests were not run."
+          ],
+          "action": "Check unmatched files for indirect tests. Add focused tests or supply a statement coverage report."
+        },
+        {
+          "id": "documentation",
+          "label": "Documentation",
+          "weight": 20,
+          "score": 75.0,
+          "evidence": [
+            "Found · README with 20+ words",
+            "Found · Setup guidance",
+            "Found · Usage or examples",
+            "Missing · Architecture or project layout"
+          ],
+          "action": "Give the README a setup path, a working example and a short map of the codebase."
+        },
+        {
+          "id": "contributing",
+          "label": "Contributor guidance",
+          "weight": 15,
+          "score": 75.0,
+          "evidence": [
+            "Found · Guide with 20+ words",
+            "Found · Review or contribution workflow",
+            "Found · Verification command",
+            "Missing · Style guidance"
+          ],
+          "action": "Explain the review process, style rules and how to test a change in CONTRIBUTING.md or a README contribution section."
+        },
+        {
+          "id": "context",
+          "label": "Context efficiency",
+          "weight": 10,
+          "score": 85.1,
+          "evidence": [
+            "26/37 files have at most 300 source lines",
+            "37/37 files have at most 8 direct local imports"
+          ],
+          "action": "Review long files and modules with many dependencies. Separate responsibilities where that makes changes easier to follow."
+        },
+        {
+          "id": "setup",
+          "label": "Development setup",
+          "weight": 10,
+          "score": 50.0,
+          "evidence": [
+            "Setup manifest · Cargo.toml",
+            "CI configuration · .github/workflows/ci.yml",
+            "Missing · Lock or checksum file",
+            "Missing · Task or build file"
+          ],
+          "action": "Provide a dependency manifest, lockfile or checksums, repeatable tasks and a CI configuration."
+        }
+      ]
+    }
+  },
+  "source": {
+    "repo": "serde-rs/json",
+    "language": "Rust",
+    "tag": "v1.0.158",
+    "commit": "82d8261fa536e6a7866d4dd524dd1b92545f4495",
+    "sha256": "ddd33e35023a1ebebd3cc71eba80effefc708c27984a9dfd23fa53071aa66e16"
+  }
+}

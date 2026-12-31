@@ -1,0 +1,1784 @@
+{
+  "schema": 1,
+  "project": "flask",
+  "created": "2026-12-31T21:47:26.208858Z",
+  "engine": "rust/0.1.0",
+  "scope": {
+    "languages": [
+      "Python"
+    ],
+    "exclude": [
+      "docs",
+      "examples",
+      "benchmarks",
+      "benches",
+      "fuzz",
+      "fixtures",
+      "__fixtures__",
+      "testdata",
+      "tests/ui",
+      "test-d",
+      "scripts",
+      "sandbox",
+      "perf-measures",
+      "*.config.*",
+      "*.d.ts",
+      "*.min.js",
+      "build.rs",
+      "setup.py"
+    ]
+  },
+  "rubric": {
+    "rules": {
+      "branches": {
+        "title": "Complex control flow",
+        "unit": "path complexity",
+        "threshold": 10,
+        "points": 12,
+        "severe": 16,
+        "severe_points": 24,
+        "action": "Test each decision outcome, then separate independent cases into named functions."
+      },
+      "depth": {
+        "title": "Deep nesting",
+        "unit": "nested levels",
+        "threshold": 4,
+        "points": 12,
+        "severe": 6,
+        "severe_points": 24,
+        "action": "Cover the innermost branch and early exits. Use guard clauses to flatten the path."
+      },
+      "regions": {
+        "title": "Repeated nested logic",
+        "unit": "nested regions",
+        "threshold": 2,
+        "points": 8,
+        "severe": 4,
+        "severe_points": 16,
+        "action": "Identify the input and output of each region. Extract one stage at a time."
+      },
+      "condition": {
+        "title": "Complex condition",
+        "unit": "Boolean terms",
+        "threshold": 4,
+        "points": 6,
+        "severe": 7,
+        "severe_points": 12,
+        "action": "Write a truth table for boundary cases. Name the predicates and preserve short-circuit order."
+      },
+      "parameters": {
+        "title": "Long parameter list",
+        "unit": "parameters",
+        "threshold": 6,
+        "points": 6,
+        "severe": 9,
+        "severe_points": 12,
+        "action": "Check all callers before grouping related inputs or introducing keyword-only arguments."
+      },
+      "length": {
+        "title": "Long function",
+        "unit": "source lines",
+        "threshold": 60,
+        "points": 8,
+        "severe": 100,
+        "severe_points": 16,
+        "action": "Pin the current output with a test. Extract a cohesive calculation with explicit inputs."
+      },
+      "duplicate": {
+        "title": "Duplicate function body",
+        "unit": "body lines",
+        "threshold": 8,
+        "points": 10,
+        "severe": 25,
+        "severe_points": 18,
+        "action": "Compare the two contracts before sharing an implementation. Test both entry points."
+      },
+      "cycle": {
+        "title": "Circular imports",
+        "unit": "modules in cycle",
+        "threshold": 2,
+        "points": 10,
+        "severe": 5,
+        "severe_points": 20,
+        "action": "Check import order in isolation. Move shared types or constants to an independent module."
+      }
+    },
+    "highBelow": 70,
+    "routineFrom": 90,
+    "coverageMin": 80
+  },
+  "languageLimits": {
+    "JavaScript": {
+      "parameters": [
+        5,
+        8
+      ],
+      "length": [
+        50,
+        90
+      ]
+    },
+    "TypeScript": {
+      "parameters": [
+        5,
+        8
+      ],
+      "length": [
+        50,
+        90
+      ]
+    },
+    "Go": {
+      "branches": [
+        12,
+        20
+      ],
+      "length": [
+        80,
+        130
+      ]
+    }
+  },
+  "scoreGuide": {
+    "ai": {
+      "label": "AI readiness",
+      "field": "readiness.ai.score",
+      "description": "Can a coding agent find the relevant code, follow editing rules and verify a change?"
+    },
+    "human": {
+      "label": "Human readiness",
+      "field": "readiness.human.score",
+      "description": "Can a new contributor set up the project, run tests and submit a change for review?"
+    },
+    "structure": {
+      "label": "Code Structure Score",
+      "field": "summary.score",
+      "description": "Average file score after deductions for complexity, duplication and import cycles."
+    }
+  },
+  "summary": {
+    "score": 69.6,
+    "sloc": 4071,
+    "files": 24,
+    "checks": 0,
+    "findings": 62,
+    "supported": 15,
+    "counts": {
+      "High": 9,
+      "Guided": 12,
+      "Routine": 3
+    }
+  },
+  "languages": {
+    "Python": {
+      "score": 69.6,
+      "sloc": 4071,
+      "files": 24,
+      "checks": 0,
+      "findings": 62,
+      "supported": 15,
+      "counts": {
+        "High": 9,
+        "Guided": 12,
+        "Routine": 3
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "src/flask/app.py",
+      "language": "Python",
+      "sloc": 612,
+      "functions": 35,
+      "annotated": 34,
+      "effects": [
+        {
+          "line": 359,
+          "name": "open"
+        },
+        {
+          "line": 361,
+          "name": "open"
+        },
+        {
+          "line": 381,
+          "name": "open"
+        },
+        {
+          "line": 383,
+          "name": "open"
+        }
+      ],
+      "checks": [],
+      "imports": [
+        "src/flask/cli.py",
+        "src/flask/ctx.py",
+        "src/flask/debughelpers.py",
+        "src/flask/globals.py",
+        "src/flask/helpers.py",
+        "src/flask/sansio/app.py",
+        "src/flask/sansio/scaffold.py",
+        "src/flask/sessions.py",
+        "src/flask/signals.py",
+        "src/flask/templating.py",
+        "src/flask/testing.py",
+        "src/flask/typing.py",
+        "src/flask/wrappers.py"
+      ],
+      "dependents": [
+        "src/flask/__init__.py",
+        "src/flask/cli.py",
+        "src/flask/ctx.py",
+        "src/flask/globals.py",
+        "src/flask/sessions.py",
+        "src/flask/templating.py",
+        "src/flask/testing.py"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 16,
+          "line": 1129,
+          "scope": "Flask.make_response",
+          "points": 24,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "cycle",
+          "value": 19,
+          "line": 29,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "src/flask/cli.py"
+        },
+        {
+          "rule": "parameters",
+          "value": 10,
+          "line": 226,
+          "scope": "Flask.__init__",
+          "points": 12,
+          "threshold": 6,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 12,
+          "line": 546,
+          "scope": "Flask.run",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 12,
+          "line": 1003,
+          "scope": "Flask.url_for",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 4,
+          "line": 1293,
+          "scope": "Flask.preprocess_request",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 3,
+          "line": 546,
+          "scope": "Flask.run",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 65,
+          "line": 1129,
+          "scope": "Flask.make_response",
+          "points": 8,
+          "threshold": 60,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 3,
+          "line": 1129,
+          "scope": "Flask.make_response",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 1271,
+          "scope": "Flask.preprocess_request",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "condition",
+          "value": 4,
+          "line": 494,
+          "scope": "Flask.raise_routing_exception",
+          "points": 6,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "parameters",
+          "value": 6,
+          "line": 1003,
+          "scope": "Flask.url_for",
+          "points": 6,
+          "threshold": 6,
+          "peer": null
+        }
+      ],
+      "score": 0,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found",
+        "Possible external effects",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/flask/cli.py",
+      "language": "Python",
+      "sloc": 691,
+      "functions": 36,
+      "annotated": 36,
+      "effects": [
+        {
+          "line": 1030,
+          "name": "open"
+        },
+        {
+          "line": 1031,
+          "name": "eval"
+        }
+      ],
+      "checks": [],
+      "imports": [
+        "src/flask/app.py",
+        "src/flask/globals.py",
+        "src/flask/helpers.py"
+      ],
+      "dependents": [
+        "src/flask/__main__.py",
+        "src/flask/app.py",
+        "src/flask/blueprints.py",
+        "src/flask/testing.py"
+      ],
+      "tests": [
+        "tests/test_cli.py",
+        "tests/test_testing.py"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 18,
+          "line": 1069,
+          "scope": "routes_command",
+          "points": 24,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "cycle",
+          "value": 19,
+          "line": 23,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "src/flask/globals.py"
+        },
+        {
+          "rule": "branches",
+          "value": 12,
+          "line": 41,
+          "scope": "find_best_app",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 4,
+          "line": 74,
+          "scope": "find_best_app",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 14,
+          "line": 120,
+          "scope": "find_app_by_string",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 4,
+          "line": 355,
+          "scope": "ScriptInfo.load_app",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 13,
+          "line": 706,
+          "scope": "load_dotenv",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "parameters",
+          "value": 9,
+          "line": 943,
+          "scope": "run_command",
+          "points": 12,
+          "threshold": 6,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 41,
+          "scope": "find_best_app",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 120,
+          "scope": "find_app_by_string",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 3,
+          "line": 706,
+          "scope": "load_dotenv",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 1009,
+          "scope": "shell_command",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "parameters",
+          "value": 6,
+          "line": 563,
+          "scope": "FlaskGroup.__init__",
+          "points": 6,
+          "threshold": 6,
+          "peer": null
+        },
+        {
+          "rule": "condition",
+          "value": 4,
+          "line": 687,
+          "scope": "FlaskGroup.parse_args",
+          "points": 6,
+          "threshold": 4,
+          "peer": null
+        }
+      ],
+      "score": 0,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "Possible external effects",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/flask/sansio/blueprints.py",
+      "language": "Python",
+      "sloc": 345,
+      "functions": 34,
+      "annotated": 33,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/flask/sansio/app.py",
+        "src/flask/sansio/scaffold.py",
+        "src/flask/typing.py"
+      ],
+      "dependents": [
+        "src/flask/blueprints.py",
+        "src/flask/sansio/app.py"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 23,
+          "line": 273,
+          "scope": "Blueprint.register",
+          "points": 24,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "cycle",
+          "value": 19,
+          "line": 9,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "src/flask/sansio/scaffold.py"
+        },
+        {
+          "rule": "parameters",
+          "value": 10,
+          "line": 174,
+          "scope": "Blueprint.__init__",
+          "points": 12,
+          "threshold": 6,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 61,
+          "line": 273,
+          "scope": "Blueprint.register",
+          "points": 8,
+          "threshold": 60,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 273,
+          "scope": "Blueprint.register",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        }
+      ],
+      "score": 28,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/flask/sansio/app.py",
+      "language": "Python",
+      "sloc": 320,
+      "functions": 34,
+      "annotated": 34,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/flask/config.py",
+        "src/flask/ctx.py",
+        "src/flask/helpers.py",
+        "src/flask/json/provider.py",
+        "src/flask/logging.py",
+        "src/flask/sansio/blueprints.py",
+        "src/flask/sansio/scaffold.py",
+        "src/flask/templating.py",
+        "src/flask/testing.py",
+        "src/flask/typing.py"
+      ],
+      "dependents": [
+        "src/flask/app.py",
+        "src/flask/config.py",
+        "src/flask/debughelpers.py",
+        "src/flask/json/provider.py",
+        "src/flask/logging.py",
+        "src/flask/sansio/blueprints.py",
+        "src/flask/templating.py"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 19,
+          "line": 21,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "src/flask/config.py"
+        },
+        {
+          "rule": "parameters",
+          "value": 10,
+          "line": 282,
+          "scope": "App.__init__",
+          "points": 12,
+          "threshold": 6,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 13,
+          "line": 605,
+          "scope": "App.add_url_rule",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 4,
+          "line": 844,
+          "scope": "App._find_error_handler",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 605,
+          "scope": "App.add_url_rule",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        }
+      ],
+      "score": 36,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/flask/testing.py",
+      "language": "Python",
+      "sloc": 170,
+      "functions": 12,
+      "annotated": 12,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/flask/app.py",
+        "src/flask/cli.py",
+        "src/flask/sessions.py"
+      ],
+      "dependents": [
+        "src/flask/app.py",
+        "src/flask/sansio/app.py"
+      ],
+      "tests": [
+        "tests/test_basic.py",
+        "tests/test_reqctx.py",
+        "tests/test_request.py",
+        "tests/test_testing.py"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 19,
+          "line": 17,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "src/flask/cli.py"
+        },
+        {
+          "rule": "branches",
+          "value": 12,
+          "line": 49,
+          "scope": "EnvironBuilder.__init__",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "parameters",
+          "value": 7,
+          "line": 49,
+          "scope": "EnvironBuilder.__init__",
+          "points": 6,
+          "threshold": 6,
+          "peer": null
+        },
+        {
+          "rule": "condition",
+          "value": 4,
+          "line": 59,
+          "scope": "EnvironBuilder.__init__",
+          "points": 6,
+          "threshold": 4,
+          "peer": null
+        }
+      ],
+      "score": 56,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/flask/helpers.py",
+      "language": "Python",
+      "sloc": 199,
+      "functions": 19,
+      "annotated": 19,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/flask/globals.py",
+        "src/flask/signals.py",
+        "src/flask/wrappers.py"
+      ],
+      "dependents": [
+        "src/flask/__init__.py",
+        "src/flask/app.py",
+        "src/flask/blueprints.py",
+        "src/flask/cli.py",
+        "src/flask/sansio/app.py",
+        "src/flask/sansio/scaffold.py",
+        "src/flask/templating.py",
+        "src/flask/wrappers.py"
+      ],
+      "tests": [
+        "tests/test_helpers.py"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 19,
+          "line": 16,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "src/flask/globals.py"
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 577,
+          "scope": "get_root_path",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "parameters",
+          "value": 6,
+          "line": 195,
+          "scope": "url_for",
+          "points": 6,
+          "threshold": 6,
+          "peer": null
+        },
+        {
+          "rule": "parameters",
+          "value": 8,
+          "line": 407,
+          "scope": "send_file",
+          "points": 6,
+          "threshold": 6,
+          "peer": null
+        }
+      ],
+      "score": 60,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/flask/sansio/scaffold.py",
+      "language": "Python",
+      "sloc": 288,
+      "functions": 35,
+      "annotated": 34,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/flask/helpers.py",
+        "src/flask/templating.py",
+        "src/flask/typing.py"
+      ],
+      "dependents": [
+        "src/flask/app.py",
+        "src/flask/blueprints.py",
+        "src/flask/debughelpers.py",
+        "src/flask/sansio/app.py",
+        "src/flask/sansio/blueprints.py",
+        "src/flask/templating.py"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 19,
+          "line": 18,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "src/flask/helpers.py"
+        },
+        {
+          "rule": "branches",
+          "value": 10,
+          "line": 709,
+          "scope": "_find_package_path",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 709,
+          "scope": "_find_package_path",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        }
+      ],
+      "score": 60,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/flask/blueprints.py",
+      "language": "Python",
+      "sloc": 63,
+      "functions": 4,
+      "annotated": 4,
+      "effects": [
+        {
+          "line": 126,
+          "name": "open"
+        },
+        {
+          "line": 128,
+          "name": "open"
+        }
+      ],
+      "checks": [],
+      "imports": [
+        "src/flask/cli.py",
+        "src/flask/globals.py",
+        "src/flask/helpers.py",
+        "src/flask/sansio/blueprints.py",
+        "src/flask/sansio/scaffold.py",
+        "src/flask/wrappers.py"
+      ],
+      "dependents": [
+        "src/flask/__init__.py",
+        "src/flask/debughelpers.py"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 19,
+          "line": 7,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "src/flask/cli.py"
+        },
+        {
+          "rule": "parameters",
+          "value": 10,
+          "line": 19,
+          "scope": "Blueprint.__init__",
+          "points": 12,
+          "threshold": 6,
+          "peer": null
+        }
+      ],
+      "score": 68,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found",
+        "Possible external effects",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/flask/debughelpers.py",
+      "language": "Python",
+      "sloc": 129,
+      "functions": 7,
+      "annotated": 7,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/flask/blueprints.py",
+        "src/flask/globals.py",
+        "src/flask/sansio/app.py",
+        "src/flask/sansio/scaffold.py",
+        "src/flask/wrappers.py"
+      ],
+      "dependents": [
+        "src/flask/app.py",
+        "src/flask/templating.py",
+        "src/flask/wrappers.py"
+      ],
+      "tests": [
+        "tests/test_basic.py"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 19,
+          "line": 8,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "src/flask/blueprints.py"
+        },
+        {
+          "rule": "branches",
+          "value": 13,
+          "line": 124,
+          "scope": "explain_template_loading_attempts",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        }
+      ],
+      "score": 68,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/flask/wrappers.py",
+      "language": "Python",
+      "sloc": 92,
+      "functions": 12,
+      "annotated": 12,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/flask/debughelpers.py",
+        "src/flask/globals.py",
+        "src/flask/helpers.py",
+        "src/flask/json/__init__.py"
+      ],
+      "dependents": [
+        "src/flask/__init__.py",
+        "src/flask/app.py",
+        "src/flask/blueprints.py",
+        "src/flask/ctx.py",
+        "src/flask/debughelpers.py",
+        "src/flask/globals.py",
+        "src/flask/helpers.py",
+        "src/flask/json/__init__.py",
+        "src/flask/sessions.py"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 19,
+          "line": 10,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "src/flask/json/__init__.py"
+        },
+        {
+          "rule": "condition",
+          "value": 4,
+          "line": 202,
+          "scope": "Request._load_form_data",
+          "points": 6,
+          "threshold": 4,
+          "peer": null
+        }
+      ],
+      "score": 74,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/flask/config.py",
+      "language": "Python",
+      "sloc": 141,
+      "functions": 14,
+      "annotated": 14,
+      "effects": [
+        {
+          "line": 208,
+          "name": "open"
+        },
+        {
+          "line": 209,
+          "name": "exec"
+        },
+        {
+          "line": 293,
+          "name": "open"
+        }
+      ],
+      "checks": [],
+      "imports": [
+        "src/flask/sansio/app.py"
+      ],
+      "dependents": [
+        "src/flask/__init__.py",
+        "src/flask/sansio/app.py"
+      ],
+      "tests": [
+        "tests/test_config.py"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 19,
+          "line": 14,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "src/flask/sansio/app.py"
+        }
+      ],
+      "score": 80,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "Possible external effects",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/flask/ctx.py",
+      "language": "Python",
+      "sloc": 204,
+      "functions": 28,
+      "annotated": 28,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/flask/app.py",
+        "src/flask/globals.py",
+        "src/flask/sessions.py",
+        "src/flask/signals.py",
+        "src/flask/typing.py",
+        "src/flask/wrappers.py"
+      ],
+      "dependents": [
+        "src/flask/__init__.py",
+        "src/flask/app.py",
+        "src/flask/globals.py",
+        "src/flask/sansio/app.py"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 19,
+          "line": 12,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "src/flask/globals.py"
+        }
+      ],
+      "score": 80,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/flask/globals.py",
+      "language": "Python",
+      "sloc": 39,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/flask/app.py",
+        "src/flask/ctx.py",
+        "src/flask/sessions.py",
+        "src/flask/wrappers.py"
+      ],
+      "dependents": [
+        "src/flask/__init__.py",
+        "src/flask/app.py",
+        "src/flask/blueprints.py",
+        "src/flask/cli.py",
+        "src/flask/ctx.py",
+        "src/flask/debughelpers.py",
+        "src/flask/helpers.py",
+        "src/flask/json/__init__.py",
+        "src/flask/logging.py",
+        "src/flask/templating.py",
+        "src/flask/views.py",
+        "src/flask/wrappers.py"
+      ],
+      "tests": [
+        "tests/conftest.py",
+        "tests/test_appctx.py",
+        "tests/test_basic.py",
+        "tests/test_reqctx.py",
+        "tests/test_session_interface.py",
+        "tests/test_testing.py"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 19,
+          "line": 9,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "src/flask/app.py"
+        }
+      ],
+      "score": 80,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/flask/json/__init__.py",
+      "language": "Python",
+      "sloc": 28,
+      "functions": 5,
+      "annotated": 5,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/flask/globals.py",
+        "src/flask/json/provider.py",
+        "src/flask/wrappers.py"
+      ],
+      "dependents": [
+        "src/flask/__init__.py",
+        "src/flask/json/tag.py",
+        "src/flask/wrappers.py"
+      ],
+      "tests": [
+        "tests/test_json.py",
+        "tests/test_testing.py"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 19,
+          "line": 6,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "src/flask/globals.py"
+        }
+      ],
+      "score": 80,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/flask/json/provider.py",
+      "language": "Python",
+      "sloc": 69,
+      "functions": 11,
+      "annotated": 11,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/flask/sansio/app.py"
+      ],
+      "dependents": [
+        "src/flask/json/__init__.py",
+        "src/flask/sansio/app.py"
+      ],
+      "tests": [
+        "tests/test_json.py"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 19,
+          "line": 16,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "src/flask/sansio/app.py"
+        }
+      ],
+      "score": 80,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/flask/json/tag.py",
+      "language": "Python",
+      "sloc": 154,
+      "functions": 34,
+      "annotated": 34,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/flask/json/__init__.py"
+      ],
+      "dependents": [
+        "src/flask/sessions.py"
+      ],
+      "tests": [
+        "tests/test_json_tag.py"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 19,
+          "line": 56,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "src/flask/json/__init__.py"
+        }
+      ],
+      "score": 80,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/flask/logging.py",
+      "language": "Python",
+      "sloc": 34,
+      "functions": 3,
+      "annotated": 3,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/flask/globals.py",
+        "src/flask/sansio/app.py"
+      ],
+      "dependents": [
+        "src/flask/sansio/app.py"
+      ],
+      "tests": [
+        "tests/test_logging.py"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 19,
+          "line": 9,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "src/flask/globals.py"
+        }
+      ],
+      "score": 80,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/flask/sessions.py",
+      "language": "Python",
+      "sloc": 158,
+      "functions": 22,
+      "annotated": 22,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/flask/app.py",
+        "src/flask/json/tag.py",
+        "src/flask/wrappers.py"
+      ],
+      "dependents": [
+        "src/flask/app.py",
+        "src/flask/ctx.py",
+        "src/flask/globals.py",
+        "src/flask/testing.py"
+      ],
+      "tests": [
+        "tests/test_reqctx.py",
+        "tests/test_session_interface.py"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 19,
+          "line": 14,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "src/flask/json/tag.py"
+        }
+      ],
+      "score": 80,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/flask/templating.py",
+      "language": "Python",
+      "sloc": 136,
+      "functions": 15,
+      "annotated": 15,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/flask/app.py",
+        "src/flask/debughelpers.py",
+        "src/flask/globals.py",
+        "src/flask/helpers.py",
+        "src/flask/sansio/app.py",
+        "src/flask/sansio/scaffold.py",
+        "src/flask/signals.py"
+      ],
+      "dependents": [
+        "src/flask/__init__.py",
+        "src/flask/app.py",
+        "src/flask/sansio/app.py",
+        "src/flask/sansio/scaffold.py"
+      ],
+      "tests": [
+        "tests/test_templating.py"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 19,
+          "line": 10,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "src/flask/globals.py"
+        }
+      ],
+      "score": 80,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/flask/__main__.py",
+      "language": "Python",
+      "sloc": 2,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/flask/cli.py"
+      ],
+      "dependents": [],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/flask/typing.py",
+      "language": "Python",
+      "sloc": 68,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "src/flask/app.py",
+        "src/flask/ctx.py",
+        "src/flask/sansio/app.py",
+        "src/flask/sansio/blueprints.py",
+        "src/flask/sansio/scaffold.py",
+        "src/flask/views.py"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/flask/__init__.py",
+      "language": "Python",
+      "sloc": 55,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/flask/app.py",
+        "src/flask/blueprints.py",
+        "src/flask/config.py",
+        "src/flask/ctx.py",
+        "src/flask/globals.py",
+        "src/flask/helpers.py",
+        "src/flask/json/__init__.py",
+        "src/flask/signals.py",
+        "src/flask/templating.py",
+        "src/flask/wrappers.py"
+      ],
+      "dependents": [],
+      "tests": [
+        "tests/conftest.py",
+        "tests/test_appctx.py",
+        "tests/test_async.py",
+        "tests/test_basic.py",
+        "tests/test_blueprints.py",
+        "tests/test_cli.py",
+        "tests/test_config.py",
+        "tests/test_converters.py",
+        "tests/test_helpers.py",
+        "tests/test_instance_config.py",
+        "tests/test_json.py",
+        "tests/test_regression.py",
+        "tests/test_reqctx.py",
+        "tests/test_request.py",
+        "tests/test_session_interface.py",
+        "tests/test_signals.py",
+        "tests/test_subclassing.py",
+        "tests/test_templating.py",
+        "tests/test_testing.py",
+        "tests/test_user_error_handler.py"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "src/flask/signals.py",
+      "language": "Python",
+      "sloc": 13,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "src/flask/__init__.py",
+        "src/flask/app.py",
+        "src/flask/ctx.py",
+        "src/flask/helpers.py",
+        "src/flask/templating.py"
+      ],
+      "tests": [
+        "tests/test_signals.py"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "src/flask/views.py",
+      "language": "Python",
+      "sloc": 61,
+      "functions": 6,
+      "annotated": 6,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/flask/globals.py",
+        "src/flask/typing.py"
+      ],
+      "dependents": [],
+      "tests": [
+        "tests/test_async.py",
+        "tests/test_helpers.py",
+        "tests/test_views.py"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    }
+  ],
+  "issues": [],
+  "tests": 23,
+  "empty": 0,
+  "signals": [
+    {
+      "label": "Setup manifest",
+      "paths": [
+        "pyproject.toml"
+      ]
+    },
+    {
+      "label": "CI configuration",
+      "paths": [
+        ".github/workflows/lock.yaml",
+        ".github/workflows/pre-commit.yaml",
+        ".github/workflows/publish.yaml",
+        ".github/workflows/tests.yaml"
+      ]
+    },
+    {
+      "label": "Project guide",
+      "paths": [
+        "README.md"
+      ]
+    },
+    {
+      "label": "Agent instructions",
+      "paths": []
+    }
+  ],
+  "readiness": {
+    "version": 1,
+    "status": "complete",
+    "ai": {
+      "score": 65.2,
+      "dimensions": [
+        {
+          "id": "structure",
+          "label": "Code structure",
+          "weight": 25,
+          "score": 69.6,
+          "evidence": [
+            "File scores averaged · 24",
+            "62 structural findings"
+          ],
+          "action": "Start with the lowest-scoring files. Cover their existing behavior before simplifying them."
+        },
+        {
+          "id": "tests",
+          "label": "Testability",
+          "weight": 20,
+          "score": 62.5,
+          "evidence": [
+            "15 of 24 files without coverage have a candidate test link",
+            "No statement coverage was supplied.",
+            "This measures static test evidence. Tests were not run."
+          ],
+          "action": "Check unmatched files for indirect tests. Add focused tests or supply a statement coverage report."
+        },
+        {
+          "id": "documentation",
+          "label": "Documentation",
+          "weight": 15,
+          "score": 100.0,
+          "evidence": [
+            "Found · README with 20+ words",
+            "Found · Setup guidance",
+            "Found · Usage or examples",
+            "Found · Architecture or project layout"
+          ],
+          "action": "Give the README a setup path, a working example and a short map of the codebase."
+        },
+        {
+          "id": "instructions",
+          "label": "Agent instructions",
+          "weight": 15,
+          "score": 0.0,
+          "evidence": [
+            "Guide with 20+ words · 0/24 files in scope",
+            "Verification command · 0/24 files in scope",
+            "Editing boundaries · 0/24 files in scope",
+            "Coding conventions · 0/24 files in scope"
+          ],
+          "action": "Document verification commands, edit boundaries and coding conventions in AGENTS.md for the relevant directories."
+        },
+        {
+          "id": "context",
+          "label": "Context efficiency",
+          "weight": 15,
+          "score": 85.4,
+          "evidence": [
+            "20/24 files have at most 300 source lines",
+            "21/24 files have at most 8 direct local imports"
+          ],
+          "action": "Review long files and modules with many dependencies. Separate responsibilities where that makes changes easier to follow."
+        },
+        {
+          "id": "setup",
+          "label": "Development setup",
+          "weight": 10,
+          "score": 75.0,
+          "evidence": [
+            "Setup manifest · pyproject.toml",
+            "CI configuration · .github/workflows/lock.yaml",
+            "Lock or checksum file · uv.lock",
+            "Missing · Task or build file"
+          ],
+          "action": "Provide a dependency manifest, lockfile or checksums, repeatable tasks and a CI configuration."
+        }
+      ]
+    },
+    "human": {
+      "score": 73.4,
+      "dimensions": [
+        {
+          "id": "structure",
+          "label": "Code structure",
+          "weight": 25,
+          "score": 69.6,
+          "evidence": [
+            "File scores averaged · 24",
+            "62 structural findings"
+          ],
+          "action": "Start with the lowest-scoring files. Cover their existing behavior before simplifying them."
+        },
+        {
+          "id": "tests",
+          "label": "Testability",
+          "weight": 20,
+          "score": 62.5,
+          "evidence": [
+            "15 of 24 files without coverage have a candidate test link",
+            "No statement coverage was supplied.",
+            "This measures static test evidence. Tests were not run."
+          ],
+          "action": "Check unmatched files for indirect tests. Add focused tests or supply a statement coverage report."
+        },
+        {
+          "id": "documentation",
+          "label": "Documentation",
+          "weight": 20,
+          "score": 100.0,
+          "evidence": [
+            "Found · README with 20+ words",
+            "Found · Setup guidance",
+            "Found · Usage or examples",
+            "Found · Architecture or project layout"
+          ],
+          "action": "Give the README a setup path, a working example and a short map of the codebase."
+        },
+        {
+          "id": "contributing",
+          "label": "Contributor guidance",
+          "weight": 15,
+          "score": 50.0,
+          "evidence": [
+            "Found · Guide with 20+ words",
+            "Found · Review or contribution workflow",
+            "Missing · Verification command",
+            "Missing · Style guidance"
+          ],
+          "action": "Explain the review process, style rules and how to test a change in CONTRIBUTING.md or a README contribution section."
+        },
+        {
+          "id": "context",
+          "label": "Context efficiency",
+          "weight": 10,
+          "score": 85.4,
+          "evidence": [
+            "20/24 files have at most 300 source lines",
+            "21/24 files have at most 8 direct local imports"
+          ],
+          "action": "Review long files and modules with many dependencies. Separate responsibilities where that makes changes easier to follow."
+        },
+        {
+          "id": "setup",
+          "label": "Development setup",
+          "weight": 10,
+          "score": 75.0,
+          "evidence": [
+            "Setup manifest · pyproject.toml",
+            "CI configuration · .github/workflows/lock.yaml",
+            "Lock or checksum file · uv.lock",
+            "Missing · Task or build file"
+          ],
+          "action": "Provide a dependency manifest, lockfile or checksums, repeatable tasks and a CI configuration."
+        }
+      ]
+    }
+  },
+  "source": {
+    "repo": "pallets/flask",
+    "language": "Python",
+    "tag": "3.1.3",
+    "commit": "22d924701a6ae2e4cd01e9a15bbaf3946094af65",
+    "sha256": "f745d5ccfc1e5c4ccb7f543c501936c64b5ae922ef6153626b5e26ab799037cb"
+  }
+}

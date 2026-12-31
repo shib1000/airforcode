@@ -1,0 +1,111 @@
+[
+  {
+    "repo": "honojs/hono",
+    "language": "TypeScript",
+    "tag": "v5.0.7",
+    "commit": "62afa2ad9d617db720ba97a1bec20aa75116f615",
+    "sha256": "65bad6d584c2bc699ba6269f16e49e457a4a10793e8a5cf107794efaf93ebf85",
+    "issues": [
+      {
+        "path": "src/context.ts",
+        "reason": "Line 137: cannot parse TypeScript syntax"
+      },
+      {
+        "path": "src/helper/factory/index.ts",
+        "reason": "Line 28: cannot parse TypeScript syntax"
+      },
+      {
+        "path": "src/helper/handler/compose-handlers.ts",
+        "reason": "Line 44: cannot parse TypeScript syntax"
+      },
+      {
+        "path": "src/helper/handler/define-handler.ts",
+        "reason": "Line 211: cannot parse TypeScript syntax"
+      },
+      {
+        "path": "src/jsx/dom/index.ts",
+        "reason": "Line 169: cannot parse TypeScript syntax"
+      },
+      {
+        "path": "src/jsx/index.ts",
+        "reason": "Line 112: cannot parse TypeScript syntax"
+      },
+      {
+        "path": "src/types.ts",
+        "reason": "Line 1: cannot parse TypeScript syntax"
+      }
+    ]
+  },
+  {
+    "repo": "gin-gonic/gin",
+    "language": "Go",
+    "tag": "v1.13.0",
+    "commit": "04a1c26cc50a5d0c8528f44340e3425257c89d76",
+    "sha256": "9b927eb2154734f70234f9a77d1e8c17a1dcc77e401e6115ce7755ff879aca87",
+    "issues": [
+      {
+        "path": "binding/binding_test.go",
+        "reason": "Line 799: cannot parse Go syntax"
+      },
+      {
+        "path": "binding/form_mapping_test.go",
+        "reason": "Line 55: cannot parse Go syntax"
+      }
+    ]
+  },
+  {
+    "repo": "dtolnay/anyhow",
+    "language": "Rust",
+    "tag": "1.0.105",
+    "commit": "c89c9b82b155f701a20eb4a9d3609ad09df5a62f",
+    "sha256": "1b37fe98da95b47354b64915d7285996f320fba76d9372f7fbe95e6b2ef5dd61",
+    "issues": [
+      {
+        "path": "src/ensure.rs",
+        "reason": "Line 134: cannot parse Rust syntax"
+      },
+      {
+        "path": "src/macros.rs",
+        "reason": "Line 165: cannot parse Rust syntax"
+      }
+    ]
+  },
+  {
+    "repo": "immerjs/immer",
+    "language": "TypeScript",
+    "tag": "v11.2.26",
+    "commit": "1d7a9ad7eeb4b4d2c6d3dcb872a3426f174194ac",
+    "sha256": "dd822231f1b87b0342f9e68f1793475244e3019f88fd3adf3cc47fdb5f9c9ad2",
+    "issues": [
+      {
+        "path": "src/types/types-external.ts",
+        "reason": "Line 1: cannot parse TypeScript syntax"
+      }
+    ]
+  },
+  {
+    "repo": "date-fns/date-fns",
+    "language": "TypeScript",
+    "tag": "v4.4.0",
+    "commit": "cd53d2538cfa318404eff7ade6449b49bf34562e",
+    "sha256": "fc4a5643128c618f9d1359a3b939f7631ecee09256abc3206194a52e1ef0d21b",
+    "issues": [
+      {
+        "path": "pkgs/core/src/fp/index.ts",
+        "reason": "Line 399: cannot parse TypeScript syntax"
+      },
+      {
+        "path": "pkgs/core/src/index.ts",
+        "reason": "Line 248: cannot parse TypeScript syntax"
+      },
+      {
+        "path": "pkgs/core/src/locale/index.ts",
+        "reason": "Line 98: cannot parse TypeScript syntax"
+      },
+      {
+        "path": "pkgs/core/src/types.ts",
+        "reason": "Line 4: cannot parse TypeScript syntax"
+      }
+    ]
+  }
+]

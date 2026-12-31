@@ -1,0 +1,881 @@
+{
+  "schema": 1,
+  "project": "redux",
+  "created": "2026-12-31T21:47:27.378991Z",
+  "engine": "rust/0.1.0",
+  "scope": {
+    "languages": [
+      "TypeScript"
+    ],
+    "exclude": [
+      "docs",
+      "examples",
+      "benchmarks",
+      "benches",
+      "fuzz",
+      "fixtures",
+      "__fixtures__",
+      "testdata",
+      "tests/ui",
+      "test-d",
+      "scripts",
+      "sandbox",
+      "perf-measures",
+      "*.config.*",
+      "*.d.ts",
+      "*.min.js",
+      "build.rs",
+      "setup.py"
+    ]
+  },
+  "rubric": {
+    "rules": {
+      "branches": {
+        "title": "Complex control flow",
+        "unit": "path complexity",
+        "threshold": 10,
+        "points": 12,
+        "severe": 16,
+        "severe_points": 24,
+        "action": "Test each decision outcome, then separate independent cases into named functions."
+      },
+      "depth": {
+        "title": "Deep nesting",
+        "unit": "nested levels",
+        "threshold": 4,
+        "points": 12,
+        "severe": 6,
+        "severe_points": 24,
+        "action": "Cover the innermost branch and early exits. Use guard clauses to flatten the path."
+      },
+      "regions": {
+        "title": "Repeated nested logic",
+        "unit": "nested regions",
+        "threshold": 2,
+        "points": 8,
+        "severe": 4,
+        "severe_points": 16,
+        "action": "Identify the input and output of each region. Extract one stage at a time."
+      },
+      "condition": {
+        "title": "Complex condition",
+        "unit": "Boolean terms",
+        "threshold": 4,
+        "points": 6,
+        "severe": 7,
+        "severe_points": 12,
+        "action": "Write a truth table for boundary cases. Name the predicates and preserve short-circuit order."
+      },
+      "parameters": {
+        "title": "Long parameter list",
+        "unit": "parameters",
+        "threshold": 6,
+        "points": 6,
+        "severe": 9,
+        "severe_points": 12,
+        "action": "Check all callers before grouping related inputs or introducing keyword-only arguments."
+      },
+      "length": {
+        "title": "Long function",
+        "unit": "source lines",
+        "threshold": 60,
+        "points": 8,
+        "severe": 100,
+        "severe_points": 16,
+        "action": "Pin the current output with a test. Extract a cohesive calculation with explicit inputs."
+      },
+      "duplicate": {
+        "title": "Duplicate function body",
+        "unit": "body lines",
+        "threshold": 8,
+        "points": 10,
+        "severe": 25,
+        "severe_points": 18,
+        "action": "Compare the two contracts before sharing an implementation. Test both entry points."
+      },
+      "cycle": {
+        "title": "Circular imports",
+        "unit": "modules in cycle",
+        "threshold": 2,
+        "points": 10,
+        "severe": 5,
+        "severe_points": 20,
+        "action": "Check import order in isolation. Move shared types or constants to an independent module."
+      }
+    },
+    "highBelow": 70,
+    "routineFrom": 90,
+    "coverageMin": 80
+  },
+  "languageLimits": {
+    "JavaScript": {
+      "parameters": [
+        5,
+        8
+      ],
+      "length": [
+        50,
+        90
+      ]
+    },
+    "TypeScript": {
+      "parameters": [
+        5,
+        8
+      ],
+      "length": [
+        50,
+        90
+      ]
+    },
+    "Go": {
+      "branches": [
+        12,
+        20
+      ],
+      "length": [
+        80,
+        130
+      ]
+    }
+  },
+  "scoreGuide": {
+    "ai": {
+      "label": "AI readiness",
+      "field": "readiness.ai.score",
+      "description": "Can a coding agent find the relevant code, follow editing rules and verify a change?"
+    },
+    "human": {
+      "label": "Human readiness",
+      "field": "readiness.human.score",
+      "description": "Can a new contributor set up the project, run tests and submit a change for review?"
+    },
+    "structure": {
+      "label": "Code Structure Score",
+      "field": "summary.score",
+      "description": "Average file score after deductions for complexity, duplication and import cycles."
+    }
+  },
+  "summary": {
+    "score": 94.9,
+    "sloc": 850,
+    "files": 17,
+    "checks": 0,
+    "findings": 7,
+    "supported": 8,
+    "counts": {
+      "High": 1,
+      "Guided": 9,
+      "Routine": 7
+    }
+  },
+  "languages": {
+    "TypeScript": {
+      "score": 94.9,
+      "sloc": 850,
+      "files": 17,
+      "checks": 0,
+      "findings": 7,
+      "supported": 8,
+      "counts": {
+        "High": 1,
+        "Guided": 9,
+        "Routine": 7
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "src/createStore.ts",
+      "language": "TypeScript",
+      "sloc": 256,
+      "functions": 14,
+      "annotated": 4,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/types/actions.ts",
+        "src/types/reducers.ts",
+        "src/types/store.ts",
+        "src/utils/actionTypes.ts",
+        "src/utils/isPlainObject.ts",
+        "src/utils/kindOf.ts",
+        "src/utils/symbol-observable.ts"
+      ],
+      "dependents": [
+        "src/index.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "length",
+          "value": 189,
+          "line": 87,
+          "scope": "createStore",
+          "points": 16,
+          "threshold": 50,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 10,
+          "line": 87,
+          "scope": "createStore",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "condition",
+          "value": 4,
+          "line": 106,
+          "scope": "createStore",
+          "points": 6,
+          "threshold": 4,
+          "peer": null
+        }
+      ],
+      "score": 66,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/combineReducers.ts",
+      "language": "TypeScript",
+      "sloc": 162,
+      "functions": 7,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/types/actions.ts",
+        "src/types/reducers.ts",
+        "src/utils/actionTypes.ts",
+        "src/utils/isPlainObject.ts",
+        "src/utils/kindOf.ts",
+        "src/utils/warning.ts"
+      ],
+      "dependents": [
+        "src/index.ts"
+      ],
+      "tests": [
+        "test/combineReducers.spec.ts"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 11,
+          "line": 157,
+          "scope": "combineReducers.combination",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 70,
+          "line": 123,
+          "scope": "combineReducers",
+          "points": 8,
+          "threshold": 50,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 157,
+          "scope": "combineReducers.combination",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        }
+      ],
+      "score": 72,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90"
+      ]
+    },
+    {
+      "path": "src/utils/kindOf.ts",
+      "language": "TypeScript",
+      "sloc": 58,
+      "functions": 5,
+      "annotated": 2,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "src/bindActionCreators.ts",
+        "src/combineReducers.ts",
+        "src/createStore.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 17,
+          "line": 2,
+          "scope": "miniKindOf",
+          "points": 24,
+          "threshold": 10,
+          "peer": null
+        }
+      ],
+      "score": 76,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/bindActionCreators.ts",
+      "language": "TypeScript",
+      "sloc": 51,
+      "functions": 3,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/types/actions.ts",
+        "src/types/store.ts",
+        "src/utils/kindOf.ts"
+      ],
+      "dependents": [
+        "src/index.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/compose.ts",
+      "language": "TypeScript",
+      "sloc": 36,
+      "functions": 4,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "src/applyMiddleware.ts",
+        "src/index.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/types/actions.ts",
+      "language": "TypeScript",
+      "sloc": 15,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "src/bindActionCreators.ts",
+        "src/combineReducers.ts",
+        "src/createStore.ts",
+        "src/index.ts",
+        "src/types/reducers.ts",
+        "src/types/store.ts",
+        "src/utils/isAction.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/types/middleware.ts",
+      "language": "TypeScript",
+      "sloc": 14,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/types/store.ts"
+      ],
+      "dependents": [
+        "src/applyMiddleware.ts",
+        "src/index.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/types/reducers.ts",
+      "language": "TypeScript",
+      "sloc": 49,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/types/actions.ts"
+      ],
+      "dependents": [
+        "src/combineReducers.ts",
+        "src/createStore.ts",
+        "src/index.ts",
+        "src/types/store.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/types/store.ts",
+      "language": "TypeScript",
+      "sloc": 64,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/types/actions.ts",
+        "src/types/reducers.ts",
+        "src/utils/symbol-observable.ts"
+      ],
+      "dependents": [
+        "src/applyMiddleware.ts",
+        "src/bindActionCreators.ts",
+        "src/createStore.ts",
+        "src/index.ts",
+        "src/types/middleware.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/utils/actionTypes.ts",
+      "language": "TypeScript",
+      "sloc": 8,
+      "functions": 2,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "src/combineReducers.ts",
+        "src/createStore.ts",
+        "src/index.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/applyMiddleware.ts",
+      "language": "TypeScript",
+      "sloc": 55,
+      "functions": 6,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/compose.ts",
+        "src/types/middleware.ts",
+        "src/types/store.ts"
+      ],
+      "dependents": [
+        "src/index.ts"
+      ],
+      "tests": [
+        "test/applyMiddleware.spec.ts"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "src/index.ts",
+      "language": "TypeScript",
+      "sloc": 41,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/applyMiddleware.ts",
+        "src/bindActionCreators.ts",
+        "src/combineReducers.ts",
+        "src/compose.ts",
+        "src/createStore.ts",
+        "src/types/actions.ts",
+        "src/types/middleware.ts",
+        "src/types/reducers.ts",
+        "src/types/store.ts",
+        "src/utils/actionTypes.ts",
+        "src/utils/isAction.ts",
+        "src/utils/isPlainObject.ts"
+      ],
+      "dependents": [],
+      "tests": [
+        "test/bindActionCreators.spec.ts",
+        "test/compose.spec.ts"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "src/utils/formatProdErrorMessage.ts",
+      "language": "TypeScript",
+      "sloc": 6,
+      "functions": 1,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [],
+      "tests": [
+        "test/utils/formatProdErrorMessage.spec.ts"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "src/utils/isAction.ts",
+      "language": "TypeScript",
+      "sloc": 9,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/types/actions.ts",
+        "src/utils/isPlainObject.ts"
+      ],
+      "dependents": [
+        "src/index.ts"
+      ],
+      "tests": [
+        "test/utils/isAction.spec.ts"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "src/utils/isPlainObject.ts",
+      "language": "TypeScript",
+      "sloc": 10,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "src/combineReducers.ts",
+        "src/createStore.ts",
+        "src/index.ts",
+        "src/utils/isAction.ts"
+      ],
+      "tests": [
+        "test/utils/isPlainObject.spec.ts"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "src/utils/symbol-observable.ts",
+      "language": "TypeScript",
+      "sloc": 8,
+      "functions": 1,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "src/createStore.ts",
+        "src/types/store.ts"
+      ],
+      "tests": [
+        "test/createStore.spec.ts"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "src/utils/warning.ts",
+      "language": "TypeScript",
+      "sloc": 8,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "src/combineReducers.ts"
+      ],
+      "tests": [
+        "test/utils/warning.spec.ts"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    }
+  ],
+  "issues": [],
+  "tests": 9,
+  "empty": 0,
+  "signals": [
+    {
+      "label": "Setup manifest",
+      "paths": [
+        "package.json",
+        "website/package.json"
+      ]
+    },
+    {
+      "label": "CI configuration",
+      "paths": [
+        ".github/workflows/publish.yaml",
+        ".github/workflows/size.yaml",
+        ".github/workflows/test.yaml"
+      ]
+    },
+    {
+      "label": "Project guide",
+      "paths": [
+        "CONTRIBUTING.md",
+        "README.md"
+      ]
+    },
+    {
+      "label": "Agent instructions",
+      "paths": []
+    }
+  ],
+  "readiness": {
+    "version": 1,
+    "status": "complete",
+    "ai": {
+      "score": 70.2,
+      "dimensions": [
+        {
+          "id": "structure",
+          "label": "Code structure",
+          "weight": 25,
+          "score": 94.9,
+          "evidence": [
+            "File scores averaged · 17",
+            "7 structural findings"
+          ],
+          "action": "Start with the lowest-scoring files. Cover their existing behavior before simplifying them."
+        },
+        {
+          "id": "tests",
+          "label": "Testability",
+          "weight": 20,
+          "score": 47.1,
+          "evidence": [
+            "8 of 17 files without coverage have a candidate test link",
+            "No statement coverage was supplied.",
+            "This measures static test evidence. Tests were not run."
+          ],
+          "action": "Check unmatched files for indirect tests. Add focused tests or supply a statement coverage report."
+        },
+        {
+          "id": "documentation",
+          "label": "Documentation",
+          "weight": 15,
+          "score": 100.0,
+          "evidence": [
+            "Found · README with 20+ words",
+            "Found · Setup guidance",
+            "Found · Usage or examples",
+            "Found · Architecture or project layout"
+          ],
+          "action": "Give the README a setup path, a working example and a short map of the codebase."
+        },
+        {
+          "id": "instructions",
+          "label": "Agent instructions",
+          "weight": 15,
+          "score": 0.0,
+          "evidence": [
+            "Guide with 20+ words · 0/17 files in scope",
+            "Verification command · 0/17 files in scope",
+            "Editing boundaries · 0/17 files in scope",
+            "Coding conventions · 0/17 files in scope"
+          ],
+          "action": "Document verification commands, edit boundaries and coding conventions in AGENTS.md for the relevant directories."
+        },
+        {
+          "id": "context",
+          "label": "Context efficiency",
+          "weight": 15,
+          "score": 97.1,
+          "evidence": [
+            "17/17 files have at most 300 source lines",
+            "16/17 files have at most 8 direct local imports"
+          ],
+          "action": "Review long files and modules with many dependencies. Separate responsibilities where that makes changes easier to follow."
+        },
+        {
+          "id": "setup",
+          "label": "Development setup",
+          "weight": 10,
+          "score": 75.0,
+          "evidence": [
+            "Setup manifest · package.json",
+            "CI configuration · .github/workflows/publish.yaml",
+            "Lock or checksum file · yarn.lock",
+            "Missing · Task or build file"
+          ],
+          "action": "Provide a dependency manifest, lockfile or checksums, repeatable tasks and a CI configuration."
+        }
+      ]
+    },
+    "human": {
+      "score": 85.4,
+      "dimensions": [
+        {
+          "id": "structure",
+          "label": "Code structure",
+          "weight": 25,
+          "score": 94.9,
+          "evidence": [
+            "File scores averaged · 17",
+            "7 structural findings"
+          ],
+          "action": "Start with the lowest-scoring files. Cover their existing behavior before simplifying them."
+        },
+        {
+          "id": "tests",
+          "label": "Testability",
+          "weight": 20,
+          "score": 47.1,
+          "evidence": [
+            "8 of 17 files without coverage have a candidate test link",
+            "No statement coverage was supplied.",
+            "This measures static test evidence. Tests were not run."
+          ],
+          "action": "Check unmatched files for indirect tests. Add focused tests or supply a statement coverage report."
+        },
+        {
+          "id": "documentation",
+          "label": "Documentation",
+          "weight": 20,
+          "score": 100.0,
+          "evidence": [
+            "Found · README with 20+ words",
+            "Found · Setup guidance",
+            "Found · Usage or examples",
+            "Found · Architecture or project layout"
+          ],
+          "action": "Give the README a setup path, a working example and a short map of the codebase."
+        },
+        {
+          "id": "contributing",
+          "label": "Contributor guidance",
+          "weight": 15,
+          "score": 100.0,
+          "evidence": [
+            "Found · Guide with 20+ words",
+            "Found · Review or contribution workflow",
+            "Found · Verification command",
+            "Found · Style guidance"
+          ],
+          "action": "Explain the review process, style rules and how to test a change in CONTRIBUTING.md or a README contribution section."
+        },
+        {
+          "id": "context",
+          "label": "Context efficiency",
+          "weight": 10,
+          "score": 97.1,
+          "evidence": [
+            "17/17 files have at most 300 source lines",
+            "16/17 files have at most 8 direct local imports"
+          ],
+          "action": "Review long files and modules with many dependencies. Separate responsibilities where that makes changes easier to follow."
+        },
+        {
+          "id": "setup",
+          "label": "Development setup",
+          "weight": 10,
+          "score": 75.0,
+          "evidence": [
+            "Setup manifest · package.json",
+            "CI configuration · .github/workflows/publish.yaml",
+            "Lock or checksum file · yarn.lock",
+            "Missing · Task or build file"
+          ],
+          "action": "Provide a dependency manifest, lockfile or checksums, repeatable tasks and a CI configuration."
+        }
+      ]
+    }
+  },
+  "source": {
+    "repo": "reduxjs/redux",
+    "language": "TypeScript",
+    "tag": "v5.0.1",
+    "commit": "50b010210df25c470386f7e39a9389a4a77b3842",
+    "sha256": "00432e9ef4b72628d45bb4368cfe71e0d611e0cc8289a45ecc5f3e8c7dd58a51"
+  }
+}
