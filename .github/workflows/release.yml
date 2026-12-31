@@ -1,0 +1,168 @@
+name: Release AIR for Code
+run-name: ${{ inputs.build_only && 'Preview' || 'Release request' }} · ${{ inputs.version }} · ${{ github.ref_name }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "auto (first version or next patch), minor, or an exact 0.x.y"
+        type: string
+        required: true
+        default: auto
+      build_only:
+        description: "Build and verify only. Uncheck to request publication approval."
+        type: boolean
+        required: true
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: airforcode-release
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: Validate the release request
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Require main
+        run: test "$GITHUB_REF" = refs/heads/main
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Choose an unused 0.x version
+        id: version
+        env:
+          REQUESTED: ${{ inputs.version }}
+        run: |
+          version=$(python3 -B scripts/release.py plan "$REQUESTED")
+          python3 -B scripts/release.py stamp "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Building **v$version** from \`$GITHUB_SHA\`." >> "$GITHUB_STEP_SUMMARY"
+          git diff --stat
+
+  build:
+    name: Test and package v${{ needs.plan.outputs.version }}
+    needs: plan
+    uses: ./.github/workflows/checks.yml
+    with:
+      release_version: ${{ needs.plan.outputs.version }}
+
+  verify:
+    name: Verify the four archives and prepare checksums
+    needs: [plan, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      artifact: ${{ steps.bundle.outputs.artifact-id }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: package-*
+          merge-multiple: true
+          path: packages
+      - name: Validate the candidate and record the exact files for review
+        working-directory: packages
+        env:
+          VERSION: ${{ needs.plan.outputs.version }}
+          BUILD_ONLY: ${{ inputs.build_only }}
+          LC_ALL: C
+        run: |
+          prefix="airforcode-v$VERSION"
+          files=("$prefix"-{linux-x86_64,macos-arm64,macos-x86_64}.tar.gz "$prefix-windows-x86_64.zip")
+          test "$(find . -mindepth 1 | wc -l)" -eq 4
+          for file in "${files[@]}"; do
+            test -s "$file"
+            if [[ "$file" == *.zip ]]; then
+              unzip -tq "$file"
+              diff -u <(printf 'LICENSE\nairforcode.exe\n') <(unzip -Z1 "$file" | sort)
+            else
+              diff -u <(printf 'LICENSE\nairforcode\n') <(tar -tzf "$file" | sort)
+            fi
+          done
+          sha256sum "${files[@]}" > SHA256SUMS
+          sha256sum --check --strict SHA256SUMS
+          {
+            echo "## AIR for Code v$VERSION"
+            echo "Source commit: $GITHUB_SHA"
+            echo
+            if [[ "$BUILD_ONLY" == true ]]; then
+              echo 'Build only. No approval, tag or release will follow.'
+            else
+              echo "Approval publishes these files and v$VERSION. A version bump also updates main."
+            fi
+            echo
+            echo '```'
+            cat SHA256SUMS
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the reviewed files together
+        id: bundle
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-v${{ needs.plan.outputs.version }}
+          path: packages/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  publish:
+    name: Publish v${{ needs.plan.outputs.version }} after owner approval
+    if: ${{ !inputs.build_only && github.ref == 'refs/heads/main' }}
+    needs: [plan, verify]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: release
+    permissions:
+      actions: read
+      contents: write
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - name: Confirm the owner approved this environment for this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" |
+            jq -e --arg owner "$GITHUB_REPOSITORY_OWNER" '
+              any(.[]; .state == "approved" and .user.login == $owner and
+                        any(.environments[]; .name == "release"))'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.verify.outputs.artifact }}
+          merge-multiple: true
+          path: packages
+      - name: Check the reviewed archives and reject outdated requests
+        run: |
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+          test "$(python3 -B scripts/release.py plan "$VERSION")" = "$VERSION"
+          cd packages
+          sha256sum --check --strict SHA256SUMS
+      - name: Commit any version bump and push the tag together
+        run: |
+          python3 -B scripts/release.py stamp "$VERSION"
+          git add -- Cargo.toml Cargo.lock pyproject.toml readiness/__init__.py README.md docs/scoring.md
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Release AIR for Code v$VERSION"
+          fi
+          git tag "v$VERSION"
+          git push --atomic origin HEAD:refs/heads/main "refs/tags/v$VERSION"
+      - name: Publish the verified binaries and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$VERSION" --verify-tag --title "AIR for Code v$VERSION" \
+            --generate-notes --notes "Download the archive for your platform and verify it using SHA256SUMS. Extract it and run the airforcode executable with a local project path. The binaries are unsigned." \
+            packages/airforcode-* packages/SHA256SUMS

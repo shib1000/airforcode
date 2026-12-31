@@ -161,6 +161,12 @@ The [order tracker guide](examples/order-tracker/README.md) includes separate co
 
 The Python reference API checks the Rust scanner’s results for Python, JavaScript, TypeScript and Go. To run it in a fresh environment, use `python3 -m venv .venv`, `.venv/bin/python -m pip install -r requirements.txt`, then `make reference-test`. See [architecture and trade-offs](docs/architecture.md) for the native implementation and parser differences.
 
+## Releases
+
+The [release workflow](https://github.com/shib1000/airforcode/actions/workflows/release.yml) builds standalone binaries for macOS (Apple silicon and Intel), Linux x86-64 and Windows x86-64. [Published releases](https://github.com/shib1000/airforcode/releases) include a license in each archive and a `SHA256SUMS` file. The binaries are unsigned.
+
+Maintainers can preview a build or request publication from `main`. The workflow waits for the repository owner's approval before creating a tag or publishing. See the [release guide](docs/releases.md) for version selection, approval and verification.
+
 ## License
 
 AIR for Code is released under the [MIT License](LICENSE). Third-party dependencies retain their own licenses.

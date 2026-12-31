@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "AIR for Code",
-  "created": "2026-12-31T22:24:45.273314Z",
+  "created": "2026-12-31T22:36:10.832512Z",
   "engine": "rust/0.1.0",
   "scope": {
     "languages": [],
@@ -139,15 +139,15 @@
     }
   },
   "summary": {
-    "score": 78.8,
-    "sloc": 4535,
-    "files": 26,
+    "score": 79.6,
+    "sloc": 4631,
+    "files": 27,
     "checks": 0,
     "findings": 53,
-    "supported": 6,
+    "supported": 7,
     "counts": {
       "High": 5,
-      "Guided": 17,
+      "Guided": 18,
       "Routine": 4
     }
   },
@@ -166,15 +166,15 @@
       }
     },
     "Python": {
-      "score": 88.8,
-      "sloc": 1649,
-      "files": 17,
+      "score": 89.4,
+      "sloc": 1745,
+      "files": 18,
       "checks": 0,
       "findings": 17,
-      "supported": 6,
+      "supported": 7,
       "counts": {
         "High": 1,
-        "Guided": 12,
+        "Guided": 13,
         "Routine": 4
       }
     },
@@ -1318,6 +1318,56 @@
       ]
     },
     {
+      "path": "scripts/release.py",
+      "language": "Python",
+      "sloc": 96,
+      "functions": 6,
+      "annotated": 0,
+      "effects": [
+        {
+          "line": 70,
+          "name": "path.write_bytes"
+        },
+        {
+          "line": 75,
+          "name": "subprocess.check_output"
+        },
+        {
+          "line": 77,
+          "name": "subprocess.check_output"
+        },
+        {
+          "line": 77,
+          "name": "subprocess.check_output"
+        },
+        {
+          "line": 82,
+          "name": "output.mkdir"
+        },
+        {
+          "line": 104,
+          "name": "subprocess.check_output"
+        },
+        {
+          "line": 105,
+          "name": "print"
+        }
+      ],
+      "checks": [],
+      "imports": [],
+      "dependents": [],
+      "tests": [
+        "tests/test_release.py"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "Possible external effects"
+      ]
+    },
+    {
       "path": "src/readiness.rs",
       "language": "Rust",
       "sloc": 342,
@@ -1443,7 +1493,7 @@
     }
   ],
   "issues": [],
-  "tests": 5,
+  "tests": 6,
   "empty": 0,
   "signals": [
     {
@@ -1457,7 +1507,8 @@
     {
       "label": "CI configuration",
       "paths": [
-        ".github/workflows/checks.yml"
+        ".github/workflows/checks.yml",
+        ".github/workflows/release.yml"
       ]
     },
     {
@@ -1477,15 +1528,15 @@
     "version": 1,
     "status": "complete",
     "ai": {
-      "score": 77.6,
+      "score": 78.4,
       "dimensions": [
         {
           "id": "structure",
           "label": "Code structure",
           "weight": 25,
-          "score": 78.8,
+          "score": 79.6,
           "evidence": [
-            "File scores averaged · 26",
+            "File scores averaged · 27",
             "53 structural findings"
           ],
           "action": "Start with the lowest-scoring files. Cover their existing behavior before simplifying them."
@@ -1494,9 +1545,9 @@
           "id": "tests",
           "label": "Testability",
           "weight": 20,
-          "score": 23.1,
+          "score": 25.9,
           "evidence": [
-            "6 of 26 files without coverage have a candidate test link",
+            "7 of 27 files without coverage have a candidate test link",
             "No statement coverage was supplied.",
             "This measures static test evidence. Tests were not run."
           ],
@@ -1521,10 +1572,10 @@
           "weight": 15,
           "score": 100.0,
           "evidence": [
-            "Guide with 20+ words · 26/26 files in scope",
-            "Verification command · 26/26 files in scope",
-            "Editing boundaries · 26/26 files in scope",
-            "Coding conventions · 26/26 files in scope"
+            "Guide with 20+ words · 27/27 files in scope",
+            "Verification command · 27/27 files in scope",
+            "Editing boundaries · 27/27 files in scope",
+            "Coding conventions · 27/27 files in scope"
           ],
           "action": "Document verification commands, edit boundaries and coding conventions in AGENTS.md for the relevant directories."
         },
@@ -1532,10 +1583,10 @@
           "id": "context",
           "label": "Context efficiency",
           "weight": 15,
-          "score": 88.5,
+          "score": 88.9,
           "evidence": [
-            "21/26 files have at most 300 source lines",
-            "25/26 files have at most 8 direct local imports"
+            "22/27 files have at most 300 source lines",
+            "26/27 files have at most 8 direct local imports"
           ],
           "action": "Review long files and modules with many dependencies. Separate responsibilities where that makes changes easier to follow."
         },
@@ -1555,15 +1606,15 @@
       ]
     },
     "human": {
-      "score": 63.2,
+      "score": 64.0,
       "dimensions": [
         {
           "id": "structure",
           "label": "Code structure",
           "weight": 25,
-          "score": 78.8,
+          "score": 79.6,
           "evidence": [
-            "File scores averaged · 26",
+            "File scores averaged · 27",
             "53 structural findings"
           ],
           "action": "Start with the lowest-scoring files. Cover their existing behavior before simplifying them."
@@ -1572,9 +1623,9 @@
           "id": "tests",
           "label": "Testability",
           "weight": 20,
-          "score": 23.1,
+          "score": 25.9,
           "evidence": [
-            "6 of 26 files without coverage have a candidate test link",
+            "7 of 27 files without coverage have a candidate test link",
             "No statement coverage was supplied.",
             "This measures static test evidence. Tests were not run."
           ],
@@ -1610,10 +1661,10 @@
           "id": "context",
           "label": "Context efficiency",
           "weight": 10,
-          "score": 88.5,
+          "score": 88.9,
           "evidence": [
-            "21/26 files have at most 300 source lines",
-            "25/26 files have at most 8 direct local imports"
+            "22/27 files have at most 300 source lines",
+            "26/27 files have at most 8 direct local imports"
           ],
           "action": "Review long files and modules with many dependencies. Separate responsibilities where that makes changes easier to follow."
         },
