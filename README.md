@@ -123,7 +123,7 @@ All three scores are experimental heuristics. They do not reproduce CodeScene Co
 ./airforcode /path/to/project --baseline before.json --html after.html --fail-on regression
 ```
 
-Regressions include a lower file score, a higher review priority or a new high-priority file. Matching uses relative paths. Renames look like additions and removals. Only matched files are directly comparable. The [self-assessment](reports/self.html) shows the current scanner and dashboard. Run `make self` to refresh it.
+Regressions include a lower file score, a higher review priority or a new high-priority file. Matching uses relative paths. Renames look like additions and removals. Only matched files are directly comparable. The [self-assessment](reports/self.html) shows the current scanner and dashboard. Run `make self` to refresh it. [See how the scores changed one commit at a time](docs/readiness-improvements.md), including a comparison with and without the teaching examples.
 
 ## Coverage and options
 
