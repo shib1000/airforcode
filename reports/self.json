@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "AIR for Code",
-  "created": "2026-12-31T22:36:10.832512Z",
+  "created": "2026-12-31T22:54:33.454258Z",
   "engine": "rust/0.1.0",
   "scope": {
     "languages": [],
@@ -139,15 +139,15 @@
     }
   },
   "summary": {
-    "score": 79.6,
-    "sloc": 4631,
-    "files": 27,
+    "score": 80.4,
+    "sloc": 4738,
+    "files": 28,
     "checks": 0,
     "findings": 53,
-    "supported": 7,
+    "supported": 8,
     "counts": {
       "High": 5,
-      "Guided": 18,
+      "Guided": 19,
       "Routine": 4
     }
   },
@@ -166,15 +166,15 @@
       }
     },
     "Python": {
-      "score": 89.4,
-      "sloc": 1745,
-      "files": 18,
+      "score": 90.0,
+      "sloc": 1852,
+      "files": 19,
       "checks": 0,
       "findings": 17,
-      "supported": 7,
+      "supported": 8,
       "counts": {
         "High": 1,
-        "Guided": 13,
+        "Guided": 14,
         "Routine": 4
       }
     },
@@ -541,7 +541,9 @@
       ],
       "checks": [],
       "imports": [],
-      "dependents": [],
+      "dependents": [
+        "scripts/acceptance.py"
+      ],
       "tests": [],
       "coverage": null,
       "findings": [
@@ -1259,6 +1261,67 @@
       ]
     },
     {
+      "path": "scripts/acceptance.py",
+      "language": "Python",
+      "sloc": 107,
+      "functions": 7,
+      "annotated": 0,
+      "effects": [
+        {
+          "line": 35,
+          "name": ""
+        },
+        {
+          "line": 37,
+          "name": "binary.write_bytes"
+        },
+        {
+          "line": 46,
+          "name": "subprocess.check_output"
+        },
+        {
+          "line": 83,
+          "name": "print"
+        },
+        {
+          "line": 113,
+          "name": "print"
+        },
+        {
+          "line": 114,
+          "name": "print"
+        },
+        {
+          "line": 115,
+          "name": "print"
+        },
+        {
+          "line": 116,
+          "name": "print"
+        },
+        {
+          "line": 124,
+          "name": "args.archives.mkdir"
+        }
+      ],
+      "checks": [],
+      "imports": [
+        "scripts/baselines.py",
+        "scripts/release.py"
+      ],
+      "dependents": [],
+      "tests": [
+        "tests/test_acceptance.py"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "Possible external effects"
+      ]
+    },
+    {
       "path": "scripts/check_parity.py",
       "language": "Python",
       "sloc": 20,
@@ -1355,7 +1418,9 @@
       ],
       "checks": [],
       "imports": [],
-      "dependents": [],
+      "dependents": [
+        "scripts/acceptance.py"
+      ],
       "tests": [
         "tests/test_release.py"
       ],
@@ -1493,7 +1558,7 @@
     }
   ],
   "issues": [],
-  "tests": 6,
+  "tests": 7,
   "empty": 0,
   "signals": [
     {
@@ -1528,15 +1593,15 @@
     "version": 1,
     "status": "complete",
     "ai": {
-      "score": 78.4,
+      "score": 79.2,
       "dimensions": [
         {
           "id": "structure",
           "label": "Code structure",
           "weight": 25,
-          "score": 79.6,
+          "score": 80.4,
           "evidence": [
-            "File scores averaged · 27",
+            "File scores averaged · 28",
             "53 structural findings"
           ],
           "action": "Start with the lowest-scoring files. Cover their existing behavior before simplifying them."
@@ -1545,9 +1610,9 @@
           "id": "tests",
           "label": "Testability",
           "weight": 20,
-          "score": 25.9,
+          "score": 28.6,
           "evidence": [
-            "7 of 27 files without coverage have a candidate test link",
+            "8 of 28 files without coverage have a candidate test link",
             "No statement coverage was supplied.",
             "This measures static test evidence. Tests were not run."
           ],
@@ -1572,10 +1637,10 @@
           "weight": 15,
           "score": 100.0,
           "evidence": [
-            "Guide with 20+ words · 27/27 files in scope",
-            "Verification command · 27/27 files in scope",
-            "Editing boundaries · 27/27 files in scope",
-            "Coding conventions · 27/27 files in scope"
+            "Guide with 20+ words · 28/28 files in scope",
+            "Verification command · 28/28 files in scope",
+            "Editing boundaries · 28/28 files in scope",
+            "Coding conventions · 28/28 files in scope"
           ],
           "action": "Document verification commands, edit boundaries and coding conventions in AGENTS.md for the relevant directories."
         },
@@ -1583,10 +1648,10 @@
           "id": "context",
           "label": "Context efficiency",
           "weight": 15,
-          "score": 88.9,
+          "score": 89.3,
           "evidence": [
-            "22/27 files have at most 300 source lines",
-            "26/27 files have at most 8 direct local imports"
+            "23/28 files have at most 300 source lines",
+            "27/28 files have at most 8 direct local imports"
           ],
           "action": "Review long files and modules with many dependencies. Separate responsibilities where that makes changes easier to follow."
         },
@@ -1606,15 +1671,15 @@
       ]
     },
     "human": {
-      "score": 64.0,
+      "score": 64.8,
       "dimensions": [
         {
           "id": "structure",
           "label": "Code structure",
           "weight": 25,
-          "score": 79.6,
+          "score": 80.4,
           "evidence": [
-            "File scores averaged · 27",
+            "File scores averaged · 28",
             "53 structural findings"
           ],
           "action": "Start with the lowest-scoring files. Cover their existing behavior before simplifying them."
@@ -1623,9 +1688,9 @@
           "id": "tests",
           "label": "Testability",
           "weight": 20,
-          "score": 25.9,
+          "score": 28.6,
           "evidence": [
-            "7 of 27 files without coverage have a candidate test link",
+            "8 of 28 files without coverage have a candidate test link",
             "No statement coverage was supplied.",
             "This measures static test evidence. Tests were not run."
           ],
@@ -1661,10 +1726,10 @@
           "id": "context",
           "label": "Context efficiency",
           "weight": 10,
-          "score": 88.9,
+          "score": 89.3,
           "evidence": [
-            "22/27 files have at most 300 source lines",
-            "26/27 files have at most 8 direct local imports"
+            "23/28 files have at most 300 source lines",
+            "27/28 files have at most 8 direct local imports"
           ],
           "action": "Review long files and modules with many dependencies. Separate responsibilities where that makes changes easier to follow."
         },

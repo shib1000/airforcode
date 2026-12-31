@@ -44,8 +44,8 @@ def sources(entry, archive, folder):
                 shutil.copyfileobj(content, dest)
 
 
-def scan_args(entry, folder):
-    command = [str(BINARY), str(folder.resolve()), "--language", entry["language"]]
+def scan_args(entry, folder, binary=BINARY):
+    command = [str(binary), str(folder.resolve()), "--language", entry["language"]]
     for pattern in MANIFEST["exclude"]:
         command.extend(["--exclude", pattern])
     return command

@@ -71,6 +71,18 @@ jobs:
             python -B scripts/release.py package "$VERSION" "$cli"
           fi
 
+      - name: Install the packaged CLI in isolation and verify its reports
+        if: inputs.release_version
+        env:
+          VERSION: ${{ inputs.release_version }}
+        run: |
+          options=()
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            options+=(--baselines)
+          fi
+          python -B -m scripts.acceptance "$VERSION" target/packages/airforcode-* "${options[@]}" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Save the tested release archive
         if: inputs.release_version
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

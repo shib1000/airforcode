@@ -10,7 +10,7 @@ on:
         required: true
         default: auto
       build_only:
-        description: "Build and verify only. Uncheck to request publication approval."
+        description: "Stop after approved tests. Uncheck to also request publication approval."
         type: boolean
         required: true
         default: true
@@ -18,20 +18,36 @@ on:
 permissions:
   contents: read
 
+# Fail the approval checks if GitHub's API request fails anywhere in the pipeline.
+defaults:
+  run:
+    shell: bash
+
 concurrency:
   group: airforcode-release
   cancel-in-progress: false
 
 jobs:
   plan:
-    name: Validate the release request
+    name: Approve release builds and acceptance tests
+    environment: release-tests
+    permissions:
+      actions: read
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
-      - name: Require main
-        run: test "$GITHUB_REF" = refs/heads/main
+      - name: Verify the owner's test approval before starting any builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" |
+            jq -e --arg owner "$GITHUB_REPOSITORY_OWNER" '
+              any(.[]; .state == "approved" and .user.login == $owner and
+                        any(.environments[]; .name == "release-tests"))'
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -41,6 +57,7 @@ jobs:
         env:
           REQUESTED: ${{ inputs.version }}
         run: |
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
           version=$(python3 -B scripts/release.py plan "$REQUESTED")
           python3 -B scripts/release.py stamp "$version"
           echo "version=$version" >> "$GITHUB_OUTPUT"
@@ -93,7 +110,7 @@ jobs:
             echo "Source commit: $GITHUB_SHA"
             echo
             if [[ "$BUILD_ONLY" == true ]]; then
-              echo 'Build only. No approval, tag or release will follow.'
+              echo 'Preview complete. No publication approval, tag or release will follow.'
             else
               echo "Approval publishes these files and v$VERSION. A version bump also updates main."
             fi
@@ -125,14 +142,15 @@ jobs:
     env:
       VERSION: ${{ needs.plan.outputs.version }}
     steps:
-      - name: Confirm the owner approved this environment for this run
+      - name: Confirm the owner approved both testing and publication for this run
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" |
             jq -e --arg owner "$GITHUB_REPOSITORY_OWNER" '
-              any(.[]; .state == "approved" and .user.login == $owner and
-                        any(.environments[]; .name == "release"))'
+              [.[] | select(.state == "approved" and .user.login == $owner)
+                   | .environments[].name] as $approved |
+              (["release-tests", "release"] - $approved) == []'
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}
