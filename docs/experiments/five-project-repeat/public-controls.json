@@ -1,0 +1,56 @@
+{
+  "boltons": {
+    "base": {
+      "tests/test_dictutils.py::test_addlist": "pass",
+      "tests/test_dictutils.py::test_setdefault": "pass"
+    },
+    "reference": {
+      "tests/test_dictutils.py::test_addlist": "pass",
+      "tests/test_dictutils.py::test_setdefault": "pass"
+    }
+  },
+  "markdown": {
+    "base": {},
+    "reference": {}
+  },
+  "packaging": {
+    "base": {},
+    "reference": {}
+  },
+  "sqlparse": {
+    "base": {
+      "tests/test_grouping.py::test_aliased_column_without_as": "pass",
+      "tests/test_grouping.py::test_aliased_function_without_as": "pass",
+      "tests/test_grouping.py::test_grouping_alias": "pass",
+      "tests/test_grouping.py::test_grouping_identifier_invalid": "pass",
+      "tests/test_grouping.py::test_qualified_function": "pass",
+      "tests/test_parse.py::test_aliased_array_index": "pass",
+      "tests/test_parse.py::test_get_real_name": "pass",
+      "tests/test_parse.py::test_parse_access_symbol": "pass",
+      "tests/test_parse.py::test_parse_square_brackets_notation_isnt_too_greedy": "pass",
+      "tests/test_parse.py::test_quoted_identifier": "pass",
+      "tests/test_regressions.py::test_alter_table_row_format_issue773": "pass"
+    },
+    "reference": {
+      "tests/test_grouping.py::test_aliased_column_without_as": "pass",
+      "tests/test_grouping.py::test_aliased_function_without_as": "pass",
+      "tests/test_grouping.py::test_grouping_alias": "pass",
+      "tests/test_grouping.py::test_grouping_identifier_invalid": "pass",
+      "tests/test_grouping.py::test_qualified_function": "pass",
+      "tests/test_parse.py::test_aliased_array_index": "pass",
+      "tests/test_parse.py::test_get_real_name": "pass",
+      "tests/test_parse.py::test_parse_access_symbol": "pass",
+      "tests/test_parse.py::test_parse_square_brackets_notation_isnt_too_greedy": "pass",
+      "tests/test_parse.py::test_quoted_identifier": "pass",
+      "tests/test_regressions.py::test_alter_table_row_format_issue773": "pass"
+    }
+  },
+  "toolz": {
+    "base": {
+      "toolz/tests/test_itertoolz.py::test_interpose": "pass"
+    },
+    "reference": {
+      "toolz/tests/test_itertoolz.py::test_interpose": "pass"
+    }
+  }
+}

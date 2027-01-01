@@ -1,0 +1,176 @@
+{
+  "files": {
+    "cases.py": "1cbf16f09e899410e549743ccc480cf2d9f1e94bdc71a2adccdd61d96df34ec4",
+    "current": "2b176614ef89fccf66e80cc5ab90db41dc670cfb65db8a4a946cc792672cc1f5",
+    "fixtures.py": "0fee3cb9c215aacb6fef6c00e9806ed144fa47025b9f5e6fa27328f9ccf3100b",
+    "isolate.py": "acb5c1bbbc7aaa9cf6b2fad38c7c4d5180b76e7dbd6d7cc5c2a30e72d39961f9",
+    "previous": "d0c364d01c87a426fb3584c0a40a41ebd283e3fa16cc622d16887647a3717511",
+    "prompt.txt": "ab58db27a751b0b4fc160c7dc465ec63d1abd8a4092ea7145fa923e01d90dfbf",
+    "protocol.md": "32c3ce872c2992faa7dc533c779c39caa93a4748e28cbf49f04118a7a873cd28",
+    "schema.json": "ac8715485f2514fdc2df21af7d5ab33a0bf18f4f00777f047bf609bb7dd5c872",
+    "score.py": "984eee225f9635b2dc876726a82c24da1a7d160e02e11cf92e60d8067c0d944c",
+    "trial.py": "c7f55e27609f82919fb0adfa871d21201d0f854974916ec476dc67a58611cd4d"
+  },
+  "schedule": [
+    {
+      "arm": "unaided",
+      "evidence": "a42a6594f5469a5f86c2e7496f2debb45d2b8eba36e6192ad14b0e6decdb5c38",
+      "project": "more-itertools",
+      "prompt": "0308d261b07ee14cf5b381722450ca407ebdc6a9e8c522abcca013757237dd11",
+      "seq": 1,
+      "snapshot": "d9f606e6ef57efa0e68365ab87c086c2bd1a2589dcf87f7300e4d94c8a6c0e63"
+    },
+    {
+      "arm": "current",
+      "evidence": "488bc7c989fad115832ace9d08479603f5a8d57a910518eef80e69bdcde1dd11",
+      "project": "humanize",
+      "prompt": "b89c54d691117c4e22edb183bd538e21eb72c46cda7657457394015859abe33e",
+      "seq": 2,
+      "snapshot": "ea950ea9ae07792f55762a005db9e69a6f2ed1d238718e08efccd8276dcb7653"
+    },
+    {
+      "arm": "feedback",
+      "evidence": "f0c825a057e9fc53fc07a5b1c4914182b06a5d09d360ef2c76c0897239ed7458",
+      "project": "python-semver",
+      "prompt": "f257dcace070bd0a398733e3c008aecbf101fc3c6c83d31d1983330381af63a5",
+      "seq": 3,
+      "snapshot": "d2ad3dfc894ae1ec8b2f3acbe81a5b2dea55f179dcc762777513c1ab0576ebb3"
+    },
+    {
+      "arm": "previous",
+      "evidence": "00417363f509d721dbfe5ca2251278f4ecc75d3bbb7e8daf3e4024eff466f413",
+      "project": "schedule",
+      "prompt": "811246472564eb5920a25e591fbbe9d85a2f9e7931a2229cd98914705fe5baad",
+      "seq": 4,
+      "snapshot": "898fb1b9eb3a1d9dea92c39c15251e733dc82dbd441d431dfc430b94bff49cda"
+    },
+    {
+      "arm": "unaided",
+      "evidence": "0c47bb36986bb3718920010bd34a50b94388599f0befbcda8196bd00f920ea31",
+      "project": "simplejson",
+      "prompt": "e4825903082e2f4b2f337cd5b23b8ed7f39958bb2d93dd3bf704a7a01f66add4",
+      "seq": 5,
+      "snapshot": "2dc4c77bc0c2a518ff8513e64ae713abc5c7ca6bf92eb08868800bee677ce979"
+    },
+    {
+      "arm": "current",
+      "evidence": "a42a6594f5469a5f86c2e7496f2debb45d2b8eba36e6192ad14b0e6decdb5c38",
+      "project": "more-itertools",
+      "prompt": "ee0b0b8a0f922af1e7df04c92e73485d9153fecfefb9d4834d1be9c424b6dd40",
+      "seq": 6,
+      "snapshot": "d9f606e6ef57efa0e68365ab87c086c2bd1a2589dcf87f7300e4d94c8a6c0e63"
+    },
+    {
+      "arm": "feedback",
+      "evidence": "488bc7c989fad115832ace9d08479603f5a8d57a910518eef80e69bdcde1dd11",
+      "project": "humanize",
+      "prompt": "6a1d3dec87bf3a30443f28c0eb3739b626f07581875d871a6d61ed0883988f4c",
+      "seq": 7,
+      "snapshot": "ea950ea9ae07792f55762a005db9e69a6f2ed1d238718e08efccd8276dcb7653"
+    },
+    {
+      "arm": "previous",
+      "evidence": "f0c825a057e9fc53fc07a5b1c4914182b06a5d09d360ef2c76c0897239ed7458",
+      "project": "python-semver",
+      "prompt": "873e51c8c1fde6ae135360bc62b8b242bbdc0359ce9bcddb72b10e696274d4c2",
+      "seq": 8,
+      "snapshot": "d2ad3dfc894ae1ec8b2f3acbe81a5b2dea55f179dcc762777513c1ab0576ebb3"
+    },
+    {
+      "arm": "unaided",
+      "evidence": "00417363f509d721dbfe5ca2251278f4ecc75d3bbb7e8daf3e4024eff466f413",
+      "project": "schedule",
+      "prompt": "393d26e1d0344eca114c24af81f9ae22a98fa22e463e9f5d997bc6e8a8e1d7ca",
+      "seq": 9,
+      "snapshot": "898fb1b9eb3a1d9dea92c39c15251e733dc82dbd441d431dfc430b94bff49cda"
+    },
+    {
+      "arm": "current",
+      "evidence": "0c47bb36986bb3718920010bd34a50b94388599f0befbcda8196bd00f920ea31",
+      "project": "simplejson",
+      "prompt": "a46f09b881c640c2394ac3bd418c07669299787ead959632d62c9b21298f9655",
+      "seq": 10,
+      "snapshot": "2dc4c77bc0c2a518ff8513e64ae713abc5c7ca6bf92eb08868800bee677ce979"
+    },
+    {
+      "arm": "feedback",
+      "evidence": "a42a6594f5469a5f86c2e7496f2debb45d2b8eba36e6192ad14b0e6decdb5c38",
+      "project": "more-itertools",
+      "prompt": "63e89b235940bffde9b59e4f87de9a7e8d1866c7289c98397ebad681fe02a15b",
+      "seq": 11,
+      "snapshot": "d9f606e6ef57efa0e68365ab87c086c2bd1a2589dcf87f7300e4d94c8a6c0e63"
+    },
+    {
+      "arm": "previous",
+      "evidence": "488bc7c989fad115832ace9d08479603f5a8d57a910518eef80e69bdcde1dd11",
+      "project": "humanize",
+      "prompt": "6915656599f0dd9c7ba5f088f9dcdbf1afb6b097fe3098606b6a621f19cb394d",
+      "seq": 12,
+      "snapshot": "ea950ea9ae07792f55762a005db9e69a6f2ed1d238718e08efccd8276dcb7653"
+    },
+    {
+      "arm": "unaided",
+      "evidence": "f0c825a057e9fc53fc07a5b1c4914182b06a5d09d360ef2c76c0897239ed7458",
+      "project": "python-semver",
+      "prompt": "46f10210d182df28b58e971218aff62125e4ba7f8e9548bc0be0bce1597a5b2b",
+      "seq": 13,
+      "snapshot": "d2ad3dfc894ae1ec8b2f3acbe81a5b2dea55f179dcc762777513c1ab0576ebb3"
+    },
+    {
+      "arm": "current",
+      "evidence": "00417363f509d721dbfe5ca2251278f4ecc75d3bbb7e8daf3e4024eff466f413",
+      "project": "schedule",
+      "prompt": "83ca422dd126161125e1f2f89e69dbffe6a5b1daca318bf92819e97396f8b87a",
+      "seq": 14,
+      "snapshot": "898fb1b9eb3a1d9dea92c39c15251e733dc82dbd441d431dfc430b94bff49cda"
+    },
+    {
+      "arm": "feedback",
+      "evidence": "0c47bb36986bb3718920010bd34a50b94388599f0befbcda8196bd00f920ea31",
+      "project": "simplejson",
+      "prompt": "461edb9ba18c646f95b3928956867cebee09bf43a79ba4090d87847a7e982d04",
+      "seq": 15,
+      "snapshot": "2dc4c77bc0c2a518ff8513e64ae713abc5c7ca6bf92eb08868800bee677ce979"
+    },
+    {
+      "arm": "previous",
+      "evidence": "a42a6594f5469a5f86c2e7496f2debb45d2b8eba36e6192ad14b0e6decdb5c38",
+      "project": "more-itertools",
+      "prompt": "010fbafaae20b2492abcd2149cb14297076cf6ed1a275ad1c2a2523a4cef461d",
+      "seq": 16,
+      "snapshot": "d9f606e6ef57efa0e68365ab87c086c2bd1a2589dcf87f7300e4d94c8a6c0e63"
+    },
+    {
+      "arm": "unaided",
+      "evidence": "488bc7c989fad115832ace9d08479603f5a8d57a910518eef80e69bdcde1dd11",
+      "project": "humanize",
+      "prompt": "ce72c9a7bbb33d0c0ab0ef0eabfb7f10616e33fc3151bed32d0d193e71fcda33",
+      "seq": 17,
+      "snapshot": "ea950ea9ae07792f55762a005db9e69a6f2ed1d238718e08efccd8276dcb7653"
+    },
+    {
+      "arm": "current",
+      "evidence": "f0c825a057e9fc53fc07a5b1c4914182b06a5d09d360ef2c76c0897239ed7458",
+      "project": "python-semver",
+      "prompt": "34c0afa6ceb5b643e4f0407be3b125eefe50a66a8390b60f53415121fb76d117",
+      "seq": 18,
+      "snapshot": "d2ad3dfc894ae1ec8b2f3acbe81a5b2dea55f179dcc762777513c1ab0576ebb3"
+    },
+    {
+      "arm": "feedback",
+      "evidence": "00417363f509d721dbfe5ca2251278f4ecc75d3bbb7e8daf3e4024eff466f413",
+      "project": "schedule",
+      "prompt": "927c91edb588ef98d675238585dc8f1958792ccfe5bee83b2580fd62ad6e9cb3",
+      "seq": 19,
+      "snapshot": "898fb1b9eb3a1d9dea92c39c15251e733dc82dbd441d431dfc430b94bff49cda"
+    },
+    {
+      "arm": "previous",
+      "evidence": "0c47bb36986bb3718920010bd34a50b94388599f0befbcda8196bd00f920ea31",
+      "project": "simplejson",
+      "prompt": "65644b4e2dc164b96628ea502c3ffd800c5493c00551e7805d7207ebb15c2454",
+      "seq": 20,
+      "snapshot": "2dc4c77bc0c2a518ff8513e64ae713abc5c7ca6bf92eb08868800bee677ce979"
+    }
+  ]
+}

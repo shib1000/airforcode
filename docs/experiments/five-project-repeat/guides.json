@@ -1,0 +1,52 @@
+{
+  "boltons": {
+    "notes": {
+      "air": "AIR review order. Lower scores mean more structural concerns. Test links are static candidates.\nboltons/dictutils.py High score=0 importers=1 test=tests/test_dictutils.py\nboltons/funcutils.py High score=0 importers=0 test=tests/test_funcutils.py\nboltons/iterutils.py High score=0 importers=0 test=tests/test_iterutils.py\nboltons/tableutils.py High score=0 importers=0 test=tests/test_tableutils.py\nboltons/urlutils.py High score=0 importers=0 test=tests/test_urlutils.py\nboltons/namedutils.py High score=8 importers=0 test=tests/test_iterutils.py\nboltons/strutils.py High score=22 importers=0 test=tests/test_fileutils.py\nboltons/fileutils.py High score=28 importers=0 test=tests/test_fileutils.py\nboltons/socketutils.py High score=28 importers=0 test=tests/test_socketutils.py\nboltons/tbutils.py High score=30 importers=0 test=tests/test_tbutils.py\n",
+      "history": "Most non-merge commits touching a module in the previous 180 days first.\nboltons/strutils.py commits=8\nboltons/__init__.py commits=5\nboltons/setutils.py commits=4\nboltons/iterutils.py commits=3\nboltons/dictutils.py commits=2\nboltons/funcutils.py commits=2\nboltons/listutils.py commits=2\nboltons/tbutils.py commits=2\nboltons/timeutils.py commits=2\nboltons/urlutils.py commits=2\n",
+      "none": "No supplemental guidance.",
+      "size": "Largest modules by source line count first.\nboltons/urlutils.py lines=781\nboltons/setutils.py lines=651\nboltons/iterutils.py lines=608\nboltons/dictutils.py lines=578\nboltons/strutils.py lines=559\nboltons/funcutils.py lines=467\nboltons/cacheutils.py lines=433\nboltons/tbutils.py lines=404\nboltons/fileutils.py lines=383\nboltons/ioutils.py lines=353\n"
+    },
+    "scored": 30,
+    "tree_digest": "cf555c3954b057b71aff79ebb0114120e2906b4c184f6cd5a1670850f621f0d8"
+  },
+  "markdown": {
+    "notes": {
+      "air": "AIR review order. Lower scores mean more structural concerns. Test links are static candidates.\nmarkdown/inlinepatterns.py High score=0 importers=9 test=tests/test_apis.py\nmarkdown/treeprocessors.py High score=0 importers=8 test=tests/test_apis.py\nmarkdown/extensions/md_in_html.py High score=0 importers=0 test=tests/test_syntax/extensions/test_md_in_html.py\nmarkdown/extensions/toc.py High score=32 importers=0 test=tests/test_syntax/extensions/test_toc.py\nmarkdown/blockprocessors.py High score=36 importers=9 test=-\nmarkdown/htmlparser.py High score=42 importers=2 test=-\nmarkdown/serializers.py High score=44 importers=5 test=tests/test_syntax/extensions/test_attr_list.py\nmarkdown/core.py High score=44 importers=1 test=-\nmarkdown/extensions/fenced_code.py High score=48 importers=0 test=tests/test_syntax/extensions/test_fenced_code.py\nmarkdown/extensions/tables.py High score=48 importers=0 test=tests/test_syntax/extensions/test_tables.py\n",
+      "history": "Most non-merge commits touching a module in the previous 180 days first.\nmarkdown/inlinepatterns.py commits=12\nmarkdown/__meta__.py commits=6\nmarkdown/blockprocessors.py commits=6\nmarkdown/extensions/footnotes.py commits=5\nmarkdown/extensions/toc.py commits=5\nmarkdown/extensions/abbr.py commits=4\nmarkdown/extensions/attr_list.py commits=4\nmarkdown/extensions/fenced_code.py commits=4\nmarkdown/treeprocessors.py commits=4\nmarkdown/extensions/md_in_html.py commits=3\n",
+      "none": "No supplemental guidance.",
+      "size": "Largest modules by source line count first.\nmarkdown/inlinepatterns.py lines=777\nmarkdown/blockprocessors.py lines=352\nmarkdown/extensions/toc.py lines=337\nmarkdown/extensions/footnotes.py lines=336\nmarkdown/htmlparser.py lines=296\nmarkdown/extensions/md_in_html.py lines=291\nmarkdown/treeprocessors.py lines=285\nmarkdown/core.py lines=207\nmarkdown/extensions/codehilite.py lines=179\nmarkdown/util.py lines=173\n"
+    },
+    "scored": 32,
+    "tree_digest": "268f331ef66c10645bc70c1b04e4fdd00cff2b2e9975e1e048fe5fe9a7e36b5b"
+  },
+  "packaging": {
+    "notes": {
+      "air": "AIR review order. Lower scores mean more structural concerns. Test links are static candidates.\nsrc/packaging/specifiers.py High score=0 importers=7 test=tests/property/test_ranges_cross_epoch.py\nsrc/packaging/tags.py High score=0 importers=2 test=tests/test_pylock_select.py\nsrc/packaging/ranges.py High score=0 importers=1 test=tests/property/test_ranges_cross_epoch.py\nsrc/packaging/metadata.py High score=0 importers=0 test=tests/test_metadata.py\nsrc/packaging/version.py High score=2 importers=6 test=tests/property/test_ranges_cross_epoch.py\nsrc/packaging/pylock.py High score=12 importers=0 test=tests/test_pylock.py\nsrc/packaging/licenses/__init__.py High score=30 importers=1 test=tests/test_licenses.py\nsrc/packaging/_ranges.py High score=36 importers=2 test=tests/property/test_ranges_set_algebra.py\nsrc/packaging/markers.py High score=36 importers=2 test=tests/property/test_markers_prepared_environment.py\nsrc/packaging/requirements.py High score=38 importers=2 test=tests/test_dependency_groups.py\n",
+      "history": "Most non-merge commits touching a module in the previous 180 days first.\nsrc/packaging/markers.py commits=19\nsrc/packaging/pylock.py commits=18\nsrc/packaging/ranges.py commits=18\nsrc/packaging/tags.py commits=17\nsrc/packaging/metadata.py commits=16\nsrc/packaging/specifiers.py commits=16\nsrc/packaging/_parser.py commits=14\nsrc/packaging/version.py commits=14\nsrc/packaging/requirements.py commits=13\nsrc/packaging/_ranges.py commits=11\n",
+      "none": "No supplemental guidance.",
+      "size": "Largest modules by source line count first.\nsrc/packaging/ranges.py lines=1317\nsrc/packaging/licenses/_spdx.py lines=839\nsrc/packaging/specifiers.py lines=755\nsrc/packaging/version.py lines=698\nsrc/packaging/pylock.py lines=629\nsrc/packaging/metadata.py lines=611\nsrc/packaging/tags.py lines=568\nsrc/packaging/_ranges.py lines=506\nsrc/packaging/markers.py lines=363\nsrc/packaging/_parser.py lines=334\n"
+    },
+    "scored": 22,
+    "tree_digest": "6da76f190c5952163c8071f498a45a6d79fa16f3502cfd0c66c51a3b6d7f8dae"
+  },
+  "sqlparse": {
+    "notes": {
+      "air": "AIR review order. Lower scores mean more structural concerns. Test links are static candidates.\nsqlparse/engine/statement_splitter.py High score=0 importers=2 test=-\nsqlparse/filters/reindent.py High score=2 importers=1 test=-\nsqlparse/formatter.py High score=20 importers=1 test=-\nsqlparse/engine/grouping.py High score=24 importers=2 test=tests/test_grouping.py\nsqlparse/sql.py High score=36 importers=8 test=tests/test_grouping.py\nsqlparse/cli.py High score=36 importers=2 test=tests/test_cli.py\nsqlparse/filters/others.py High score=50 importers=1 test=-\nsqlparse/lexer.py High score=60 importers=1 test=tests/test_keywords.py\nsqlparse/filters/right_margin.py High score=68 importers=1 test=-\nsqlparse/__init__.py Guided score=80 importers=14 test=tests/test_cli.py\n",
+      "history": "Most non-merge commits touching a module in the previous 180 days first.\nsqlparse/engine/statement_splitter.py commits=3\nsqlparse/keywords.py commits=3\nsqlparse/__init__.py commits=2\nsqlparse/sql.py commits=2\nsqlparse/engine/__init__.py commits=1\nsqlparse/engine/grouping.py commits=1\nsqlparse/filters/__init__.py commits=1\nsqlparse/filters/aligned_indent.py commits=1\nsqlparse/filters/others.py commits=1\nsqlparse/filters/output.py commits=1\n",
+      "none": "No supplemental guidance.",
+      "size": "Largest modules by source line count first.\nsqlparse/keywords.py lines=892\nsqlparse/engine/grouping.py lines=361\nsqlparse/sql.py lines=360\nsqlparse/filters/reindent.py lines=199\nsqlparse/cli.py lines=176\nsqlparse/formatter.py lines=154\nsqlparse/engine/statement_splitter.py lines=128\nsqlparse/filters/others.py lines=112\nsqlparse/filters/aligned_indent.py lines=96\nsqlparse/lexer.py lines=76\n"
+    },
+    "scored": 21,
+    "tree_digest": "2e35f50118d1c49a495a84aaa59b61b53500b697ac1d287bc63624091e026fc3"
+  },
+  "toolz": {
+    "notes": {
+      "air": "AIR review order. Lower scores mean more structural concerns. Test links are static candidates.\ntoolz/itertoolz.py High score=0 importers=4 test=toolz/tests/test_itertoolz.py\ntoolz/functoolz.py High score=44 importers=3 test=toolz/tests/test_dicttoolz.py\ntoolz/__init__.py Guided score=90 importers=2 test=toolz/sandbox/tests/test_core.py\ntoolz/_signatures.py Guided score=90 importers=1 test=toolz/tests/test_inspect_args.py\ntoolz/curried/__init__.py Guided score=90 importers=1 test=toolz/tests/test_curried.py\ntoolz/curried/exceptions.py Guided score=90 importers=1 test=toolz/tests/test_functoolz.py\ntoolz/sandbox/__init__.py Guided score=100 importers=1 test=-\ntoolz/sandbox/parallel.py Routine score=94 importers=1 test=toolz/sandbox/tests/test_parallel.py\ntoolz/utils.py Routine score=100 importers=3 test=toolz/tests/test_dicttoolz.py\ntoolz/curried/operator.py Routine score=100 importers=1 test=toolz/tests/test_curried.py\n",
+      "history": "Most non-merge commits touching a module in the previous 180 days first.\ntoolz/functoolz.py commits=2\ntoolz/_signatures.py commits=1\ntoolz/__init__.py commits=0\ntoolz/compatibility.py commits=0\ntoolz/curried/__init__.py commits=0\ntoolz/curried/exceptions.py commits=0\ntoolz/curried/operator.py commits=0\ntoolz/dicttoolz.py commits=0\ntoolz/itertoolz.py commits=0\ntoolz/recipes.py commits=0\n",
+      "none": "No supplemental guidance.",
+      "size": "Largest modules by source line count first.\ntoolz/_signatures.py lines=688\ntoolz/functoolz.py lines=545\ntoolz/itertoolz.py lines=402\ntoolz/dicttoolz.py lines=111\ntoolz/curried/__init__.py lines=76\ntoolz/sandbox/core.py lines=40\ntoolz/sandbox/parallel.py lines=26\ntoolz/compatibility.py lines=25\ntoolz/__init__.py lines=18\ntoolz/curried/operator.py lines=14\n"
+    },
+    "scored": 14,
+    "tree_digest": "830107f2e6170150c3efbeeb3bc6ec58c40728b0c5671ba439fd081669588ed4"
+  }
+}

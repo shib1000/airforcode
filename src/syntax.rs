@@ -2,9 +2,10 @@
 use crate::{
     model::*,
     observations,
+    symbols::{Facts, Metrics},
     tree::{
-        attr, children, field, fingerprint, function_name, ignored, line, rust_tests, signature,
-        value, Grammars,
+        attr, children, field, fingerprint, function, function_name, ignored, line, rust_tests,
+        signature, value, Grammars,
     },
 };
 use anyhow::{bail, Result};
@@ -14,7 +15,13 @@ use tree_sitter::Node;
 #[derive(Default)]
 pub struct Parsers(Grammars);
 impl Parsers {
-    pub fn parse(&mut self, path: &str, lang: Language, source: &str) -> Result<Parsed> {
+    pub fn parse(
+        &mut self,
+        path: &str,
+        lang: Language,
+        source: &str,
+        mut facts: Option<&mut Facts>,
+    ) -> Result<Parsed> {
         let src = source.as_bytes();
         let tree = self.0.parse(path, lang, src)?;
         let root = tree.root_node();
@@ -33,7 +40,11 @@ impl Parsers {
                 parsed.file.tests.push(path.to_string());
             }
         }
+        if let Some(index) = &mut facts {
+            index.collect(root, src, lang, parsed.is_test);
+        }
         let mut analyzer = Analyzer {
+            facts,
             src,
             lang,
             parsed: &mut parsed,
@@ -42,7 +53,10 @@ impl Parsers {
         let mut scope = Scope::new("<module>".into(), 1);
         analyzer.visit(root, &mut scope, 0, 0)?;
         scope.finish(&mut analyzer.parsed.file);
-        parsed.file.sloc = analyzer.lines.len();
+        analyzer.parsed.file.sloc = analyzer.lines.len();
+        if let Some(index) = analyzer.facts {
+            index.finish(src);
+        }
         Ok(parsed)
     }
 }
@@ -109,24 +123,8 @@ struct Analyzer<'a> {
     src: &'a [u8],
     lang: Language,
     parsed: &'a mut Parsed,
+    facts: Option<&'a mut Facts>,
     lines: BTreeSet<usize>,
-}
-
-fn function(n: Node) -> bool {
-    matches!(
-        n.kind(),
-        "function_definition"
-            | "function_item"
-            | "function_declaration"
-            | "function_expression"
-            | "arrow_function"
-            | "method_definition"
-            | "generator_function"
-            | "generator_function_declaration"
-            | "method_declaration"
-            | "func_literal"
-            | "closure_expression"
-    ) && field(n, "body").is_some()
 }
 
 fn logical(n: Node, src: &[u8]) -> bool {
@@ -224,6 +222,13 @@ fn decision(n: Node, src: &[u8]) -> bool {
 }
 
 impl Analyzer<'_> {
+    fn observe(&mut self, n: Node) {
+        observations::observe(n, self.src, self.lang, self.parsed);
+        if let Some(index) = &mut self.facts {
+            index.call_site(n, self.src, self.lang);
+        }
+    }
+
     fn visit(&mut self, n: Node, scope: &mut Scope, depth: usize, level: usize) -> Result<()> {
         if level > 384 {
             bail!("Line {}: syntax tree exceeds nesting limit", line(n))
@@ -237,7 +242,7 @@ impl Analyzer<'_> {
         if !n.is_named() {
             return Ok(());
         }
-        observations::observe(n, self.src, self.lang, self.parsed);
+        self.observe(n);
         if function(n) || n.kind() == "class_definition" {
             return self.inner(n, scope, level);
         }
@@ -259,6 +264,7 @@ impl Analyzer<'_> {
         for child in n.children(&mut cursor) {
             self.visit(child, &mut scope, 0, level + 1)?
         }
+        let first = self.parsed.file.findings.len();
         scope.finish(&mut self.parsed.file);
         if n.kind() == "class_definition" {
             return Ok(());
@@ -271,6 +277,14 @@ impl Analyzer<'_> {
         let length = self.lines.range(line(n)..=end).count();
         file.record("parameters", params, line(n), &scope.name, None);
         file.record("length", length, line(n), &scope.name, None);
+        if let Some(index) = &mut self.facts {
+            let metrics = Metrics {
+                complexity: scope.complexity,
+                depth: scope.peak.0,
+                score: structure_score(&file.findings[first..]),
+            };
+            index.function(n, self.src, &scope.name, metrics, self.lang);
+        }
         if let Some(body) = field(n, "body") {
             let size = self.lines.range(line(body)..=end).count();
             if size
@@ -298,7 +312,7 @@ mod unit_tests {
     fn arrow_functions_keep_assignment_names_and_inner_scope() {
         let source = "const cart = { charge: (a,b,c,d,e) => a+b };";
         let parsed = Parsers::default()
-            .parse("cart.ts", Language::TypeScript, source)
+            .parse("cart.ts", Language::TypeScript, source, None)
             .unwrap();
         let finding = &parsed.file.findings[0];
         assert_eq!(finding["rule"], "parameters");
@@ -311,7 +325,7 @@ mod unit_tests {
     fn rust_test_attributes_skip_only_the_marked_item() {
         let src = "#[cfg(test)]\n// test helper\nmod tests { #[test] fn unit() {} }\nfn real() {}";
         let parsed = Parsers::default()
-            .parse("src/cart.rs", Language::Rust, src)
+            .parse("src/cart.rs", Language::Rust, src, None)
             .unwrap();
         assert_eq!(parsed.file.tests, ["src/cart.rs"]);
         assert_eq!((parsed.file.functions, parsed.file.sloc), (1, 1));

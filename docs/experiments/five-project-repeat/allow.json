@@ -1,0 +1,24 @@
+{
+  "markdown": [],
+  "toolz": [
+    "toolz/tests/test_itertoolz.py::test_interpose"
+  ],
+  "sqlparse": [
+    "tests/test_grouping.py::test_aliased_column_without_as",
+    "tests/test_grouping.py::test_aliased_function_without_as",
+    "tests/test_grouping.py::test_grouping_alias",
+    "tests/test_grouping.py::test_grouping_identifier_invalid",
+    "tests/test_grouping.py::test_qualified_function",
+    "tests/test_parse.py::test_aliased_array_index",
+    "tests/test_parse.py::test_get_real_name",
+    "tests/test_parse.py::test_parse_access_symbol",
+    "tests/test_parse.py::test_parse_square_brackets_notation_isnt_too_greedy",
+    "tests/test_parse.py::test_quoted_identifier",
+    "tests/test_regressions.py::test_alter_table_row_format_issue773"
+  ],
+  "boltons": [
+    "tests/test_dictutils.py::test_addlist",
+    "tests/test_dictutils.py::test_setdefault"
+  ],
+  "packaging": []
+}

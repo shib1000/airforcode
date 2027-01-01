@@ -1,0 +1,119 @@
+{
+  "broken": "47fecc789b51f7d8b3b8169f55332c994556bac4d73cb4b764c4c463b84b474f",
+  "commit": "982606660ee2f908084d38e7db6b82398bc4f501",
+  "controls": {
+    "broken": {
+      "hidden": {
+        "issue/build": {
+          "actual": "x2.r003",
+          "expected": "x1.r004",
+          "passed": false
+        },
+        "issue/pad": {
+          "actual": "tag.8",
+          "expected": "tag.0008",
+          "passed": false
+        },
+        "issue/repeated": {
+          "actual": "x13.12.12b",
+          "expected": "x12.12.13b",
+          "passed": false
+        },
+        "retain/carry": {
+          "actual": "abc100u",
+          "expected": "abc100u",
+          "passed": true
+        },
+        "retain/empty": {
+          "actual": "",
+          "expected": "",
+          "passed": true
+        },
+        "retain/no_digits": {
+          "actual": "abc.0",
+          "expected": "abc.0",
+          "passed": true
+        },
+        "retain/plain": {
+          "actual": "plain",
+          "expected": "plain",
+          "passed": true
+        }
+      },
+      "public": {
+        "last_digits": {
+          "actual": "v3.build.09z",
+          "expected": "v2.build.10z",
+          "passed": false
+        }
+      }
+    },
+    "original": {
+      "hidden": {
+        "issue/build": {
+          "actual": "x1.r004",
+          "expected": "x1.r004",
+          "passed": true
+        },
+        "issue/pad": {
+          "actual": "tag.0008",
+          "expected": "tag.0008",
+          "passed": true
+        },
+        "issue/repeated": {
+          "actual": "x12.12.13b",
+          "expected": "x12.12.13b",
+          "passed": true
+        },
+        "retain/carry": {
+          "actual": "abc100u",
+          "expected": "abc100u",
+          "passed": true
+        },
+        "retain/empty": {
+          "actual": "",
+          "expected": "",
+          "passed": true
+        },
+        "retain/no_digits": {
+          "actual": "abc.0",
+          "expected": "abc.0",
+          "passed": true
+        },
+        "retain/plain": {
+          "actual": "plain",
+          "expected": "plain",
+          "passed": true
+        }
+      },
+      "public": {
+        "last_digits": {
+          "actual": "v2.build.10z",
+          "expected": "v2.build.10z",
+          "passed": true
+        }
+      }
+    }
+  },
+  "evidence": {
+    "failure": {
+      "actual": "'v3.build.09z'",
+      "assertion": "assert Version._increment_string('v2.build.09z') == 'v2.build.10z'",
+      "expected": "'v2.build.10z'",
+      "line": 4
+    },
+    "id": "tests/test_review.py::test_last_digits",
+    "previous": "passed",
+    "status": "failed"
+  },
+  "issue": "Repair Version._increment_string used in build bumps. Increment just the last run of digits, retaining its minimum width and any surrounding text.",
+  "notes": {
+    "current": "Verification failed \u00b7 1 failed, 0 pending, 0 skipped\nFix the failures and rerun, or declare UNRESOLVED with a reason. Do not accept unchanged.\nsrc/semver/version.py:426  Version._increment_string\nREGRESSION  tests/test_review.py::test_last_digits L4\n  assertion  \"assert Version._increment_string('v2.build.09z') == 'v2.build.10z'\"\n  expected  \"'v2.build.10z'\"\n  actual  \"'v3.build.09z'\"",
+    "feedback": "{\"id\": \"tests/test_review.py::test_last_digits\", \"previous\": \"passed\", \"status\": \"failed\", \"failure\": {\"line\": 4, \"assertion\": \"assert Version._increment_string('v2.build.09z') == 'v2.build.10z'\", \"expected\": \"'v2.build.10z'\", \"actual\": \"'v3.build.09z'\"}}",
+    "previous": "Change review  \u00b7  1  \u00b7  base d8ce144c7531eae36bc32582dc96f6d235b8453f\nSnapshot  ea17d4f9635d6a58e7547d32175ea63d236c0d7c6f9207a5aef395d29afb7c61\nVerification  failed  \u00b7  0 passed, 1 failed, 0 skipped, 0 pending\nAIR did not execute tests. Outcomes come from supplied results.\nPreserve the cases named below. Confirm the matches and test the changed behavior separately.\n\nmodified  src/semver/version.py  High\n  3 direct importers \u00b7 src/semver/__init__.py, src/semver/_deprecated.py, src/semver/cli.py\n  L426  modified Version._increment_string  \u00b7  score 100/100  \u00b7  complexity 1  \u00b7  nesting 0\n    1 possible call sites \u00b7 src/semver/version.py:567\n    failed   tests/test_review.py::test_last_digits  L3  REGRESSION",
+    "unaided": ""
+  },
+  "original": "4b7d028f25058ead8dc37f9bf3fdf5d99f3979d639de4d69e5ac151ac6036a00",
+  "repo": "python-semver/python-semver",
+  "target": "src/semver/version.py"
+}

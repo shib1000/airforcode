@@ -1,0 +1,38 @@
+{
+  "boltons": {
+    "first": "boltons/dictutils.py",
+    "reference_file_ranks": {
+      "boltons/dictutils.py": 1,
+      "boltons/urlutils.py": 2
+    },
+    "text_shows_reference": true
+  },
+  "markdown": {
+    "first": "markdown/serializers.py",
+    "reference_file_ranks": {
+      "markdown/extensions/fenced_code.py": 2
+    },
+    "text_shows_reference": true
+  },
+  "packaging": {
+    "first": "src/packaging/_parser.py",
+    "reference_file_ranks": {
+      "src/packaging/_tokenizer.py": null
+    },
+    "text_shows_reference": false
+  },
+  "sqlparse": {
+    "first": "sqlparse/sql.py",
+    "reference_file_ranks": {
+      "sqlparse/sql.py": 1
+    },
+    "text_shows_reference": true
+  },
+  "toolz": {
+    "first": "toolz/functoolz.py",
+    "reference_file_ranks": {
+      "toolz/itertoolz.py": 2
+    },
+    "text_shows_reference": true
+  }
+}

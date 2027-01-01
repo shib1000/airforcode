@@ -1,3 +1,4 @@
+use anyhow::{anyhow, ensure, Context, Result};
 use serde::Serialize;
 use serde_json::{json, Value};
 use std::{collections::BTreeMap, sync::LazyLock};
@@ -156,12 +157,7 @@ impl File {
                 .then(a["line"].as_u64().cmp(&b["line"].as_u64()))
                 .then(a["rule"].as_str().cmp(&b["rule"].as_str()))
         });
-        self.score = 100u64.saturating_sub(
-            self.findings
-                .iter()
-                .map(|f| f["points"].as_u64().unwrap())
-                .sum(),
-        );
+        self.score = structure_score(&self.findings);
         self.review_reasons();
         self.priority = if self.score < POLICY["rubric"]["highBelow"].as_u64().unwrap() {
             "High"
@@ -202,6 +198,10 @@ impl File {
     }
 }
 
+pub fn structure_score(findings: &[Value]) -> u64 {
+    100u64.saturating_sub(findings.iter().map(|f| f["points"].as_u64().unwrap()).sum())
+}
+
 pub fn rank(priority: &str) -> usize {
     match priority {
         "High" => 0,
@@ -229,6 +229,74 @@ pub fn summary<'a>(files: impl Iterator<Item = &'a File>) -> Value {
         "counts":{"High":counts[0],"Guided":counts[1],"Routine":counts[2]}})
 }
 
+pub fn assess_files(entries: Files) -> (Vec<File>, BTreeMap<&'static str, Value>) {
+    let mut files: Vec<_> = entries.into_values().collect();
+    for f in &mut files {
+        f.assess()
+    }
+    // Stable sort keeps the BTreeMap's path order for remaining ties.
+    files.sort_by_key(|f| {
+        (
+            rank(f.priority),
+            f.score,
+            std::cmp::Reverse(f.dependents.len()),
+        )
+    });
+    let mut languages = BTreeMap::new();
+    for f in &files {
+        languages
+            .entry(f.language)
+            .or_insert_with(|| summary(files.iter().filter(|x| x.language == f.language)));
+    }
+    (files, languages)
+}
+
+pub fn compare(files: &mut [File], base: &Value) -> Result<Value> {
+    ensure!(
+        base["schema"] == 1
+            && base["rubric"] == POLICY["rubric"]
+            && base["languageLimits"] == POLICY["languageLimits"],
+        "Baseline has incompatible scoring rules"
+    );
+    let mut old = baseline_files(base)?;
+    let mut regressions = vec![];
+    let mut matched = 0;
+    for file in files.iter_mut() {
+        let worse = if let Some((priority, score)) = old.remove(file.path.as_str()) {
+            matched += 1;
+            let delta = file.score as i64 - score;
+            file.change = Some(json!({"new":false,"delta":delta,"previous":priority}));
+            delta < 0 || rank(file.priority) < rank(priority)
+        } else {
+            file.change = Some(json!({"new":true}));
+            file.priority == "High"
+        };
+        if worse {
+            regressions.push(file.path.clone())
+        }
+    }
+    ensure!(matched > 0, "No shared paths with baseline");
+    Ok(
+        json!({"matched":matched,"regressions":regressions,"removed":old.keys().collect::<Vec<_>>(),"added":files.len()-matched}),
+    )
+}
+
+fn baseline_files(base: &Value) -> Result<BTreeMap<&str, (&str, i64)>> {
+    let mut old = BTreeMap::new();
+    for f in base["files"].as_array().context("Invalid baseline files")? {
+        let path = f["path"].as_str().context("Invalid baseline path")?;
+        let priority = f["priority"].as_str().context("Invalid priority")?;
+        let score = f["score"].as_i64().context("Invalid score")?;
+        if !(0..=100).contains(&score)
+            || rank(priority) > 2
+            || old.insert(path, (priority, score)).is_some()
+        {
+            return Err(anyhow!("Invalid baseline entry {path}"));
+        }
+    }
+    Ok(old)
+}
+
 #[cfg(test)]
 mod unit_tests {
     use super::*;
@@ -249,5 +317,19 @@ mod unit_tests {
         assert_eq!(f.score, 100);
         assert_eq!(f.priority, "Guided");
         assert_eq!(f.reasons, ["Low or missing statement coverage"]);
+    }
+
+    #[test]
+    fn baseline_must_have_unique_paths() {
+        let row = json!({"path":"cart.py","score":85,"priority":"Guided"});
+        let base = json!({"schema":1,"rubric":POLICY["rubric"],
+                          "languageLimits":POLICY["languageLimits"],"files":[row,row]});
+        let mut files = [File {
+            path: "cart.py".into(),
+            ..File::default()
+        }];
+        let err = compare(&mut files, &base).unwrap_err();
+        assert!(err.to_string().contains("Invalid baseline entry cart.py"));
+        assert!(files[0].change.is_none());
     }
 }

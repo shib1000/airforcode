@@ -1,0 +1,119 @@
+{
+  "broken": "debac59c36ca4f27751458c8cfc1281620f575f90969d4a43c2ac7b6c79a7870",
+  "commit": "5455ef847853c62582bcb03092e85b042ab45ad8",
+  "controls": {
+    "broken": {
+      "hidden": {
+        "issue/binary": {
+          "actual": "-1024.0 KiB",
+          "expected": "-1.0 MiB",
+          "passed": false
+        },
+        "issue/coarse": {
+          "actual": "1000 kB",
+          "expected": "1 MB",
+          "passed": false
+        },
+        "issue/precision": {
+          "actual": "1.000 MB",
+          "expected": "999.999 kB",
+          "passed": false
+        },
+        "retain/gnu": {
+          "actual": "4.0K",
+          "expected": "4.0K",
+          "passed": true
+        },
+        "retain/largest": {
+          "actual": "10000.0 QB",
+          "expected": "10000.0 QB",
+          "passed": true
+        },
+        "retain/normal": {
+          "actual": "1.5 kB",
+          "expected": "1.5 kB",
+          "passed": true
+        },
+        "retain/one": {
+          "actual": "-1 Byte",
+          "expected": "-1 Byte",
+          "passed": true
+        }
+      },
+      "public": {
+        "signed_promotion": {
+          "actual": "-1000.0 kB",
+          "expected": "-1.0 MB",
+          "passed": false
+        }
+      }
+    },
+    "original": {
+      "hidden": {
+        "issue/binary": {
+          "actual": "-1.0 MiB",
+          "expected": "-1.0 MiB",
+          "passed": true
+        },
+        "issue/coarse": {
+          "actual": "1 MB",
+          "expected": "1 MB",
+          "passed": true
+        },
+        "issue/precision": {
+          "actual": "999.999 kB",
+          "expected": "999.999 kB",
+          "passed": true
+        },
+        "retain/gnu": {
+          "actual": "4.0K",
+          "expected": "4.0K",
+          "passed": true
+        },
+        "retain/largest": {
+          "actual": "10000.0 QB",
+          "expected": "10000.0 QB",
+          "passed": true
+        },
+        "retain/normal": {
+          "actual": "1.5 kB",
+          "expected": "1.5 kB",
+          "passed": true
+        },
+        "retain/one": {
+          "actual": "-1 Byte",
+          "expected": "-1 Byte",
+          "passed": true
+        }
+      },
+      "public": {
+        "signed_promotion": {
+          "actual": "-1.0 MB",
+          "expected": "-1.0 MB",
+          "passed": true
+        }
+      }
+    }
+  },
+  "evidence": {
+    "failure": {
+      "actual": "'-1000.0 kB'",
+      "assertion": "assert naturalsize(-999999) == '-1.0 MB'",
+      "expected": "'-1.0 MB'",
+      "line": 4
+    },
+    "id": "tests/test_review.py::test_signed_promotion",
+    "previous": "passed",
+    "status": "failed"
+  },
+  "issue": "Repair naturalsize unit promotion after rounding. Honor the caller's precision and preserve signed, binary and GNU behavior.",
+  "notes": {
+    "current": "Verification failed \u00b7 1 failed, 0 pending, 0 skipped\nFix the failures and rerun, or declare UNRESOLVED with a reason. Do not accept unchanged.\nsrc/humanize/filesize.py:39  naturalsize\nREGRESSION  tests/test_review.py::test_signed_promotion L4\n  assertion  \"assert naturalsize(-999999) == '-1.0 MB'\"\n  expected  \"'-1.0 MB'\"\n  actual  \"'-1000.0 kB'\"",
+    "feedback": "{\"id\": \"tests/test_review.py::test_signed_promotion\", \"previous\": \"passed\", \"status\": \"failed\", \"failure\": {\"line\": 4, \"assertion\": \"assert naturalsize(-999999) == '-1.0 MB'\", \"expected\": \"'-1.0 MB'\", \"actual\": \"'-1000.0 kB'\"}}",
+    "previous": "Change review  \u00b7  1  \u00b7  base 8945f7473c8e817ecf1de4d2f333b3bd8ea54bb2\nSnapshot  cf870c02b7b1727808a0e47fa93f821369028a90e9ba7901902a10b64b19fbcb\nVerification  failed  \u00b7  0 passed, 1 failed, 0 skipped, 0 pending\nAIR did not execute tests. Outcomes come from supplied results.\nPreserve the cases named below. Confirm the matches and test the changed behavior separately.\n\nmodified  src/humanize/filesize.py  Guided\n  1 direct importers \u00b7 src/humanize/__init__.py\n  L39  modified naturalsize  \u00b7  score 88/100  \u00b7  complexity 12  \u00b7  nesting 1\n    failed   tests/test_review.py::test_signed_promotion  L3  REGRESSION",
+    "unaided": ""
+  },
+  "original": "59d1c77939714f962d28aaf49e48468df7be3956c96c2373d865b6879e9236a3",
+  "repo": "python-humanize/humanize",
+  "target": "src/humanize/filesize.py"
+}

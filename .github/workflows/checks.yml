@@ -46,7 +46,7 @@ jobs:
         with:
           persist-credentials: false
           # A pull request checkout is a merge commit. Its first parent is the base.
-          fetch-depth: 2
+          fetch-depth: ${{ runner.os == 'Linux' && github.event_name == 'pull_request' && 102 || 2 }}
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         if: inputs.release_version
@@ -58,8 +58,24 @@ jobs:
           VERSION: ${{ inputs.release_version }}
         run: python -B scripts/release.py stamp "$VERSION"
 
+      - name: Capture the pull request snapshot before tests
+        id: review_plan
+        if: runner.os == 'Linux' && github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          make bundle
+          dist/airforcode . --diff "${BASE_SHA:?Missing pull request base}" \
+            --exclude examples --exclude tmp --json "$RUNNER_TEMP/air-plan.json" > /dev/null
+
       - name: Test the CLI
-        run: cargo test --locked
+        id: native_tests
+        run: |
+          if [[ "$RUNNER_OS" == Linux && "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            cargo test --locked --no-fail-fast --color never 2>&1 | tee "$RUNNER_TEMP/air-tests.log"
+          else
+            cargo test --locked
+          fi
 
       - name: Build the standalone CLI and exercise reports and exit codes
         id: build
@@ -133,6 +149,24 @@ jobs:
           fi
           dist/airforcode . --project-name 'AIR for Code' --exclude examples --exclude tmp \
             --html target/readiness.html --json target/readiness.json "${comparison[@]}" > /dev/null
+
+      - name: Publish pull request impact and observed test results
+        if: "!cancelled() && steps.review_plan.outcome == 'success' && steps.native_tests.outcome != 'skipped'"
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python3 -I scripts/ci_review.py --observations "$RUNNER_TEMP/air-plan.json" \
+            "$RUNNER_TEMP/air-tests.log" > "$RUNNER_TEMP/air-results.json"
+          status=0
+          dist/airforcode . --post-edit --diff "${BASE_SHA:?Missing pull request base}" \
+            --history --exclude examples --exclude tmp \
+            --test-results "$RUNNER_TEMP/air-results.json" \
+            --json "$RUNNER_TEMP/air-review.json" > /dev/null || status=$?
+          if [[ "$status" -gt 1 ]]; then exit "$status"; fi
+          python3 -I scripts/ci_review.py "$RUNNER_TEMP/air-review.json" > "$RUNNER_TEMP/air-review.md"
+          bash scripts/check-secrets.sh "$RUNNER_TEMP/air-review.md"
+          cat "$RUNNER_TEMP/air-review.md" >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
 
       - name: Check reports before displaying or uploading them
         id: safe_reports

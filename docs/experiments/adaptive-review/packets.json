@@ -1,0 +1,497 @@
+[
+  {
+    "changed_by_budget": false,
+    "draft_arm": null,
+    "packets": {
+      "adaptive": {
+        "budget": 6144,
+        "context_bytes": 1073,
+        "digest": "d16b2ce212a3c94ec80bdd8737078e9d7465d6f63ab80c3615993c9fb511f636",
+        "reason": "failedTests",
+        "status": "failed",
+        "total_bytes": 1430
+      },
+      "fixed": {
+        "budget": 2048,
+        "context_bytes": 1073,
+        "digest": "d16b2ce212a3c94ec80bdd8737078e9d7465d6f63ab80c3615993c9fb511f636",
+        "reason": "explicit",
+        "status": "failed",
+        "total_bytes": 1430
+      },
+      "prior": {
+        "budget": 2048,
+        "context_bytes": 1073,
+        "digest": "d16b2ce212a3c94ec80bdd8737078e9d7465d6f63ab80c3615993c9fb511f636",
+        "reason": "explicit",
+        "status": "failed",
+        "total_bytes": 1430
+      }
+    },
+    "project": "more-itertools",
+    "seq": 2,
+    "stage": "draft"
+  },
+  {
+    "changed_by_budget": false,
+    "draft_arm": null,
+    "packets": {
+      "adaptive": {
+        "budget": 6144,
+        "context_bytes": 1189,
+        "digest": "a5dd7d173d8c8064a31200383cdc416e0f1f0f06a9f274d157d3436965f5c259",
+        "reason": "failedTests",
+        "status": "failed",
+        "total_bytes": 1538
+      },
+      "fixed": {
+        "budget": 2048,
+        "context_bytes": 1189,
+        "digest": "a5dd7d173d8c8064a31200383cdc416e0f1f0f06a9f274d157d3436965f5c259",
+        "reason": "explicit",
+        "status": "failed",
+        "total_bytes": 1538
+      },
+      "prior": {
+        "budget": 2048,
+        "context_bytes": 1189,
+        "digest": "a5dd7d173d8c8064a31200383cdc416e0f1f0f06a9f274d157d3436965f5c259",
+        "reason": "explicit",
+        "status": "failed",
+        "total_bytes": 1538
+      }
+    },
+    "project": "humanize",
+    "seq": 3,
+    "stage": "draft"
+  },
+  {
+    "changed_by_budget": false,
+    "draft_arm": null,
+    "packets": {
+      "adaptive": {
+        "budget": 6144,
+        "context_bytes": 1596,
+        "digest": "5b19a4fff8858476407f0f3968b2e6bce1969361566da241c7dd86001a633008",
+        "reason": "failedTests",
+        "status": "failed",
+        "total_bytes": 1985
+      },
+      "fixed": {
+        "budget": 2048,
+        "context_bytes": 1596,
+        "digest": "5b19a4fff8858476407f0f3968b2e6bce1969361566da241c7dd86001a633008",
+        "reason": "explicit",
+        "status": "failed",
+        "total_bytes": 1985
+      },
+      "prior": {
+        "budget": 2048,
+        "context_bytes": 1596,
+        "digest": "5b19a4fff8858476407f0f3968b2e6bce1969361566da241c7dd86001a633008",
+        "reason": "explicit",
+        "status": "failed",
+        "total_bytes": 1985
+      }
+    },
+    "project": "python-semver",
+    "seq": 6,
+    "stage": "draft"
+  },
+  {
+    "changed_by_budget": false,
+    "draft_arm": null,
+    "packets": {
+      "adaptive": {
+        "budget": 6144,
+        "context_bytes": 1345,
+        "digest": "7d24299fe3c0c2004844597675b5d802582bca824e45055036845e7a3c2251c0",
+        "reason": "failedTests",
+        "status": "failed",
+        "total_bytes": 1669
+      },
+      "fixed": {
+        "budget": 2048,
+        "context_bytes": 1345,
+        "digest": "7d24299fe3c0c2004844597675b5d802582bca824e45055036845e7a3c2251c0",
+        "reason": "explicit",
+        "status": "failed",
+        "total_bytes": 1669
+      },
+      "prior": {
+        "budget": 2048,
+        "context_bytes": 1345,
+        "digest": "7d24299fe3c0c2004844597675b5d802582bca824e45055036845e7a3c2251c0",
+        "reason": "explicit",
+        "status": "failed",
+        "total_bytes": 1669
+      }
+    },
+    "project": "schedule",
+    "seq": 7,
+    "stage": "draft"
+  },
+  {
+    "changed_by_budget": false,
+    "draft_arm": null,
+    "packets": {
+      "adaptive": {
+        "budget": 6144,
+        "context_bytes": 1935,
+        "digest": "e68829cdaa7a49d4d4e5650b485e34ebac3d55d7b3b53bc35c77729f91fad616",
+        "reason": "failedTests",
+        "status": "failed",
+        "total_bytes": 2296
+      },
+      "fixed": {
+        "budget": 2048,
+        "context_bytes": 1935,
+        "digest": "e68829cdaa7a49d4d4e5650b485e34ebac3d55d7b3b53bc35c77729f91fad616",
+        "reason": "explicit",
+        "status": "failed",
+        "total_bytes": 2296
+      },
+      "prior": {
+        "budget": 2048,
+        "context_bytes": 1935,
+        "digest": "e68829cdaa7a49d4d4e5650b485e34ebac3d55d7b3b53bc35c77729f91fad616",
+        "reason": "explicit",
+        "status": "failed",
+        "total_bytes": 2296
+      }
+    },
+    "project": "simplejson",
+    "seq": 10,
+    "stage": "draft"
+  },
+  {
+    "changed_by_budget": true,
+    "draft_arm": "air",
+    "packets": {
+      "adaptive": {
+        "budget": 4608,
+        "context_bytes": 4608,
+        "digest": "dab75cdfa6282937cf80f696af84bae05f88eb8ecc3d6c7ab75d2e5dfa7e6af7",
+        "reason": "highImpact",
+        "status": "passed",
+        "total_bytes": 4720
+      },
+      "fixed": {
+        "budget": 2048,
+        "context_bytes": 2048,
+        "digest": "d33d2b552c9e80e82acd8799570d597ab90999bc4f17b889fcb047e40dba3650",
+        "reason": "explicit",
+        "status": "passed",
+        "total_bytes": 2160
+      },
+      "prior": {
+        "budget": 2048,
+        "context_bytes": 2048,
+        "digest": "d33d2b552c9e80e82acd8799570d597ab90999bc4f17b889fcb047e40dba3650",
+        "reason": "explicit",
+        "status": "passed",
+        "total_bytes": 2160
+      }
+    },
+    "project": "simplejson",
+    "seq": 11,
+    "stage": "review"
+  },
+  {
+    "changed_by_budget": true,
+    "draft_arm": "feedback",
+    "packets": {
+      "adaptive": {
+        "budget": 4608,
+        "context_bytes": 4608,
+        "digest": "dab75cdfa6282937cf80f696af84bae05f88eb8ecc3d6c7ab75d2e5dfa7e6af7",
+        "reason": "highImpact",
+        "status": "passed",
+        "total_bytes": 4720
+      },
+      "fixed": {
+        "budget": 2048,
+        "context_bytes": 2048,
+        "digest": "d33d2b552c9e80e82acd8799570d597ab90999bc4f17b889fcb047e40dba3650",
+        "reason": "explicit",
+        "status": "passed",
+        "total_bytes": 2160
+      },
+      "prior": {
+        "budget": 2048,
+        "context_bytes": 2048,
+        "digest": "d33d2b552c9e80e82acd8799570d597ab90999bc4f17b889fcb047e40dba3650",
+        "reason": "explicit",
+        "status": "passed",
+        "total_bytes": 2160
+      }
+    },
+    "project": "simplejson",
+    "seq": 12,
+    "stage": "review"
+  },
+  {
+    "changed_by_budget": true,
+    "draft_arm": "feedback",
+    "packets": {
+      "adaptive": {
+        "budget": 4608,
+        "context_bytes": 4608,
+        "digest": "60dee90c5b63523dad883e2df93f6703a4ef1a94f9cc54dcfbcd8c4c65130aee",
+        "reason": "highImpact",
+        "status": "passed",
+        "total_bytes": 4720
+      },
+      "fixed": {
+        "budget": 2048,
+        "context_bytes": 2048,
+        "digest": "edad960ca5fdc71217a98298fdee09821a1f78fe0c4841aa3060626c453e465e",
+        "reason": "explicit",
+        "status": "passed",
+        "total_bytes": 2160
+      },
+      "prior": {
+        "budget": 2048,
+        "context_bytes": 2048,
+        "digest": "edad960ca5fdc71217a98298fdee09821a1f78fe0c4841aa3060626c453e465e",
+        "reason": "explicit",
+        "status": "passed",
+        "total_bytes": 2160
+      }
+    },
+    "project": "schedule",
+    "seq": 13,
+    "stage": "review"
+  },
+  {
+    "changed_by_budget": true,
+    "draft_arm": "air",
+    "packets": {
+      "adaptive": {
+        "budget": 4608,
+        "context_bytes": 4608,
+        "digest": "60dee90c5b63523dad883e2df93f6703a4ef1a94f9cc54dcfbcd8c4c65130aee",
+        "reason": "highImpact",
+        "status": "passed",
+        "total_bytes": 4720
+      },
+      "fixed": {
+        "budget": 2048,
+        "context_bytes": 2048,
+        "digest": "edad960ca5fdc71217a98298fdee09821a1f78fe0c4841aa3060626c453e465e",
+        "reason": "explicit",
+        "status": "passed",
+        "total_bytes": 2160
+      },
+      "prior": {
+        "budget": 2048,
+        "context_bytes": 2048,
+        "digest": "edad960ca5fdc71217a98298fdee09821a1f78fe0c4841aa3060626c453e465e",
+        "reason": "explicit",
+        "status": "passed",
+        "total_bytes": 2160
+      }
+    },
+    "project": "schedule",
+    "seq": 14,
+    "stage": "review"
+  },
+  {
+    "changed_by_budget": true,
+    "draft_arm": "air",
+    "packets": {
+      "adaptive": {
+        "budget": 4608,
+        "context_bytes": 4608,
+        "digest": "f57ff61579c20bdcb73914ec9159a14711f79a9b10c1009d032c4693ae321560",
+        "reason": "highImpact",
+        "status": "passed",
+        "total_bytes": 4720
+      },
+      "fixed": {
+        "budget": 2048,
+        "context_bytes": 2048,
+        "digest": "1173d226924f5a2d694e434114cfa5a6a66003c62416379a32873fe8a32a20af",
+        "reason": "explicit",
+        "status": "passed",
+        "total_bytes": 2160
+      },
+      "prior": {
+        "budget": 2048,
+        "context_bytes": 2048,
+        "digest": "1173d226924f5a2d694e434114cfa5a6a66003c62416379a32873fe8a32a20af",
+        "reason": "explicit",
+        "status": "passed",
+        "total_bytes": 2160
+      }
+    },
+    "project": "python-semver",
+    "seq": 15,
+    "stage": "review"
+  },
+  {
+    "changed_by_budget": false,
+    "draft_arm": "feedback",
+    "packets": {
+      "adaptive": {
+        "budget": 6144,
+        "context_bytes": 1648,
+        "digest": "a2348a046249a01bc72a7bc7893d3031c4f473f8941ffc64225ce8e307a375c8",
+        "reason": "failedTests",
+        "status": "failed",
+        "total_bytes": 2097
+      },
+      "fixed": {
+        "budget": 2048,
+        "context_bytes": 1648,
+        "digest": "a2348a046249a01bc72a7bc7893d3031c4f473f8941ffc64225ce8e307a375c8",
+        "reason": "explicit",
+        "status": "failed",
+        "total_bytes": 2097
+      },
+      "prior": {
+        "budget": 2048,
+        "context_bytes": 1648,
+        "digest": "a2348a046249a01bc72a7bc7893d3031c4f473f8941ffc64225ce8e307a375c8",
+        "reason": "explicit",
+        "status": "failed",
+        "total_bytes": 2097
+      }
+    },
+    "project": "python-semver",
+    "seq": 16,
+    "stage": "review"
+  },
+  {
+    "changed_by_budget": true,
+    "draft_arm": "feedback",
+    "packets": {
+      "adaptive": {
+        "budget": 4608,
+        "context_bytes": 4608,
+        "digest": "9f1488c36c33b575e1319797e099a81030dd2a6c8af6d8529ea196f3a747f682",
+        "reason": "highImpact",
+        "status": "passed",
+        "total_bytes": 4720
+      },
+      "fixed": {
+        "budget": 2048,
+        "context_bytes": 2048,
+        "digest": "0c52088a7bd19b8bb6fcbeaa322b59ab5d31378ad0d5d71faac8a7dd5e482e69",
+        "reason": "explicit",
+        "status": "passed",
+        "total_bytes": 2160
+      },
+      "prior": {
+        "budget": 2048,
+        "context_bytes": 2048,
+        "digest": "0c52088a7bd19b8bb6fcbeaa322b59ab5d31378ad0d5d71faac8a7dd5e482e69",
+        "reason": "explicit",
+        "status": "passed",
+        "total_bytes": 2160
+      }
+    },
+    "project": "humanize",
+    "seq": 17,
+    "stage": "review"
+  },
+  {
+    "changed_by_budget": true,
+    "draft_arm": "air",
+    "packets": {
+      "adaptive": {
+        "budget": 4608,
+        "context_bytes": 4608,
+        "digest": "f1c8ebc520dea9d0c62cb6073e716f77a3fc47bb5d859d38474ec1b66adf9282",
+        "reason": "highImpact",
+        "status": "passed",
+        "total_bytes": 4720
+      },
+      "fixed": {
+        "budget": 2048,
+        "context_bytes": 2048,
+        "digest": "31f06855d47c2ee0e133084e821dc10cadd93bcf7f5e1c76df1a3e2aea8699de",
+        "reason": "explicit",
+        "status": "passed",
+        "total_bytes": 2160
+      },
+      "prior": {
+        "budget": 2048,
+        "context_bytes": 2048,
+        "digest": "31f06855d47c2ee0e133084e821dc10cadd93bcf7f5e1c76df1a3e2aea8699de",
+        "reason": "explicit",
+        "status": "passed",
+        "total_bytes": 2160
+      }
+    },
+    "project": "humanize",
+    "seq": 18,
+    "stage": "review"
+  },
+  {
+    "changed_by_budget": true,
+    "draft_arm": "air",
+    "packets": {
+      "adaptive": {
+        "budget": 4608,
+        "context_bytes": 4608,
+        "digest": "03c8134161121939686cc86c29403a725853c6972ef9ced4a039c1af9a32216f",
+        "reason": "highImpact",
+        "status": "passed",
+        "total_bytes": 4720
+      },
+      "fixed": {
+        "budget": 2048,
+        "context_bytes": 2048,
+        "digest": "fb51660abba126a81ed574f8a248f952974d8d2c6b957becb7c57c2909098e7b",
+        "reason": "explicit",
+        "status": "passed",
+        "total_bytes": 2160
+      },
+      "prior": {
+        "budget": 2048,
+        "context_bytes": 2048,
+        "digest": "fb51660abba126a81ed574f8a248f952974d8d2c6b957becb7c57c2909098e7b",
+        "reason": "explicit",
+        "status": "passed",
+        "total_bytes": 2160
+      }
+    },
+    "project": "more-itertools",
+    "seq": 19,
+    "stage": "review"
+  },
+  {
+    "changed_by_budget": true,
+    "draft_arm": "feedback",
+    "packets": {
+      "adaptive": {
+        "budget": 4608,
+        "context_bytes": 4608,
+        "digest": "455d62f231c5ebd67d1d89d0e2bb5374480735278bffd0b3de4281ab5ba28eef",
+        "reason": "highImpact",
+        "status": "missing",
+        "total_bytes": 4948
+      },
+      "fixed": {
+        "budget": 2048,
+        "context_bytes": 2048,
+        "digest": "ab5abeac47c2539cc6172578bf0c806efabe4fd2fa2b81f0af17e11db4601803",
+        "reason": "explicit",
+        "status": "missing",
+        "total_bytes": 2388
+      },
+      "prior": {
+        "budget": 2048,
+        "context_bytes": 2048,
+        "digest": "ab5abeac47c2539cc6172578bf0c806efabe4fd2fa2b81f0af17e11db4601803",
+        "reason": "explicit",
+        "status": "missing",
+        "total_bytes": 2388
+      }
+    },
+    "project": "more-itertools",
+    "seq": 20,
+    "stage": "review"
+  }
+]

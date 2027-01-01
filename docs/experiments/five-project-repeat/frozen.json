@@ -1,0 +1,22 @@
+{
+  "bin/airforcode": "d0c364d01c87a426fb3584c0a40a41ebd283e3fa16cc622d16887647a3717511",
+  "draft/study/frozen.json": "a6997b72836c32a21897bea9bbc57ae041b86fa97d43e1c1450b948e3ea79b51",
+  "review/study/allow.json": "199ecd8ea3812e7496cac414cc770469bf420b41bac9f5a417fac59497f9c967",
+  "review/study/assess.py": "07f1cfdf2e55bc55e9b76b93047d072a7e4cefe7ff9bf8648735cfa930ae207e",
+  "review/study/checks.py": "3c202f560658e729de0fd762813ad3c0861600c980193701601dab78c61db81e",
+  "review/study/common.py": "90f0e129021b3eed154181b68a95682c513fb3f55d007f14086bfd97cf366b6a",
+  "review/study/controls.json": "a76a45c6cdbf553d13a711b5abfd04bd47f87efc92c9d68191b4d603fd55c4eb",
+  "review/study/grade.py": "514ad443f491e0a8641bbe1a47361bdf1988107ea57cfd148a9857d08cf4e2e2",
+  "review/study/guides.json": "e7f617f4846df9b10d556c676d8773deeaa0db7e4b49cc29b8390d1659cec8b6",
+  "review/study/isolate.py": "acb5c1bbbc7aaa9cf6b2fad38c7c4d5180b76e7dbd6d7cc5c2a30e72d39961f9",
+  "review/study/patch.py": "a921192eb5ba38031d227a3fb5f720964afd4640c9b4a7b0ed1d16ffa968fa7f",
+  "review/study/prompt.txt": "e6cab698b53c85a36e4c99eede858dc8eda8cdade35e1d6944498f3e9ca8e448",
+  "review/study/protocol.md": "2563f5af271eb148f18d5ca206cb740543800cf15bd1e55370df4514f78b7f17",
+  "review/study/public-controls.json": "37c8a853c9b924949a136a70738f50f3344e6460966737b9d010b74a2f7dd770",
+  "review/study/public.py": "e76a78f53383edd47bf949a65cccd3a25d7b883c1d93233e9deb818967c084ea",
+  "review/study/schedule.json": "fe9aad6adc167ab6edd5f39dfe7e0c10a665a0b845ce5b09785f748fcfdfa0de",
+  "review/study/schema.json": "c42358a4be11cceb2497be5a43a9db230a70fbdc4ad4285c33b20ac937c33830",
+  "review/study/tasks.json": "1b70e06c2c467e5652168599a9522ce1c6a36492ae6c542631eb2403f135ceda",
+  "review/study/trial.py": "de380d8c881085ff37d90f43a41eae8d611ce760dc6e57e94e30286eeb91012c",
+  "review/study/turns.py": "d7f3148818ff4c78f7815e46cbc72a9b5d63ada5e31b03fb4beb0218d10f03fb"
+}

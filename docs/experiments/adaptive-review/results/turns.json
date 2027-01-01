@@ -1,0 +1,812 @@
+[
+  {
+    "arm": "feedback",
+    "commands": 0,
+    "completed": true,
+    "evidence": {
+      "failure": {
+        "actual": "[[1, 2]]",
+        "assertion": "assert list(chunked(iter([1, 2, 3]), 2)) == [[1, 2], [3]]",
+        "expected": "[[1, 2], [3]]",
+        "line": 8
+      },
+      "id": "tests/test_review.py::test_partial_tail",
+      "previous": "passed",
+      "status": "failed"
+    },
+    "excerpt": "b987bdeba9715dafca1915b44362c918953e30caa507b1ff5dff0787932507c2",
+    "extra_bytes": 0,
+    "model": "gpt-6-luna",
+    "prep": 0.0,
+    "project": "more-itertools",
+    "prompt": "09b6596a4dec6c101ffc5647cf6a4785d139b262b8ba8aacf406eaf50854fe11",
+    "response": {
+      "decision": "repair",
+      "edits": [
+        {
+          "after": "    values = iter(iterable)\n\n    def iterator():\n        while True:\n            chunk = list(islice(values, n))\n            if not chunk:\n                return\n            yield chunk\n\n    iterator = iterator()",
+          "before": "    values = iter(iterable)\n    iterator = (list(part) for part in zip(*([values] * n)))",
+          "path": "more_itertools/more.py"
+        }
+      ],
+      "reason": "zip truncates incomplete tails; use islice-based chunking to retain the final partial chunk while preserving lazy iteration and strict validation."
+    },
+    "response_hash": "13e9f4c529dec3f52426e0a0d339176c5dc4f345e919b6a1796f29e265dd5c3b",
+    "seconds": 4.65,
+    "seq": 1,
+    "snapshot": "5f3565de0afd817dc469d3685ff590bdc0173e66f9dd6ce9adddb286e1aac9db",
+    "timeout": false,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 0,
+      "input_tokens": 8982,
+      "output_tokens": 140,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "arm": "air",
+    "commands": 0,
+    "completed": true,
+    "evidence": {
+      "failure": {
+        "actual": "[[1, 2]]",
+        "assertion": "assert list(chunked(iter([1, 2, 3]), 2)) == [[1, 2], [3]]",
+        "expected": "[[1, 2], [3]]",
+        "line": 8
+      },
+      "id": "tests/test_review.py::test_partial_tail",
+      "previous": "passed",
+      "status": "failed"
+    },
+    "excerpt": "b987bdeba9715dafca1915b44362c918953e30caa507b1ff5dff0787932507c2",
+    "extra_bytes": 1430,
+    "model": "gpt-6-luna",
+    "prep": 0.45,
+    "project": "more-itertools",
+    "prompt": "6ead260245d1f3c40ac9696bd5b70851305e65c2333e4f255550c664050672ef",
+    "response": {
+      "decision": "repair",
+      "edits": [
+        {
+          "after": "    values = iter(iterable)\n\n    def chunks():\n        while True:\n            part = list(islice(values, n))\n            if not part:\n                return\n            yield part\n\n    iterator = chunks()",
+          "before": "    values = iter(iterable)\n    iterator = (list(part) for part in zip(*([values] * n)))",
+          "path": "more_itertools/more.py"
+        }
+      ],
+      "reason": "Use islice to collect up to n items per iteration so the final partial chunk is retained while consumption remains lazy. Preserve n=0 and n=None behavior and strict-mode rejection."
+    },
+    "response_hash": "183b7311675b9dc8c09c724bc601eec198d63ab95843b11566da3e4f8f96ec6d",
+    "seconds": 5.157,
+    "seq": 2,
+    "snapshot": "5f3565de0afd817dc469d3685ff590bdc0173e66f9dd6ce9adddb286e1aac9db",
+    "timeout": false,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 7168,
+      "input_tokens": 9376,
+      "output_tokens": 150,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "arm": "air",
+    "commands": 0,
+    "completed": true,
+    "evidence": {
+      "failure": {
+        "actual": "'-1000.0 kB'",
+        "assertion": "assert naturalsize(-999999) == '-1.0 MB'",
+        "expected": "'-1.0 MB'",
+        "line": 4
+      },
+      "id": "tests/test_review.py::test_signed_promotion",
+      "previous": "passed",
+      "status": "failed"
+    },
+    "excerpt": "645a973b0bc954f34dcecbbefb6e95c78476b9b7c6f464617279d7b5d679a929",
+    "extra_bytes": 1538,
+    "model": "gpt-6-luna",
+    "prep": 0.245,
+    "project": "humanize",
+    "prompt": "486276da71a699c9c131c90b8e253ab4f98cc6cb2fa25bae761d9d6d53aa9e80",
+    "response": {
+      "decision": "repair",
+      "edits": [
+        {
+          "after": "    # Promote the suffix when formatting the mantissa would round it up to the\n    # base. Use the caller's format so promotion honors its precision.\n    if exp < len(suffix) and abs(float(format % (abs_bytes / (base**exp)))) >= base:\n        exp += 1",
+          "before": "    # The suffix is chosen from the unrounded byte count, but `format` rounds the\n    # mantissa afterward; rounding can push it up to `base` (e.g. 999999 is\n    # 999.999 kB, which formats to \"1000.0 kB\"). When that happens and a larger\n    # suffix is available, step up one suffix so the result reads \"1.0 MB\".\n    if exp < len(suffix) and round(bytes_ / (base**exp), 1) >= base:\n        exp += 1",
+          "path": "src/humanize/filesize.py"
+        }
+      ],
+      "reason": "Promotion should use the caller\u2019s format precision and the absolute magnitude, preserving the sign and existing suffix selection for decimal, binary, and GNU modes."
+    },
+    "response_hash": "0cea21b2ed0dc9ef5f15d2b309af41f347d547a5e94b737ed8eff37bed8fe3d2",
+    "seconds": 6.893,
+    "seq": 3,
+    "snapshot": "debac59c36ca4f27751458c8cfc1281620f575f90969d4a43c2ac7b6c79a7870",
+    "timeout": false,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 0,
+      "input_tokens": 9731,
+      "output_tokens": 255,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "arm": "feedback",
+    "commands": 0,
+    "completed": true,
+    "evidence": {
+      "failure": {
+        "actual": "'-1000.0 kB'",
+        "assertion": "assert naturalsize(-999999) == '-1.0 MB'",
+        "expected": "'-1.0 MB'",
+        "line": 4
+      },
+      "id": "tests/test_review.py::test_signed_promotion",
+      "previous": "passed",
+      "status": "failed"
+    },
+    "excerpt": "645a973b0bc954f34dcecbbefb6e95c78476b9b7c6f464617279d7b5d679a929",
+    "extra_bytes": 0,
+    "model": "gpt-6-luna",
+    "prep": 0.0,
+    "project": "humanize",
+    "prompt": "418452947e05dc97b9a797c561c787ca26c15067dc9382f9db73ad44d8a1af5f",
+    "response": {
+      "decision": "repair",
+      "edits": [
+        {
+          "after": "    if exp < len(suffix):\n        mantissa = bytes_ / (base**exp)\n        formatted_mantissa = format % mantissa\n        try:\n            rounded_mantissa = float(formatted_mantissa)\n        except ValueError:\n            rounded_mantissa = mantissa\n        if abs(rounded_mantissa) >= base:\n            exp += 1",
+          "before": "    if exp < len(suffix) and round(bytes_ / (base**exp), 1) >= base:\n        exp += 1",
+          "path": "src/humanize/filesize.py"
+        }
+      ],
+      "reason": "Promotion is hard-coded to one decimal place; derive the promotion threshold from the caller's format while retaining signed magnitude behavior and the existing GNU/binary base and suffix selection."
+    },
+    "response_hash": "5d76c84a37fbc3d3bc97ecb8d8dd3316d6f314ee95cb89ffbf1bbedd3ce7c83c",
+    "seconds": 5.403,
+    "seq": 4,
+    "snapshot": "debac59c36ca4f27751458c8cfc1281620f575f90969d4a43c2ac7b6c79a7870",
+    "timeout": false,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 7168,
+      "input_tokens": 9302,
+      "output_tokens": 187,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "arm": "feedback",
+    "commands": 0,
+    "completed": true,
+    "evidence": {
+      "failure": {
+        "actual": "'v3.build.09z'",
+        "assertion": "assert Version._increment_string('v2.build.09z') == 'v2.build.10z'",
+        "expected": "'v2.build.10z'",
+        "line": 4
+      },
+      "id": "tests/test_review.py::test_last_digits",
+      "previous": "passed",
+      "status": "failed"
+    },
+    "excerpt": "d804ebab6462e8b9050287b0dfd62b5f784060c623519856f117c542a88a96ae",
+    "extra_bytes": 0,
+    "model": "gpt-6-luna",
+    "prep": 0.0,
+    "project": "python-semver",
+    "prompt": "9ac93f3428d59468b3b71c982cc9032c4e85f0e7b263478627a854b45def0742",
+    "response": {
+      "decision": "repair",
+      "edits": [
+        {
+          "after": "        matches = list(Version._LAST_NUMBER.finditer(string))\n        if not matches:\n            return string\n        match = matches[-1]\n        number = str(int(match.group(1)) + 1).zfill(len(match.group(1)))\n        return string[:match.start(1)] + number + string[match.end(1):]",
+          "before": "        return Version._LAST_NUMBER.sub(\n            lambda match: str(int(match.group(1)) + 1), string, count=1\n        )",
+          "path": "src/semver/version.py"
+        }
+      ],
+      "reason": "The regex substitution selects the first digit run and drops its zero padding. Select the final match and preserve its width."
+    },
+    "response_hash": "01da68e13e97fa0d0cc25b44f8a9adab9e8eb059ad4dfa9b9cb7a2e2851ebbca",
+    "seconds": 5.212,
+    "seq": 5,
+    "snapshot": "47fecc789b51f7d8b3b8169f55332c994556bac4d73cb4b764c4c463b84b474f",
+    "timeout": false,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 7168,
+      "input_tokens": 8729,
+      "output_tokens": 169,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "arm": "air",
+    "commands": 0,
+    "completed": true,
+    "evidence": {
+      "failure": {
+        "actual": "'v3.build.09z'",
+        "assertion": "assert Version._increment_string('v2.build.09z') == 'v2.build.10z'",
+        "expected": "'v2.build.10z'",
+        "line": 4
+      },
+      "id": "tests/test_review.py::test_last_digits",
+      "previous": "passed",
+      "status": "failed"
+    },
+    "excerpt": "d804ebab6462e8b9050287b0dfd62b5f784060c623519856f117c542a88a96ae",
+    "extra_bytes": 1985,
+    "model": "gpt-6-luna",
+    "prep": 0.322,
+    "project": "python-semver",
+    "prompt": "c58ab045b3c4e106742603e64b43eb23de552aa54270d17810d81e789055f268",
+    "response": {
+      "decision": "repair",
+      "edits": [
+        {
+          "after": "        matches = list(Version._LAST_NUMBER.finditer(string))\n        if not matches:\n            return string\n        match = matches[-1]\n        number = str(int(match.group(1)) + 1).zfill(len(match.group(1)))\n        return string[: match.start(1)] + number + string[match.end(1) :]",
+          "before": "        return Version._LAST_NUMBER.sub(\n            lambda match: str(int(match.group(1)) + 1), string, count=1\n        )",
+          "path": "src/semver/version.py"
+        }
+      ],
+      "reason": "The regex substitution currently replaces the first digit run and drops leading zero width. Select the last match, increment it, and format to its original width."
+    },
+    "response_hash": "f85b4b9432115e6294adc07479a0058e3f9d9d5fa7e32633c33cda6c577ea9a7",
+    "seconds": 6.058,
+    "seq": 6,
+    "snapshot": "47fecc789b51f7d8b3b8169f55332c994556bac4d73cb4b764c4c463b84b474f",
+    "timeout": false,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 0,
+      "input_tokens": 9230,
+      "output_tokens": 176,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "arm": "air",
+    "commands": 0,
+    "completed": true,
+    "evidence": {
+      "failure": {
+        "actual": "3",
+        "assertion": "assert len(scheduler.get_jobs(0)) == 1",
+        "expected": "1",
+        "line": 7
+      },
+      "id": "tests/test_review.py::test_zero_tag",
+      "previous": "passed",
+      "status": "failed"
+    },
+    "excerpt": "ee671e39fdc412794cc9fe57f6aefd8542a8384c9f7aafb747f0b69621403f19",
+    "extra_bytes": 1669,
+    "model": "gpt-6-luna",
+    "prep": 0.204,
+    "project": "schedule",
+    "prompt": "828957522d97aa68fe041f4ceba953a2a5dbc2eae0990634393069b443da14f1",
+    "response": {
+      "decision": "repair",
+      "edits": [
+        {
+          "after": "        if tag is None:\n            return list(self.jobs)\n        return [job for job in self.jobs if tag in job.tags]",
+          "before": "        if not tag:\n            return self.jobs\n        return [job for job in self.jobs if tag in job.tags]",
+          "path": "schedule/__init__.py"
+        }
+      ],
+      "reason": "Use None as the omitted-filter sentinel and return a list snapshot for both filtered and unfiltered calls."
+    },
+    "response_hash": "10a6d32644fa0a2d902688ff72fa8d067b3cab2ce94397a02cf295bfe728c052",
+    "seconds": 4.111,
+    "seq": 7,
+    "snapshot": "7ab3902f185930a769ef1f3b4550e0c6bbb37ed452c8c28edd3ac1969beb3b4d",
+    "timeout": false,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 7168,
+      "input_tokens": 9095,
+      "output_tokens": 111,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "arm": "feedback",
+    "commands": 0,
+    "completed": true,
+    "evidence": {
+      "failure": {
+        "actual": "3",
+        "assertion": "assert len(scheduler.get_jobs(0)) == 1",
+        "expected": "1",
+        "line": 7
+      },
+      "id": "tests/test_review.py::test_zero_tag",
+      "previous": "passed",
+      "status": "failed"
+    },
+    "excerpt": "ee671e39fdc412794cc9fe57f6aefd8542a8384c9f7aafb747f0b69621403f19",
+    "extra_bytes": 0,
+    "model": "gpt-6-luna",
+    "prep": 0.0,
+    "project": "schedule",
+    "prompt": "9b77ca2a5abde2fb2aff641cd3c4bca4025942e5bc3d617af6da7c92dc04fcf5",
+    "response": {
+      "decision": "repair",
+      "edits": [
+        {
+          "after": "        if tag is None:\n            return list(self.jobs)\n        return [job for job in self.jobs if tag in job.tags]",
+          "before": "        if not tag:\n            return self.jobs\n        return [job for job in self.jobs if tag in job.tags]",
+          "path": "schedule/__init__.py"
+        }
+      ],
+      "reason": "Falsy hashable tags must be treated as filters; use None alone to request all jobs and return a list snapshot in both cases."
+    },
+    "response_hash": "0ddf65018ac03d3262bf5212d8ee58c9e9e6325de2afae2788e140dd1486c96b",
+    "seconds": 4.309,
+    "seq": 8,
+    "snapshot": "7ab3902f185930a769ef1f3b4550e0c6bbb37ed452c8c28edd3ac1969beb3b4d",
+    "timeout": false,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 0,
+      "input_tokens": 8688,
+      "output_tokens": 117,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "arm": "feedback",
+    "commands": 0,
+    "completed": true,
+    "evidence": {
+      "failure": {
+        "actual": "'1.23'",
+        "assertion": "assert _encode_decimal(Decimal('1.2300'), str) == '1.2300'",
+        "expected": "'1.2300'",
+        "line": 6
+      },
+      "id": "tests/test_review.py::test_fractional_zeros",
+      "previous": "passed",
+      "status": "failed"
+    },
+    "excerpt": "bd82689ca0d2ff54a8f8881915e27f036de83839bacc32210dbc2e9f58628188",
+    "extra_bytes": 0,
+    "model": "gpt-6-luna",
+    "prep": 0.0,
+    "project": "simplejson",
+    "prompt": "0ec18ce36cb9abcd200acc1407597ce21c51369d0699058b8fde956dff1ec1a0",
+    "response": {
+      "decision": "repair",
+      "edits": [
+        {
+          "after": "    s = str(d)",
+          "before": "    s = str(d.normalize()) if d.is_finite() else str(d)",
+          "path": "simplejson/encoder.py"
+        }
+      ],
+      "reason": "Normalizing finite Decimals removes trailing zeros; stringify them directly to preserve their original representation and precision."
+    },
+    "response_hash": "ccdceeb7a4d4c3f9accfd0c80326b6b6fdfc743ef0840a49bc32e0fa8ec201ee",
+    "seconds": 3.471,
+    "seq": 9,
+    "snapshot": "9222ce4d7a1756c6969bcbecef2b4d5d4154bbd7fd984cf2bd8d579ecead4961",
+    "timeout": false,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 7168,
+      "input_tokens": 8950,
+      "output_tokens": 79,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "arm": "air",
+    "commands": 0,
+    "completed": true,
+    "evidence": {
+      "failure": {
+        "actual": "'1.23'",
+        "assertion": "assert _encode_decimal(Decimal('1.2300'), str) == '1.2300'",
+        "expected": "'1.2300'",
+        "line": 6
+      },
+      "id": "tests/test_review.py::test_fractional_zeros",
+      "previous": "passed",
+      "status": "failed"
+    },
+    "excerpt": "bd82689ca0d2ff54a8f8881915e27f036de83839bacc32210dbc2e9f58628188",
+    "extra_bytes": 2296,
+    "model": "gpt-6-luna",
+    "prep": 0.324,
+    "project": "simplejson",
+    "prompt": "b0eefa6794a06676e54dd49c6f6b0aa7eab720f19a64ebd6faffa1b90f48c561",
+    "response": {
+      "decision": "repair",
+      "edits": [
+        {
+          "after": "    s = str(d)",
+          "before": "    s = str(d.normalize()) if d.is_finite() else str(d)",
+          "path": "simplejson/encoder.py"
+        }
+      ],
+      "reason": "Normalization removes significant trailing zeros. Stringify finite Decimals directly to preserve their representation; keep non-finite values on the caller's float-policy path."
+    },
+    "response_hash": "e62869d9e59ca7a40dc2f33a52223c06aba82fbcb4cd6ffba0450a81ea67ee9b",
+    "seconds": 3.536,
+    "seq": 10,
+    "snapshot": "9222ce4d7a1756c6969bcbecef2b4d5d4154bbd7fd984cf2bd8d579ecead4961",
+    "timeout": false,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 7168,
+      "input_tokens": 9586,
+      "output_tokens": 89,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "arm": "air",
+    "commands": 0,
+    "completed": true,
+    "evidence": {
+      "id": "tests/test_review.py::test_fractional_zeros",
+      "previous": "passed",
+      "status": "passed"
+    },
+    "excerpt": "56e1f36a363e48afecafc0b656052cc78acbd948f3f896cd9d2442a4ae29cfa9",
+    "extra_bytes": 4720,
+    "model": "gpt-6-luna",
+    "prep": 0.297,
+    "project": "simplejson",
+    "prompt": "ff00384d1c66fb0e5860c36dd9e06d5b5e6c6964bec93eff9b367bfdb99bdbd5",
+    "response": {
+      "decision": "accept",
+      "edits": [],
+      "reason": "The public check passed, and the Decimal encoder preserves finite Decimal text while routing non-finite values through the caller's float policy."
+    },
+    "response_hash": "66bbd1ff3c397e1045fb9654bf22017bc794b58479f6eca2f200b9c49afc73d5",
+    "seconds": 2.819,
+    "seq": 11,
+    "snapshot": "5b150c348fc4e5b31a8b02df513dbd2bc5fb366472b591c2deb77f846ea7e168",
+    "timeout": false,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 0,
+      "input_tokens": 10081,
+      "output_tokens": 47,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "arm": "feedback",
+    "commands": 0,
+    "completed": true,
+    "evidence": {
+      "id": "tests/test_review.py::test_fractional_zeros",
+      "previous": "passed",
+      "status": "passed"
+    },
+    "excerpt": "56e1f36a363e48afecafc0b656052cc78acbd948f3f896cd9d2442a4ae29cfa9",
+    "extra_bytes": 0,
+    "model": "gpt-6-luna",
+    "prep": 0.0,
+    "project": "simplejson",
+    "prompt": "9fb659795d1879e2fcfb8d7720d77062af513ae3523c096c9177e0fe9b167379",
+    "response": {
+      "decision": "repair",
+      "edits": [
+        {
+          "after": "    c0 = s[:1]\n    c = s[1:2] if c0 in ('-', '+') else c0\n",
+          "before": "    c0 = s[:1]\n    c = s[1:2] if c0 == '-' else c0\n",
+          "path": "simplejson/encoder.py"
+        }
+      ],
+      "reason": "The current finite check misses Decimal values with a leading plus sign in their string representation. Strip an optional sign before checking the first significant character, while preserving the original string for finite values."
+    },
+    "response_hash": "9d23b12047b8e8a85f941f851b9560d5bd4ac6b5593927c5a15cffa834a7046b",
+    "seconds": 4.659,
+    "seq": 12,
+    "snapshot": "5b150c348fc4e5b31a8b02df513dbd2bc5fb366472b591c2deb77f846ea7e168",
+    "timeout": false,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 0,
+      "input_tokens": 8896,
+      "output_tokens": 130,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "arm": "feedback",
+    "commands": 0,
+    "completed": true,
+    "evidence": {
+      "id": "tests/test_review.py::test_zero_tag",
+      "previous": "passed",
+      "status": "passed"
+    },
+    "excerpt": "159635e4ccb4c7fb78a11ecc6320282c901841e29b3991a3f1fc55b01001120a",
+    "extra_bytes": 0,
+    "model": "gpt-6-luna",
+    "prep": 0.0,
+    "project": "schedule",
+    "prompt": "882c4f7776def062fc1c14e8d109af81635628d4ad79e2e25373fc9f367fb0e2",
+    "response": {
+      "decision": "repair",
+      "edits": [],
+      "reason": "The public check confirms the zero tag case passes, but tag membership can still fail for other hashable falsy tags if job.tags is a set? It should work as written. However existing implementation already handles every hashable tag and returns ordered list snapshots, with None as no-filter."
+    },
+    "response_hash": "b3358af3d57dbdc901e240626d3f5106a19d968b939cf15f979186a2936fb78a",
+    "seconds": 3.609,
+    "seq": 13,
+    "snapshot": "2b761a37e3279d36848ac507e68c842445bddaeb0e98f6ab9046664be8df6233",
+    "timeout": false,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 7168,
+      "input_tokens": 8655,
+      "output_tokens": 78,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "arm": "air",
+    "commands": 0,
+    "completed": true,
+    "evidence": {
+      "id": "tests/test_review.py::test_zero_tag",
+      "previous": "passed",
+      "status": "passed"
+    },
+    "excerpt": "159635e4ccb4c7fb78a11ecc6320282c901841e29b3991a3f1fc55b01001120a",
+    "extra_bytes": 4720,
+    "model": "gpt-6-luna",
+    "prep": 0.201,
+    "project": "schedule",
+    "prompt": "cd9b834a2c8cb435b938b2c19c12c51178f0fcc83eccda142472545efdf094cf",
+    "response": {
+      "decision": "accept",
+      "edits": [],
+      "reason": "The public check for the falsy tag 0 passed, and get_jobs returns ordered list snapshots for filtered and unfiltered calls."
+    },
+    "response_hash": "a7e5fd177d0d4dbc35180bee0c23d56050a6bb4a176738aa4dbfe3281b005ad3",
+    "seconds": 2.87,
+    "seq": 14,
+    "snapshot": "2b761a37e3279d36848ac507e68c842445bddaeb0e98f6ab9046664be8df6233",
+    "timeout": false,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 7168,
+      "input_tokens": 9773,
+      "output_tokens": 47,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "arm": "air",
+    "commands": 0,
+    "completed": true,
+    "evidence": {
+      "id": "tests/test_review.py::test_last_digits",
+      "previous": "passed",
+      "status": "passed"
+    },
+    "excerpt": "f7cb0c31a8ae986df439fe9f17fa1b1d9c98d64022a7bad9ed164fec03bd00c1",
+    "extra_bytes": 4720,
+    "model": "gpt-6-luna",
+    "prep": 0.273,
+    "project": "python-semver",
+    "prompt": "fc89d5408299dd3c52dc38c007941713f6fc45d284b88879499875f29729c750",
+    "response": {
+      "decision": "accept",
+      "edits": [],
+      "reason": "The current implementation increments the final digit run, preserves its width and surrounding text, and leaves strings without digits unchanged. The public check passed."
+    },
+    "response_hash": "28817df68f9eac0c48e5adfff4351c53ce67e274f7fadb7303774d0dda7eec8b",
+    "seconds": 2.972,
+    "seq": 15,
+    "snapshot": "96e933afe1809d3a7a6f6fccb956c3084070cf64516ed4d05caf1a62bdff55e9",
+    "timeout": false,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 7168,
+      "input_tokens": 9886,
+      "output_tokens": 49,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "arm": "feedback",
+    "commands": 0,
+    "completed": true,
+    "evidence": {
+      "id": "tests/test_review.py::test_last_digits",
+      "previous": "passed",
+      "status": "passed"
+    },
+    "excerpt": "91983160ce3e4bfd577c8bcb524059e8d87f90c8435b6d35f763b1a4ff02e125",
+    "extra_bytes": 0,
+    "model": "gpt-6-luna",
+    "prep": 0.0,
+    "project": "python-semver",
+    "prompt": "6dafdadfc925db9e4a52ccec84932418c70989074503c30e85a2d22fbcffb02a",
+    "response": {
+      "decision": "accept",
+      "edits": [],
+      "reason": "The public check passed, and the current implementation already increments only the last digit run while preserving its minimum width and surrounding text."
+    },
+    "response_hash": "5b67750fcf77e7a61925dfbbf9743e66e3f7cbc5210a128b70336d6e610fa39a",
+    "seconds": 3.104,
+    "seq": 16,
+    "snapshot": "882a9e3f5a5c89cd6bb015876bd98d2efcbe5c6a6cc7c07579eec04eba158133",
+    "timeout": false,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 0,
+      "input_tokens": 8714,
+      "output_tokens": 46,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "arm": "feedback",
+    "commands": 0,
+    "completed": true,
+    "evidence": {
+      "id": "tests/test_review.py::test_signed_promotion",
+      "previous": "passed",
+      "status": "passed"
+    },
+    "excerpt": "436948947a8147772f263800ca0bd3e0c1fa5d2be831ff2b4a6c0afd9403df28",
+    "extra_bytes": 0,
+    "model": "gpt-6-luna",
+    "prep": 0.0,
+    "project": "humanize",
+    "prompt": "19ea7885792368813aac6b859ae0da132a331f076ef9fa8051efaf8c414002ee",
+    "response": {
+      "decision": "repair",
+      "edits": [
+        {
+          "after": "    # Select the suffix using the value after the caller's formatting precision\n    # has been applied. Recompute at each exponent so promotion preserves the\n    # requested precision and works with numeric format specifiers such as %g.\n    while exp < len(suffix):\n        mantissa = bytes_ / (base**exp)\n        if abs(float(format % mantissa)) < base:\n            break\n        exp += 1\n",
+          "before": "    # The suffix is chosen from the unrounded byte count, but `format` rounds the\n    # mantissa afterward; rounding can push it up to `base` (e.g. 999999 is\n    # 999.999 kB, which formats to \"1000.0 kB\"). When that happens and a larger\n    # suffix is available, step up one suffix so the result reads \"1.0 MB\".\n    if exp < len(suffix):\n        mantissa = bytes_ / (base**exp)\n        formatted_mantissa = format % mantissa\n        try:\n            rounded_mantissa = float(formatted_mantissa)\n        except ValueError:\n            rounded_mantissa = mantissa\n        if abs(rounded_mantissa) >= base:\n            exp += 1\n",
+          "path": "src/humanize/filesize.py"
+        }
+      ],
+      "reason": "Promotion currently assumes the formatter output can be parsed as a float. That misses valid custom precision formats such as integer or scientific notation, so promotion should compare the rounded value using the caller\u2019s format without parsing its rendered text. Use the formatted mantissa\u2019s numeric rounding behavior derived from the format precision instead."
+    },
+    "response_hash": "8fb784052e30997378308289998393419247f5657daa7d8dda38f121f2d19ada",
+    "seconds": 9.228,
+    "seq": 17,
+    "snapshot": "c04017bdcb2a8cb969385b940ef7adf301469f5ac78a1899c9e743812502da2b",
+    "timeout": false,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 7168,
+      "input_tokens": 9307,
+      "output_tokens": 371,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "arm": "air",
+    "commands": 0,
+    "completed": true,
+    "evidence": {
+      "id": "tests/test_review.py::test_signed_promotion",
+      "previous": "passed",
+      "status": "passed"
+    },
+    "excerpt": "65aabb39928e06f156defd0441772b9fd1701394eacdec75293f30f806b157fa",
+    "extra_bytes": 4720,
+    "model": "gpt-6-luna",
+    "prep": 0.278,
+    "project": "humanize",
+    "prompt": "c491da6cf10a7add81ed86298fd5e4c4cad5585b7e8f4e9f01841e6174f5a28d",
+    "response": {
+      "decision": "repair",
+      "edits": [
+        {
+          "after": "    # Promote when rounding at the caller's precision would reach the next unit.\n    if exp < len(suffix):\n        mantissa = abs_bytes / (base**exp)\n        formatted_mantissa = float(format % mantissa)\n        if formatted_mantissa >= base - 0.5 * 10 ** (-int(format.rsplit(\".\", 1)[-1].rstrip(\"f\"))):\n            exp += 1",
+          "before": "    # Promote the suffix when formatting the mantissa would round it up to the\n    # base. Use the caller's format so promotion honors its precision.\n    if exp < len(suffix) and abs(float(format % (abs_bytes / (base**exp)))) >= base:\n        exp += 1",
+          "path": "src/humanize/filesize.py"
+        }
+      ],
+      "reason": "The current promotion check is wrong for signed values: it formats the absolute mantissa and promotes at the base, so -999999 with %.1f remains -1000.0 kB. Promote when the formatted absolute mantissa reaches the base minus half a unit at the caller's displayed precision."
+    },
+    "response_hash": "2c2ff7a6b6aca58472944841bee243923c80e243ba904fc950eb1ee3c1eebb2d",
+    "seconds": 6.847,
+    "seq": 18,
+    "snapshot": "230dd86a240acd6a5f0f78b74ef0fb2773fcdc21fc8c5c1d387ece7d262a6594",
+    "timeout": false,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 0,
+      "input_tokens": 10469,
+      "output_tokens": 259,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "arm": "air",
+    "commands": 0,
+    "completed": true,
+    "evidence": {
+      "id": "tests/test_review.py::test_partial_tail",
+      "previous": "passed",
+      "status": "passed"
+    },
+    "excerpt": "ea8614055d96e4b471d1b8c4a8a2aeab3c998e8cc9bcb4224f7a5b9641602957",
+    "extra_bytes": 4943,
+    "model": "gpt-6-luna",
+    "prep": 0.486,
+    "project": "more-itertools",
+    "prompt": "38cd490d9267f4a7296b3efee350ebf21818b6189057e2889e3b841ac569341f",
+    "response": {
+      "decision": "repair",
+      "edits": [
+        {
+          "after": "    if n is not None and n <= 0:\n        raise ValueError('n must be at least 1')",
+          "before": "    if n is not None and n < 0:\n        raise ValueError('n must be at least 0')",
+          "path": "more_itertools/more.py"
+        }
+      ],
+      "reason": "Make chunk iteration reject n=0 to avoid an infinite stream of empty chunks; strict mode already rejects incomplete tails."
+    },
+    "response_hash": "674eb43abc1abb22f491df3408f510f7408b2de233bb679c1d62ba47512e2063",
+    "seconds": 4.292,
+    "seq": 19,
+    "snapshot": "3543dd6a6f7e0b9e7140d66ef1bbc7bb03848b642f634796ec8ebf30116afd0c",
+    "timeout": false,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 7168,
+      "input_tokens": 10186,
+      "output_tokens": 112,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "arm": "feedback",
+    "commands": 0,
+    "completed": true,
+    "evidence": {
+      "id": "tests/test_review.py::test_partial_tail",
+      "previous": "passed",
+      "status": "passed"
+    },
+    "excerpt": "b23b8f68a622bdac1905fead6f6150003540ded297fc0921629978dc7efaefb9",
+    "extra_bytes": 0,
+    "model": "gpt-6-luna",
+    "prep": 0.0,
+    "project": "more-itertools",
+    "prompt": "faf0f4ef5b954555b9ff2b828b269744fb2d0617cf5421650285b54de16785c3",
+    "response": {
+      "decision": "repair",
+      "edits": [
+        {
+          "after": "        def ret():\n            chunk = next(iterator, None)\n            while chunk is not None:\n                following = next(iterator, None)\n                if len(chunk) != n:\n                    raise ValueError('iterable is not divisible by n.')\n                if following is None:\n                    yield chunk\n                    return\n                yield chunk\n                chunk = following\n",
+          "before": "        def ret():\n            for chunk in iterator:\n                if len(chunk) != n:\n                    raise ValueError('iterable is not divisible by n.')\n                yield chunk\n",
+          "path": "more_itertools/more.py"
+        }
+      ],
+      "reason": "Strict mode currently consumes and yields full chunks before discovering an incomplete tail. Buffer the first chunk and check whether it is final before yielding it, preserving lazy chunk production and default partial tails."
+    },
+    "response_hash": "985b889c84c641656961fe2b7da5234c60414c6a77351e47c0fede0e043e8f78",
+    "seconds": 5.814,
+    "seq": 20,
+    "snapshot": "58b6bcae9a362cc745921fb3b1539cae23dd5c11511d87f33d8e4edffb12728e",
+    "timeout": false,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 7168,
+      "input_tokens": 8938,
+      "output_tokens": 194,
+      "reasoning_output_tokens": 0
+    }
+  }
+]

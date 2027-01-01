@@ -1,0 +1,68 @@
+{
+  "current_vs": {
+    "feedback": {
+      "losses": 0,
+      "ties": 4,
+      "two_sided_sign_p": 1,
+      "wins": 1
+    },
+    "previous": {
+      "losses": 0,
+      "ties": 4,
+      "two_sided_sign_p": 1,
+      "wins": 1
+    },
+    "unaided": {
+      "losses": 0,
+      "ties": 4,
+      "two_sided_sign_p": 1,
+      "wins": 1
+    }
+  },
+  "groups": {
+    "current": {
+      "applied": 1,
+      "guidance_characters": 1770,
+      "regressing_patches": 0,
+      "regressions": 0,
+      "seconds": 22.98,
+      "solved": 1,
+      "total_tokens": 73530,
+      "unresolved": 4,
+      "visible_pass": 1
+    },
+    "feedback": {
+      "applied": 0,
+      "guidance_characters": 1158,
+      "regressing_patches": 0,
+      "regressions": 0,
+      "seconds": 14.884,
+      "solved": 0,
+      "total_tokens": 43271,
+      "unresolved": 5,
+      "visible_pass": 0
+    },
+    "previous": {
+      "applied": 0,
+      "guidance_characters": 3386,
+      "regressing_patches": 0,
+      "regressions": 0,
+      "seconds": 15.603,
+      "solved": 0,
+      "total_tokens": 43978,
+      "unresolved": 5,
+      "visible_pass": 0
+    },
+    "unaided": {
+      "applied": 0,
+      "guidance_characters": 0,
+      "regressing_patches": 0,
+      "regressions": 0,
+      "seconds": 15.364,
+      "solved": 0,
+      "total_tokens": 42870,
+      "unresolved": 5,
+      "visible_pass": 0
+    }
+  }
+}
