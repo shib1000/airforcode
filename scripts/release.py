@@ -13,8 +13,6 @@ VERSION = r"0\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
 FIELDS = {
     "Cargo.toml": 'version = "{}"',
     "Cargo.lock": 'name = "airforcode"\nversion = "{}"',
-    "pyproject.toml": 'version = "{}"',
-    "readiness/__init__.py": '__version__ = "{}"',
     "README.md": "AIR for Code **{}**",
     "docs/scoring.md": "AIR for Code {} generates",
     "scripts/detect_air.sh": "version='{}'",

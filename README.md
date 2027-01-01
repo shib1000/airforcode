@@ -197,15 +197,16 @@ A completed scan returns **0**. Gate violations return **1**. Input errors, inco
 
 ## Verify or extend
 
-The [CI workflow](.github/workflows/checks.yml) runs on pushes, pull requests and manual runs. It tests and builds the Rust CLI on Linux, macOS and Windows. Linux also checks formatting, Clippy, the scoring policy, Python parity, the example tests and the ten saved baselines.
+The [CI workflow](.github/workflows/checks.yml) runs on pushes, pull requests and manual runs. It builds and tests the Rust CLI on Linux, macOS and Windows, comparing both example scans with their saved reports. Linux also checks formatting, Clippy, the scoring policy, release tools, example tests and the ten saved baselines.
 
 Open the [Actions run](https://github.com/shib1000/airforcode/actions/workflows/checks.yml) to see all three scores. Download `airforcode-readiness` within seven days for the HTML and JSON reports.
 
 For pull requests, CI scans the base commit and proposed merge with the same binary, excluding `examples` and `tmp`. The check fails on a lower file score, a higher review priority or a new high-priority file. Changes to AI and human readiness appear in the summary and do not trigger the regression check.
 
 ```sh
-make test       # Rust integration tests
+make test       # Rust unit and integration tests
 make lint       # formatting, Clippy and policy sync
+make tooling-test  # CI and release tools and Python example tests
 make demo       # rebuild both example reports
 make self       # assess the current project without a baseline
 make bundle     # build dist/airforcode
@@ -214,7 +215,7 @@ make verify-baselines  # rescan the ten pinned archives
 
 The [order tracker guide](examples/order-tracker/README.md) includes separate commands for its JS, TS and Go tests. To refresh the example Go profile, run `go -C examples/order-tracker/api test -coverprofile="$PWD/reports/order-tracker-go.coverprofile" ./...` before `make demo`.
 
-The Python reference API checks the Rust scanner’s results for Python, JavaScript, TypeScript and Go. To run it in a fresh environment, use `python3 -m venv .venv`, `.venv/bin/python -m pip install -r requirements.txt`, then `make reference-test`. See [architecture and trade-offs](docs/architecture.md) for the native implementation and parser differences.
+Rust handles all five languages, including Python. The former Python package and `python -m readiness` command have been removed. Use `./airforcode PATH --json -` for structured output. The [CI and release tools](docs/architecture.md#verification) and Python example tests use the Python 3.9+ standard library.
 
 ## Releases
 

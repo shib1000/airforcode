@@ -175,9 +175,9 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
-  reference:
+  tooling:
     needs: secrets-check
-    name: Lint, Python parity and baselines
+    name: Lint, tooling and baselines
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -187,7 +187,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - name: Apply the candidate version to both implementations
+      - name: Apply the candidate version before testing
         if: inputs.release_version
         env:
           VERSION: ${{ inputs.release_version }}
@@ -198,10 +198,8 @@ jobs:
           make lint
       - name: Verify the ten committed baseline reports offline
         run: python3 -B scripts/baselines.py --check-index
-      - name: Test Python and compare the scanner with the reference
-        run: |
-          python3 -m pip install -r requirements.txt
-          make reference-test
+      - name: Test CI and release tools and Python examples
+        run: make tooling-test
 
   examples:
     needs: secrets-check

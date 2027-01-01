@@ -10,10 +10,11 @@ Use stable Rust 1.90 or later, a C compiler and Make. From the repository root, 
 make setup
 make test
 make lint
+make tooling-test
 ./airforcode . --exclude examples --exclude tmp
 ```
 
-Run `scripts/cargo fmt` to apply Rust formatting. For changes to the reference scanner or shared behavior, create a Python virtual environment with `python3 -m venv .venv`, install the dependencies with `.venv/bin/python -m pip install -r requirements.txt` and run `make reference-test`. This compares both engines on the example projects.
+Run `scripts/cargo fmt` to apply Rust formatting. The Rust tests compare both example scans with their saved JSON reports. Review any differences before updating the reports. The policy check, CI and release tooling and Python example tests use Python 3.9+ with the standard library.
 
 ## Keep changes reviewable
 

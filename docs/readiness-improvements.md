@@ -50,7 +50,7 @@ Multiply the change in a dimension by its [weight](scoring.md#project-readiness)
 
 The examples still have all 15 original structural findings and three review warnings. Removing examples actually lowered the original structure score because most of the example files were small. An exclusion changes the question being measured. Only the changes within each row describe an improvement.
 
-The [self-report](../reports/self.html) covers the scanner and its tooling. All 34 scored files have a candidate test link and none trigger a structural deduction. Ten remain **Guided** because of potential external effects such as file access and subprocess calls. A score of 100 means these particular checks reached their maximum. Review and runtime tests still matter.
+At `75df0f8`, all 34 scored files in the self-scan had a candidate test link and none triggered a structural deduction. Ten remained **Guided** because of potential external effects such as file access and subprocess calls. The [current self-report](../reports/self.html) covers the Rust scanner, viewer and CI tooling after removal of the Python scanner. A score of 100 means these particular checks reached their maximum. Review and runtime tests still matter.
 
 ## Reproduce the comparison
 

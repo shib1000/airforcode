@@ -2,6 +2,8 @@
 
 The scanner measures structural obstacles to refactoring Python, JavaScript, TypeScript, Go and Rust and assigns a review priority. Use the file list to decide where to start. An average can hide one very difficult module.
 
+Rust applies the [embedded scoring policy](../src/rubric.json) for every language. CI checks it against the [policy definitions](../readiness/rules.py). Removing the Python scanner left all weights and thresholds unchanged.
+
 ## How the three scores relate
 
 The **Code Structure Score** (`summary.score`) averages individual file scores. It measures structural obstacles such as deeply nested branches, duplicates and circular dependencies. Documentation, tests and setup files have no effect on this average.

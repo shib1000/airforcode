@@ -39,6 +39,21 @@ fn file<'a>(report: &'a Value, name: &str) -> &'a Value {
         .unwrap()
 }
 
+fn assert_saved_example(report: &Value, name: &str) {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("reports")
+        .join(format!("{name}.json"));
+    let mut expected: Value = serde_json::from_slice(&fs::read(path).unwrap()).unwrap();
+    assert_eq!(
+        report["engine"],
+        concat!("rust/", env!("CARGO_PKG_VERSION"))
+    );
+    // Captures can predate the current release. Check every other field for drift.
+    expected["engine"] = report["engine"].clone();
+    expected["created"] = report["created"].clone();
+    assert_eq!(report, &expected, "saved report for {name}");
+}
+
 #[test]
 fn native_prompt_and_optional_install_preserve_json_and_gate_status() {
     use std::{io::Write, process::Stdio};
@@ -116,10 +131,11 @@ fn mixed_fixture_and_go_statement_evidence() {
     assert_eq!(worker["priority"], "Guided");
     assert_eq!(worker["checks"].as_array().unwrap().len(), 2);
     assert!(report["issues"].as_array().unwrap().is_empty());
+    assert_saved_example(&report, "order-tracker");
 }
 
 #[test]
-fn python_reference_score_and_priority() {
+fn parcel_service_score_and_priority() {
     let report = scan(
         Path::new(env!("CARGO_MANIFEST_DIR")),
         &["examples/parcel-service"],
@@ -130,6 +146,42 @@ fn python_reference_score_and_priority() {
     let routing = file(&report, "parcel/routing.py");
     assert_eq!(routing["score"], 56);
     assert_eq!(routing["findings"].as_array().unwrap().len(), 5);
+    assert_saved_example(&report, "parcel-service");
+}
+
+#[test]
+fn python_length_thresholds_and_score_floor() {
+    let root = TempDir::new().unwrap();
+    let root = root.path();
+    for (lines, score) in [(59, 100), (60, 92), (99, 92), (100, 84)] {
+        let code = format!("def many():\n{}", "    step()\n".repeat(lines - 1));
+        put(root, "many.py", &code);
+        let report = scan(root, &[], 0);
+        assert_eq!(file(&report, "many.py")["score"], score, "{lines} lines");
+    }
+    let many = (0..10)
+        .map(|n| format!("def f{n}(a,b,c,d,e,f,g,h,i): return {n}\n"))
+        .collect::<String>();
+    put(root, "many.py", &many);
+    let report = scan(root, &[], 0);
+    assert_eq!(file(&report, "many.py")["score"], 0);
+}
+
+#[test]
+fn language_filters_keep_test_evidence_separate() {
+    let root = TempDir::new().unwrap();
+    let root = root.path();
+    put(root, "foo.py", "answer = 42");
+    put(root, "foo.js", "const answer = 42");
+    put(root, "foo.spec.js", "test('works', () => {})");
+    put(root, "foo.rs", "pub const ANSWER: usize = 42;");
+    let report = scan(root, &[], 0);
+    assert_eq!(file(&report, "foo.js")["tests"], json!(["foo.spec.js"]));
+    assert_eq!(file(&report, "foo.py")["tests"], json!([]));
+    let report = scan(root, &["--language", "python", "--language", "rust"], 0);
+    assert_eq!(report["summary"]["files"], 2);
+    assert_eq!(report["languages"]["Python"]["files"], 1);
+    assert_eq!(report["languages"]["Rust"]["files"], 1);
 }
 
 #[test]

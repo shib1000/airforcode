@@ -1,12 +1,10 @@
-"""All local scoring choices live here. These are not calibrated probabilities."""
+"""Policy data for the CI rubric export. The Rust scanner applies these rules."""
 
 from dataclasses import asdict, dataclass
 
-SCHEMA = 1
 HIGH_BELOW = 70
 ROUTINE_FROM = 90
 COVERAGE_MIN = 80
-PRIORITIES = ("High", "Guided", "Routine")
 
 
 @dataclass(frozen=True)
@@ -65,70 +63,12 @@ LANGUAGE_LIMITS = {
 }
 
 
-def language_limits():
-    return {lang: {key: list(pair) for key, pair in limits.items()}
-            for lang, limits in LANGUAGE_LIMITS.items()}
-
-
-def rubric():
-    return {
-        "rules": {name: asdict(rule) for name, rule in RULES.items()},
-        "highBelow": HIGH_BELOW,
-        "routineFrom": ROUTINE_FROM,
-        "coverageMin": COVERAGE_MIN,
-    }
-
-
-def record(file, rule, measurement, scope, peer=None):
-    """Use the same (value, line) pair for peak measurements and point findings."""
-    value, line = measurement
-    definition = RULES[rule]
-    limits = LANGUAGE_LIMITS.get(file.get("language"), {})
-    threshold, severe = limits.get(rule, (definition.threshold, definition.severe))
-    if value < threshold:
-        return
-    points = definition.severe_points if value >= severe else definition.points
-    finding = dict(rule=rule, value=value, line=line, scope=scope, points=points,
-                   peer=peer, threshold=threshold)
-    if rule == "parameters" and file.get("language") in LANGUAGE_LIMITS:
-        finding["action"] = ("Check call sites and zero values before grouping inputs into a struct."
-                             if file["language"] == "Go" else
-                             "Check all callers and default values before grouping inputs into an options object.")
-    file["findings"].append(finding)
-
-
-def test_signal(file):
-    coverage = file["coverage"]
-    if coverage is None:
-        return bool(file["tests"])
-    return bool(coverage["total"] and
-                coverage["covered"] * 100 >= COVERAGE_MIN * coverage["total"])
-
-
-def assess(file):
-    file["findings"].sort(key=lambda item: (-item["points"], item["line"], item["rule"]))
-    file["score"] = max(0, 100 - sum(item["points"] for item in file["findings"]))
-    file["reasons"] = review_reasons(file)
-    file["priority"] = "High" if file["score"] < HIGH_BELOW else "Guided" if file["reasons"] else "Routine"
-
-
-def review_reasons(file):
-    reasons = []
-    if file["score"] < ROUTINE_FROM:
-        reasons.append("Structural score below %d" % ROUTINE_FROM)
-    if not test_signal(file):
-        if file["coverage"] is not None:
-            reasons.append("Low or missing statement coverage")
-        elif file.get("indirectTests"):
-            reasons.append("Only indirect test candidates found")
-        else:
-            reasons.append("No linked test found")
-    if file["effects"]:
-        reasons.append("Possible external effects")
-    reasons.extend(dict.fromkeys(note["title"] for note in file.get("checks", [])))
-    if any(item["rule"] == "cycle" for item in file["findings"]):
-        reasons.append("Import cycle")
-    return reasons
+RUBRIC = {
+    "rules": {name: asdict(rule) for name, rule in RULES.items()},
+    "highBelow": HIGH_BELOW,
+    "routineFrom": ROUTINE_FROM,
+    "coverageMin": COVERAGE_MIN,
+}
 
 
 # Keep display text separate from the rules used to match structural baselines.
@@ -187,7 +127,7 @@ READINESS = {
             "action": "Provide a dependency manifest, lockfile or checksums, repeatable tasks and a CI configuration.",
         },
     },
-    # Shared Rust and Python regex subset. These are text hints only.
+    # Rust regular expressions for text hints only.
     "patterns": {
         "install": r"\b(install(ation|ing)?|set[ -]?up|prerequisites?|getting started|quick[ -]?start|pip install|npm ci|cargo build|go get)\b",
         "usage": r"\b(usage|examples?|how to use|tutorial|quick[ -]?start|running the|try it)\b",
