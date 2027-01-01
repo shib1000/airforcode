@@ -10,7 +10,7 @@ The **Code Structure Score** (`summary.score`) averages individual file scores. 
 
 ## Project readiness
 
-AIR for Code 0.1.0 generates a pair of experimental readiness scores for a complete directory scan. Each uses six dimensions. The weights reflect design choices that have yet to be calibrated against real tasks. They describe observable project features. They cannot predict how well a person or agent will perform.
+AIR for Code 0.2.0 generates a pair of experimental readiness scores for a complete directory scan. Each uses six dimensions. The weights reflect design choices that have yet to be calibrated against real tasks. They describe observable project features. They cannot predict how well a person or agent will perform.
 
 ![Both scores give 25% to code structure, 20% to testability and 10% to setup. AI gives more weight to context, humans to documentation, and each has a separate 15% guidance dimension.](images/score-weights.svg)
 
