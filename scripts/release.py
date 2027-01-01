@@ -17,6 +17,8 @@ FIELDS = {
     "readiness/__init__.py": '__version__ = "{}"',
     "README.md": "AIR for Code **{}**",
     "docs/scoring.md": "AIR for Code {} generates",
+    "scripts/detect_air.sh": "version='{}'",
+    "scripts/detect_air.ps1": "$Version = '{}'",
 }
 TARGETS = {
     "aarch64-apple-darwin": "macos-arm64",

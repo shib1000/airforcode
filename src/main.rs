@@ -1,6 +1,7 @@
 mod coverage;
 mod discovery;
 mod graph;
+mod install;
 mod links;
 mod model;
 mod observations;
@@ -38,6 +39,12 @@ enum Gate {
 struct Cli {
     #[arg(default_value = ".")]
     target: PathBuf,
+    /// Ask for a local project path on standard input
+    #[arg(long, conflicts_with = "target")]
+    prompt: bool,
+    /// Keep a copy of this executable in DIR without replacing another command
+    #[arg(long, value_name = "DIR")]
+    install_dir: Option<PathBuf>,
     /// Override the project label in reports
     #[arg(long, value_name = "NAME")]
     project_name: Option<String>,
@@ -150,11 +157,18 @@ fn output(report: &Value, html_path: Option<&Path>, json_path: Option<&Path>) ->
     Ok(())
 }
 
-fn run(cli: Cli) -> Result<u8> {
+fn run(mut cli: Cli) -> Result<u8> {
     ensure!(
         !matches!(cli.fail_on, Some(Gate::Regression)) || cli.baseline.is_some(),
         "--fail-on regression requires --baseline"
     );
+    if cli.prompt {
+        eprint!("Project path: ");
+        let mut project = String::new();
+        std::io::stdin().read_line(&mut project)?;
+        ensure!(!project.trim().is_empty(), "Provide a local project path");
+        cli.target = PathBuf::from(project.trim_end_matches(['\r', '\n']));
+    }
     if let Some(path) = &cli.html {
         check_path(path, "html", &cli)?
     }
@@ -172,6 +186,9 @@ fn run(cli: Cli) -> Result<u8> {
         options.load_baseline(&path, cli.baseline_scope)?;
     }
     let mut report = scan::run(&cli.target, &options)?;
+    if let Some(directory) = &cli.install_dir {
+        install::current(directory)?;
+    }
     if let Some(name) = cli.project_name {
         report["project"] = Value::String(name);
     }

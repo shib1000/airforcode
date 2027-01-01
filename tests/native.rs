@@ -40,6 +40,62 @@ fn file<'a>(report: &'a Value, name: &str) -> &'a Value {
 }
 
 #[test]
+fn native_prompt_and_optional_install_preserve_json_and_gate_status() {
+    use std::{io::Write, process::Stdio};
+    let root = TempDir::new().unwrap();
+    put(
+        root.path(),
+        "my project/src/lib.rs",
+        "pub fn sum() -> i32 { 1 }",
+    );
+    let mut child = Command::new(env!("CARGO_BIN_EXE_airforcode"))
+        .current_dir(root.path())
+        .args(["--prompt", "--install-dir", "my bin", "--json", "-"])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .unwrap();
+    child
+        .stdin
+        .take()
+        .unwrap()
+        .write_all(b"my project\r\n")
+        .unwrap();
+    let output = child.wait_with_output().unwrap();
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let report: Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(report["project"], "my project");
+    let installed = root
+        .path()
+        .join("my bin")
+        .join(format!("airforcode{}", std::env::consts::EXE_SUFFIX));
+    let output = Command::new(installed)
+        .current_dir(env!("CARGO_MANIFEST_DIR"))
+        .args(["examples/parcel-service", "--fail-on", "high"])
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(1));
+}
+
+#[test]
+fn invalid_input_does_not_create_an_installation() {
+    let root = TempDir::new().unwrap();
+    for args in [
+        &["missing", "--install-dir", "bin"][..],
+        &["--prompt", "--install-dir", "bin"],
+        &["--prompt", ".", "--install-dir", "bin"],
+    ] {
+        run(root.path(), args, 2);
+    }
+    assert!(!root.path().join("bin").exists());
+}
+
+#[test]
 fn mixed_fixture_and_go_statement_evidence() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"));
     let report = scan(
