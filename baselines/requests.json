@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "project": "requests",
-  "created": "2026-12-31T21:47:26.036039Z",
-  "engine": "rust/0.1.0",
+  "created": "2027-01-01T00:46:54.714733Z",
+  "engine": "rust/0.2.0",
   "scope": {
     "languages": [
       "Python"
@@ -185,123 +185,6 @@
     }
   },
   "files": [
-    {
-      "path": "src/requests/adapters.py",
-      "language": "Python",
-      "sloc": 424,
-      "functions": 20,
-      "annotated": 20,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "src/requests/_types.py",
-        "src/requests/auth.py",
-        "src/requests/compat.py",
-        "src/requests/cookies.py",
-        "src/requests/exceptions.py",
-        "src/requests/models.py",
-        "src/requests/structures.py",
-        "src/requests/utils.py"
-      ],
-      "dependents": [
-        "src/requests/models.py",
-        "src/requests/sessions.py"
-      ],
-      "tests": [
-        "tests/test_adapters.py",
-        "tests/test_requests.py"
-      ],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "branches",
-          "value": 19,
-          "line": 634,
-          "scope": "HTTPAdapter.send",
-          "points": 24,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "cycle",
-          "value": 8,
-          "line": 36,
-          "scope": "<module>",
-          "points": 20,
-          "threshold": 2,
-          "peer": "src/requests/auth.py"
-        },
-        {
-          "rule": "branches",
-          "value": 14,
-          "line": 307,
-          "scope": "HTTPAdapter.cert_verify",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "regions",
-          "value": 2,
-          "line": 85,
-          "scope": "_urllib3_request_context",
-          "points": 8,
-          "threshold": 2,
-          "peer": null
-        },
-        {
-          "rule": "regions",
-          "value": 2,
-          "line": 307,
-          "scope": "HTTPAdapter.cert_verify",
-          "points": 8,
-          "threshold": 2,
-          "peer": null
-        },
-        {
-          "rule": "length",
-          "value": 81,
-          "line": 634,
-          "scope": "HTTPAdapter.send",
-          "points": 8,
-          "threshold": 60,
-          "peer": null
-        },
-        {
-          "rule": "regions",
-          "value": 2,
-          "line": 634,
-          "scope": "HTTPAdapter.send",
-          "points": 8,
-          "threshold": 2,
-          "peer": null
-        },
-        {
-          "rule": "parameters",
-          "value": 6,
-          "line": 128,
-          "scope": "BaseAdapter.send",
-          "points": 6,
-          "threshold": 6,
-          "peer": null
-        },
-        {
-          "rule": "parameters",
-          "value": 6,
-          "line": 634,
-          "scope": "HTTPAdapter.send",
-          "points": 6,
-          "threshold": 6,
-          "peer": null
-        }
-      ],
-      "score": 0,
-      "priority": "High",
-      "reasons": [
-        "Structural score below 90",
-        "Import cycle"
-      ]
-    },
     {
       "path": "src/requests/models.py",
       "language": "Python",
@@ -619,6 +502,123 @@
       "reasons": [
         "Structural score below 90",
         "Possible external effects",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/requests/adapters.py",
+      "language": "Python",
+      "sloc": 424,
+      "functions": 20,
+      "annotated": 20,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/requests/_types.py",
+        "src/requests/auth.py",
+        "src/requests/compat.py",
+        "src/requests/cookies.py",
+        "src/requests/exceptions.py",
+        "src/requests/models.py",
+        "src/requests/structures.py",
+        "src/requests/utils.py"
+      ],
+      "dependents": [
+        "src/requests/models.py",
+        "src/requests/sessions.py"
+      ],
+      "tests": [
+        "tests/test_adapters.py",
+        "tests/test_requests.py"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 19,
+          "line": 634,
+          "scope": "HTTPAdapter.send",
+          "points": 24,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "cycle",
+          "value": 8,
+          "line": 36,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "src/requests/auth.py"
+        },
+        {
+          "rule": "branches",
+          "value": 14,
+          "line": 307,
+          "scope": "HTTPAdapter.cert_verify",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 85,
+          "scope": "_urllib3_request_context",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 307,
+          "scope": "HTTPAdapter.cert_verify",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 81,
+          "line": 634,
+          "scope": "HTTPAdapter.send",
+          "points": 8,
+          "threshold": 60,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 634,
+          "scope": "HTTPAdapter.send",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "parameters",
+          "value": 6,
+          "line": 128,
+          "scope": "BaseAdapter.send",
+          "points": 6,
+          "threshold": 6,
+          "peer": null
+        },
+        {
+          "rule": "parameters",
+          "value": 6,
+          "line": 634,
+          "scope": "HTTPAdapter.send",
+          "points": 6,
+          "threshold": 6,
+          "peer": null
+        }
+      ],
+      "score": 0,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
         "Import cycle"
       ]
     },
@@ -1022,6 +1022,31 @@
       ]
     },
     {
+      "path": "src/requests/status_codes.py",
+      "language": "Python",
+      "sloc": 96,
+      "functions": 2,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/requests/structures.py"
+      ],
+      "dependents": [
+        "src/requests/__init__.py",
+        "src/requests/models.py",
+        "src/requests/sessions.py"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
       "path": "src/requests/api.py",
       "language": "Python",
       "sloc": 38,
@@ -1102,31 +1127,6 @@
       ]
     },
     {
-      "path": "src/requests/status_codes.py",
-      "language": "Python",
-      "sloc": 96,
-      "functions": 2,
-      "annotated": 1,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "src/requests/structures.py"
-      ],
-      "dependents": [
-        "src/requests/__init__.py",
-        "src/requests/models.py",
-        "src/requests/sessions.py"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
       "path": "src/requests/packages.py",
       "language": "Python",
       "sloc": 15,
@@ -1156,66 +1156,6 @@
         }
       ],
       "score": 92,
-      "priority": "Routine",
-      "reasons": []
-    },
-    {
-      "path": "src/requests/__init__.py",
-      "language": "Python",
-      "sloc": 137,
-      "functions": 2,
-      "annotated": 2,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "src/requests/__version__.py",
-        "src/requests/api.py",
-        "src/requests/exceptions.py",
-        "src/requests/models.py",
-        "src/requests/packages.py",
-        "src/requests/sessions.py",
-        "src/requests/status_codes.py",
-        "src/requests/utils.py"
-      ],
-      "dependents": [],
-      "tests": [
-        "tests/test_hooks.py",
-        "tests/test_lowlevel.py",
-        "tests/test_packages.py",
-        "tests/test_requests.py",
-        "tests/test_testserver.py",
-        "tests/test_utils.py"
-      ],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Routine",
-      "reasons": []
-    },
-    {
-      "path": "src/requests/_internal_utils.py",
-      "language": "Python",
-      "sloc": 25,
-      "functions": 2,
-      "annotated": 2,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "src/requests/compat.py"
-      ],
-      "dependents": [
-        "src/requests/auth.py",
-        "src/requests/cookies.py",
-        "src/requests/models.py",
-        "src/requests/sessions.py",
-        "src/requests/utils.py"
-      ],
-      "tests": [
-        "tests/test_utils.py"
-      ],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
       "priority": "Routine",
       "reasons": []
     },
@@ -1273,6 +1213,66 @@
       "tests": [
         "tests/test_requests.py",
         "tests/test_structures.py",
+        "tests/test_utils.py"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "src/requests/_internal_utils.py",
+      "language": "Python",
+      "sloc": 25,
+      "functions": 2,
+      "annotated": 2,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/requests/compat.py"
+      ],
+      "dependents": [
+        "src/requests/auth.py",
+        "src/requests/cookies.py",
+        "src/requests/models.py",
+        "src/requests/sessions.py",
+        "src/requests/utils.py"
+      ],
+      "tests": [
+        "tests/test_utils.py"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "src/requests/__init__.py",
+      "language": "Python",
+      "sloc": 137,
+      "functions": 2,
+      "annotated": 2,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/requests/__version__.py",
+        "src/requests/api.py",
+        "src/requests/exceptions.py",
+        "src/requests/models.py",
+        "src/requests/packages.py",
+        "src/requests/sessions.py",
+        "src/requests/status_codes.py",
+        "src/requests/utils.py"
+      ],
+      "dependents": [],
+      "tests": [
+        "tests/test_hooks.py",
+        "tests/test_lowlevel.py",
+        "tests/test_packages.py",
+        "tests/test_requests.py",
+        "tests/test_testserver.py",
         "tests/test_utils.py"
       ],
       "coverage": null,

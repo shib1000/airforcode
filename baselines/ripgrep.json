@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "project": "ripgrep",
-  "created": "2026-12-31T21:47:28.769093Z",
-  "engine": "rust/0.1.0",
+  "created": "2027-01-01T00:46:57.481482Z",
+  "engine": "rust/0.2.0",
   "scope": {
     "languages": [
       "Rust"
@@ -186,6 +186,234 @@
   },
   "files": [
     {
+      "path": "crates/ignore/src/walk.rs",
+      "language": "Rust",
+      "sloc": 1477,
+      "functions": 171,
+      "annotated": 171,
+      "effects": [
+        {
+          "line": 291,
+          "name": "fs::metadata"
+        },
+        {
+          "line": 301,
+          "name": "fs::metadata"
+        },
+        {
+          "line": 303,
+          "name": "fs::symlink_metadata"
+        },
+        {
+          "line": 394,
+          "name": "fs::metadata"
+        },
+        {
+          "line": 394,
+          "name": "fs::metadata"
+        },
+        {
+          "line": 413,
+          "name": "fs::metadata"
+        },
+        {
+          "line": 413,
+          "name": "fs::metadata"
+        },
+        {
+          "line": 432,
+          "name": "fs::symlink_metadata"
+        },
+        {
+          "line": 432,
+          "name": "fs::symlink_metadata"
+        },
+        {
+          "line": 1661,
+          "name": "fs::read_dir"
+        }
+      ],
+      "checks": [],
+      "imports": [
+        "crates/ignore/src/dir.rs",
+        "crates/ignore/src/gitignore.rs",
+        "crates/ignore/src/incremental.rs",
+        "crates/ignore/src/overrides.rs",
+        "crates/ignore/src/types.rs"
+      ],
+      "dependents": [
+        "crates/ignore/src/dir.rs",
+        "crates/ignore/src/lib.rs",
+        "crates/ignore/src/pathutil.rs"
+      ],
+      "tests": [
+        "crates/ignore/src/walk.rs"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 25,
+          "line": 1218,
+          "scope": "next",
+          "points": 24,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 24,
+          "line": 1813,
+          "scope": "run_one",
+          "points": 24,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 20,
+          "line": 1918,
+          "scope": "generate_work",
+          "points": 24,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "cycle",
+          "value": 7,
+          "line": 19,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "crates/ignore/src/dir.rs"
+        },
+        {
+          "rule": "regions",
+          "value": 6,
+          "line": 1813,
+          "scope": "run_one",
+          "points": 16,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 10,
+          "line": 1175,
+          "scope": "skip_entry",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 5,
+          "line": 1233,
+          "scope": "next",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 11,
+          "line": 1496,
+          "scope": "visit",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 5,
+          "line": 1517,
+          "scope": "visit",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 10,
+          "line": 1991,
+          "scope": "get_work",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 4,
+          "line": 2023,
+          "scope": "get_work",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 3,
+          "line": 1175,
+          "scope": "skip_entry",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 82,
+          "line": 1218,
+          "scope": "next",
+          "points": 8,
+          "threshold": 60,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 75,
+          "line": 1496,
+          "scope": "visit",
+          "points": 8,
+          "threshold": 60,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 78,
+          "line": 1813,
+          "scope": "run_one",
+          "points": 8,
+          "threshold": 60,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 64,
+          "line": 1918,
+          "scope": "generate_work",
+          "points": 8,
+          "threshold": 60,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 1918,
+          "scope": "generate_work",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        }
+      ],
+      "score": 0,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "Possible external effects",
+        "Import cycle"
+      ]
+    },
+    {
       "path": "crates/core/flags/hiargs.rs",
       "language": "Rust",
       "sloc": 1226,
@@ -344,156 +572,6 @@
         "No linked test found",
         "Possible external effects",
         "Unsafe block"
-      ]
-    },
-    {
-      "path": "crates/globset/src/glob.rs",
-      "language": "Rust",
-      "sloc": 861,
-      "functions": 55,
-      "annotated": 55,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "crates/globset/src/lib.rs"
-      ],
-      "tests": [
-        "crates/globset/src/glob.rs"
-      ],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "branches",
-          "value": 34,
-          "line": 713,
-          "scope": "tokens_to_regex",
-          "points": 24,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 12,
-          "line": 179,
-          "scope": "is_match_candidate",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 11,
-          "line": 363,
-          "scope": "ext",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 12,
-          "line": 520,
-          "scope": "basename_tokens",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "depth",
-          "value": 5,
-          "line": 751,
-          "scope": "tokens_to_regex",
-          "points": 12,
-          "threshold": 4,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 10,
-          "line": 874,
-          "scope": "parse",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 14,
-          "line": 959,
-          "scope": "parse_star",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 15,
-          "line": 1020,
-          "scope": "parse_class",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 13,
-          "line": 1178,
-          "scope": "posix_class_ranges",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "regions",
-          "value": 2,
-          "line": 363,
-          "scope": "ext",
-          "points": 8,
-          "threshold": 2,
-          "peer": null
-        },
-        {
-          "rule": "regions",
-          "value": 2,
-          "line": 472,
-          "scope": "suffix",
-          "points": 8,
-          "threshold": 2,
-          "peer": null
-        },
-        {
-          "rule": "length",
-          "value": 94,
-          "line": 713,
-          "scope": "tokens_to_regex",
-          "points": 8,
-          "threshold": 60,
-          "peer": null
-        },
-        {
-          "rule": "regions",
-          "value": 3,
-          "line": 959,
-          "scope": "parse_star",
-          "points": 8,
-          "threshold": 2,
-          "peer": null
-        },
-        {
-          "rule": "length",
-          "value": 91,
-          "line": 1020,
-          "scope": "parse_class",
-          "points": 8,
-          "threshold": 60,
-          "peer": null
-        }
-      ],
-      "score": 0,
-      "priority": "High",
-      "reasons": [
-        "Structural score below 90"
       ]
     },
     {
@@ -766,139 +844,54 @@
       ]
     },
     {
-      "path": "crates/ignore/src/walk.rs",
+      "path": "crates/globset/src/glob.rs",
       "language": "Rust",
-      "sloc": 1477,
-      "functions": 171,
-      "annotated": 171,
-      "effects": [
-        {
-          "line": 291,
-          "name": "fs::metadata"
-        },
-        {
-          "line": 301,
-          "name": "fs::metadata"
-        },
-        {
-          "line": 303,
-          "name": "fs::symlink_metadata"
-        },
-        {
-          "line": 394,
-          "name": "fs::metadata"
-        },
-        {
-          "line": 394,
-          "name": "fs::metadata"
-        },
-        {
-          "line": 413,
-          "name": "fs::metadata"
-        },
-        {
-          "line": 413,
-          "name": "fs::metadata"
-        },
-        {
-          "line": 432,
-          "name": "fs::symlink_metadata"
-        },
-        {
-          "line": 432,
-          "name": "fs::symlink_metadata"
-        },
-        {
-          "line": 1661,
-          "name": "fs::read_dir"
-        }
-      ],
+      "sloc": 861,
+      "functions": 55,
+      "annotated": 55,
+      "effects": [],
       "checks": [],
-      "imports": [
-        "crates/ignore/src/dir.rs",
-        "crates/ignore/src/gitignore.rs",
-        "crates/ignore/src/incremental.rs",
-        "crates/ignore/src/overrides.rs",
-        "crates/ignore/src/types.rs"
-      ],
+      "imports": [],
       "dependents": [
-        "crates/ignore/src/dir.rs",
-        "crates/ignore/src/lib.rs",
-        "crates/ignore/src/pathutil.rs"
+        "crates/globset/src/lib.rs"
       ],
       "tests": [
-        "crates/ignore/src/walk.rs"
+        "crates/globset/src/glob.rs"
       ],
       "coverage": null,
       "findings": [
         {
           "rule": "branches",
-          "value": 25,
-          "line": 1218,
-          "scope": "next",
+          "value": 34,
+          "line": 713,
+          "scope": "tokens_to_regex",
           "points": 24,
           "threshold": 10,
           "peer": null
         },
         {
           "rule": "branches",
-          "value": 24,
-          "line": 1813,
-          "scope": "run_one",
-          "points": 24,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 20,
-          "line": 1918,
-          "scope": "generate_work",
-          "points": 24,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "cycle",
-          "value": 7,
-          "line": 19,
-          "scope": "<module>",
-          "points": 20,
-          "threshold": 2,
-          "peer": "crates/ignore/src/dir.rs"
-        },
-        {
-          "rule": "regions",
-          "value": 6,
-          "line": 1813,
-          "scope": "run_one",
-          "points": 16,
-          "threshold": 2,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 10,
-          "line": 1175,
-          "scope": "skip_entry",
+          "value": 12,
+          "line": 179,
+          "scope": "is_match_candidate",
           "points": 12,
           "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "depth",
-          "value": 5,
-          "line": 1233,
-          "scope": "next",
-          "points": 12,
-          "threshold": 4,
           "peer": null
         },
         {
           "rule": "branches",
           "value": 11,
-          "line": 1496,
-          "scope": "visit",
+          "line": 363,
+          "scope": "ext",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 12,
+          "line": 520,
+          "scope": "basename_tokens",
           "points": 12,
           "threshold": 10,
           "peer": null
@@ -906,8 +899,8 @@
         {
           "rule": "depth",
           "value": 5,
-          "line": 1517,
-          "scope": "visit",
+          "line": 751,
+          "scope": "tokens_to_regex",
           "points": 12,
           "threshold": 4,
           "peer": null
@@ -915,82 +908,89 @@
         {
           "rule": "branches",
           "value": 10,
-          "line": 1991,
-          "scope": "get_work",
+          "line": 874,
+          "scope": "parse",
           "points": 12,
           "threshold": 10,
           "peer": null
         },
         {
-          "rule": "depth",
-          "value": 4,
-          "line": 2023,
-          "scope": "get_work",
+          "rule": "branches",
+          "value": 14,
+          "line": 959,
+          "scope": "parse_star",
           "points": 12,
-          "threshold": 4,
+          "threshold": 10,
           "peer": null
         },
         {
-          "rule": "regions",
-          "value": 3,
-          "line": 1175,
-          "scope": "skip_entry",
-          "points": 8,
-          "threshold": 2,
+          "rule": "branches",
+          "value": 15,
+          "line": 1020,
+          "scope": "parse_class",
+          "points": 12,
+          "threshold": 10,
           "peer": null
         },
         {
-          "rule": "length",
-          "value": 82,
-          "line": 1218,
-          "scope": "next",
-          "points": 8,
-          "threshold": 60,
-          "peer": null
-        },
-        {
-          "rule": "length",
-          "value": 75,
-          "line": 1496,
-          "scope": "visit",
-          "points": 8,
-          "threshold": 60,
-          "peer": null
-        },
-        {
-          "rule": "length",
-          "value": 78,
-          "line": 1813,
-          "scope": "run_one",
-          "points": 8,
-          "threshold": 60,
-          "peer": null
-        },
-        {
-          "rule": "length",
-          "value": 64,
-          "line": 1918,
-          "scope": "generate_work",
-          "points": 8,
-          "threshold": 60,
+          "rule": "branches",
+          "value": 13,
+          "line": 1178,
+          "scope": "posix_class_ranges",
+          "points": 12,
+          "threshold": 10,
           "peer": null
         },
         {
           "rule": "regions",
           "value": 2,
-          "line": 1918,
-          "scope": "generate_work",
+          "line": 363,
+          "scope": "ext",
           "points": 8,
           "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 472,
+          "scope": "suffix",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 94,
+          "line": 713,
+          "scope": "tokens_to_regex",
+          "points": 8,
+          "threshold": 60,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 3,
+          "line": 959,
+          "scope": "parse_star",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 91,
+          "line": 1020,
+          "scope": "parse_class",
+          "points": 8,
+          "threshold": 60,
           "peer": null
         }
       ],
       "score": 0,
       "priority": "High",
       "reasons": [
-        "Structural score below 90",
-        "Possible external effects",
-        "Import cycle"
+        "Structural score below 90"
       ]
     },
     {
@@ -1450,58 +1450,6 @@
       ]
     },
     {
-      "path": "crates/globset/src/lib.rs",
-      "language": "Rust",
-      "sloc": 806,
-      "functions": 75,
-      "annotated": 75,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "crates/globset/src/glob.rs",
-        "crates/globset/src/pathutil.rs"
-      ],
-      "dependents": [],
-      "tests": [
-        "crates/globset/src/lib.rs"
-      ],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "branches",
-          "value": 20,
-          "line": 479,
-          "scope": "new",
-          "points": 24,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "length",
-          "value": 102,
-          "line": 479,
-          "scope": "new",
-          "points": 16,
-          "threshold": 60,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 10,
-          "line": 224,
-          "scope": "description",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        }
-      ],
-      "score": 48,
-      "priority": "High",
-      "reasons": [
-        "Structural score below 90"
-      ]
-    },
-    {
       "path": "crates/printer/src/standard.rs",
       "language": "Rust",
       "sloc": 1180,
@@ -1577,67 +1525,55 @@
       ]
     },
     {
-      "path": "crates/core/flags/doc/help.rs",
+      "path": "crates/globset/src/lib.rs",
       "language": "Rust",
-      "sloc": 197,
-      "functions": 11,
-      "annotated": 11,
+      "sloc": 806,
+      "functions": 75,
+      "annotated": 75,
       "effects": [],
       "checks": [],
       "imports": [
-        "crates/core/flags/defs.rs",
-        "crates/core/flags/doc/version.rs",
-        "crates/core/flags/mod.rs"
+        "crates/globset/src/glob.rs",
+        "crates/globset/src/pathutil.rs"
       ],
-      "dependents": [
-        "crates/core/flags/mod.rs"
+      "dependents": [],
+      "tests": [
+        "crates/globset/src/lib.rs"
       ],
-      "tests": [],
       "coverage": null,
       "findings": [
         {
-          "rule": "cycle",
-          "value": 9,
-          "line": 11,
-          "scope": "<module>",
-          "points": 20,
-          "threshold": 2,
-          "peer": "crates/core/flags/defs.rs"
-        },
-        {
           "rule": "branches",
-          "value": 11,
-          "line": 216,
-          "scope": "remove_roff",
-          "points": 12,
+          "value": 20,
+          "line": 479,
+          "scope": "new",
+          "points": 24,
           "threshold": 10,
           "peer": null
         },
         {
           "rule": "length",
-          "value": 66,
-          "line": 131,
-          "scope": "generate_long_flag",
-          "points": 8,
+          "value": 102,
+          "line": 479,
+          "scope": "new",
+          "points": 16,
           "threshold": 60,
           "peer": null
         },
         {
-          "rule": "regions",
-          "value": 3,
-          "line": 131,
-          "scope": "generate_long_flag",
-          "points": 8,
-          "threshold": 2,
+          "rule": "branches",
+          "value": 10,
+          "line": 224,
+          "scope": "description",
+          "points": 12,
+          "threshold": 10,
           "peer": null
         }
       ],
-      "score": 52,
+      "score": 48,
       "priority": "High",
       "reasons": [
-        "Structural score below 90",
-        "No linked test found",
-        "Import cycle"
+        "Structural score below 90"
       ]
     },
     {
@@ -1740,6 +1676,70 @@
       "reasons": [
         "Structural score below 90",
         "Possible external effects",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "crates/core/flags/doc/help.rs",
+      "language": "Rust",
+      "sloc": 197,
+      "functions": 11,
+      "annotated": 11,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "crates/core/flags/defs.rs",
+        "crates/core/flags/doc/version.rs",
+        "crates/core/flags/mod.rs"
+      ],
+      "dependents": [
+        "crates/core/flags/mod.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 9,
+          "line": 11,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "crates/core/flags/defs.rs"
+        },
+        {
+          "rule": "branches",
+          "value": 11,
+          "line": 216,
+          "scope": "remove_roff",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 66,
+          "line": 131,
+          "scope": "generate_long_flag",
+          "points": 8,
+          "threshold": 60,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 3,
+          "line": 131,
+          "scope": "generate_long_flag",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        }
+      ],
+      "score": 52,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found",
         "Import cycle"
       ]
     },
@@ -2317,47 +2317,6 @@
       ]
     },
     {
-      "path": "crates/matcher/src/interpolate.rs",
-      "language": "Rust",
-      "sloc": 109,
-      "functions": 7,
-      "annotated": 7,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "crates/matcher/src/lib.rs"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "branches",
-          "value": 10,
-          "line": 14,
-          "scope": "interpolate",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 10,
-          "line": 97,
-          "scope": "find_cap_ref",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        }
-      ],
-      "score": 76,
-      "priority": "Guided",
-      "reasons": [
-        "Structural score below 90",
-        "No linked test found"
-      ]
-    },
-    {
       "path": "crates/printer/src/color.rs",
       "language": "Rust",
       "sloc": 270,
@@ -2389,6 +2348,91 @@
           "value": 10,
           "line": 314,
           "scope": "from_str",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        }
+      ],
+      "score": 76,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "crates/searcher/src/line_buffer.rs",
+      "language": "Rust",
+      "sloc": 271,
+      "functions": 28,
+      "annotated": 28,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "crates/searcher/src/searcher/core.rs",
+        "crates/searcher/src/searcher/glue.rs",
+        "crates/searcher/src/searcher/mod.rs"
+      ],
+      "tests": [
+        "crates/searcher/src/line_buffer.rs"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 12,
+          "line": 406,
+          "scope": "fill",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 4,
+          "line": 454,
+          "scope": "fill",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        }
+      ],
+      "score": 76,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90"
+      ]
+    },
+    {
+      "path": "crates/matcher/src/interpolate.rs",
+      "language": "Rust",
+      "sloc": 109,
+      "functions": 7,
+      "annotated": 7,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "crates/matcher/src/lib.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 10,
+          "line": 14,
+          "scope": "interpolate",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 10,
+          "line": 97,
+          "scope": "find_cap_ref",
           "points": 12,
           "threshold": 10,
           "peer": null
@@ -2437,47 +2481,130 @@
       ]
     },
     {
-      "path": "crates/searcher/src/line_buffer.rs",
+      "path": "crates/core/flags/mod.rs",
       "language": "Rust",
-      "sloc": 271,
-      "functions": 28,
-      "annotated": 28,
+      "sloc": 120,
+      "functions": 9,
+      "annotated": 9,
       "effects": [],
       "checks": [],
-      "imports": [],
+      "imports": [
+        "crates/core/flags/complete/bash.rs",
+        "crates/core/flags/complete/fish.rs",
+        "crates/core/flags/complete/nushell.rs",
+        "crates/core/flags/complete/powershell.rs",
+        "crates/core/flags/complete/zsh.rs",
+        "crates/core/flags/doc/help.rs",
+        "crates/core/flags/doc/man.rs",
+        "crates/core/flags/doc/version.rs",
+        "crates/core/flags/hiargs.rs",
+        "crates/core/flags/lowargs.rs",
+        "crates/core/flags/parse.rs"
+      ],
       "dependents": [
-        "crates/searcher/src/searcher/core.rs",
-        "crates/searcher/src/searcher/glue.rs",
-        "crates/searcher/src/searcher/mod.rs"
+        "crates/core/flags/complete/fish.rs",
+        "crates/core/flags/complete/nushell.rs",
+        "crates/core/flags/defs.rs",
+        "crates/core/flags/doc/help.rs",
+        "crates/core/flags/doc/man.rs",
+        "crates/core/flags/parse.rs",
+        "crates/core/main.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 9,
+          "line": 20,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "crates/core/flags/complete/bash.rs"
+        }
+      ],
+      "score": 80,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "crates/ignore/src/pathutil.rs",
+      "language": "Rust",
+      "sloc": 106,
+      "functions": 18,
+      "annotated": 18,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "crates/ignore/src/walk.rs"
+      ],
+      "dependents": [
+        "crates/ignore/src/dir.rs",
+        "crates/ignore/src/gitignore.rs",
+        "crates/ignore/src/incremental.rs",
+        "crates/ignore/src/types.rs"
       ],
       "tests": [
-        "crates/searcher/src/line_buffer.rs"
+        "crates/ignore/src/pathutil.rs"
       ],
       "coverage": null,
       "findings": [
         {
-          "rule": "branches",
-          "value": 12,
-          "line": 406,
-          "scope": "fill",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "depth",
-          "value": 4,
-          "line": 454,
-          "scope": "fill",
-          "points": 12,
-          "threshold": 4,
-          "peer": null
+          "rule": "cycle",
+          "value": 7,
+          "line": 3,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "crates/ignore/src/walk.rs"
         }
       ],
-      "score": 76,
+      "score": 80,
       "priority": "Guided",
       "reasons": [
-        "Structural score below 90"
+        "Structural score below 90",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "crates/ignore/src/overrides.rs",
+      "language": "Rust",
+      "sloc": 81,
+      "functions": 13,
+      "annotated": 13,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "crates/ignore/src/gitignore.rs"
+      ],
+      "dependents": [
+        "crates/ignore/src/dir.rs",
+        "crates/ignore/src/walk.rs"
+      ],
+      "tests": [
+        "crates/ignore/src/overrides.rs"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 7,
+          "line": 12,
+          "scope": "<module>",
+          "points": 20,
+          "threshold": 2,
+          "peer": "crates/ignore/src/gitignore.rs"
+        }
+      ],
+      "score": 80,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "Import cycle"
       ]
     },
     {
@@ -2548,133 +2675,6 @@
       "reasons": [
         "Structural score below 90",
         "No linked test found",
-        "Import cycle"
-      ]
-    },
-    {
-      "path": "crates/core/flags/mod.rs",
-      "language": "Rust",
-      "sloc": 120,
-      "functions": 9,
-      "annotated": 9,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "crates/core/flags/complete/bash.rs",
-        "crates/core/flags/complete/fish.rs",
-        "crates/core/flags/complete/nushell.rs",
-        "crates/core/flags/complete/powershell.rs",
-        "crates/core/flags/complete/zsh.rs",
-        "crates/core/flags/doc/help.rs",
-        "crates/core/flags/doc/man.rs",
-        "crates/core/flags/doc/version.rs",
-        "crates/core/flags/hiargs.rs",
-        "crates/core/flags/lowargs.rs",
-        "crates/core/flags/parse.rs"
-      ],
-      "dependents": [
-        "crates/core/flags/complete/fish.rs",
-        "crates/core/flags/complete/nushell.rs",
-        "crates/core/flags/defs.rs",
-        "crates/core/flags/doc/help.rs",
-        "crates/core/flags/doc/man.rs",
-        "crates/core/flags/parse.rs",
-        "crates/core/main.rs"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "cycle",
-          "value": 9,
-          "line": 20,
-          "scope": "<module>",
-          "points": 20,
-          "threshold": 2,
-          "peer": "crates/core/flags/complete/bash.rs"
-        }
-      ],
-      "score": 80,
-      "priority": "Guided",
-      "reasons": [
-        "Structural score below 90",
-        "No linked test found",
-        "Import cycle"
-      ]
-    },
-    {
-      "path": "crates/ignore/src/overrides.rs",
-      "language": "Rust",
-      "sloc": 81,
-      "functions": 13,
-      "annotated": 13,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "crates/ignore/src/gitignore.rs"
-      ],
-      "dependents": [
-        "crates/ignore/src/dir.rs",
-        "crates/ignore/src/walk.rs"
-      ],
-      "tests": [
-        "crates/ignore/src/overrides.rs"
-      ],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "cycle",
-          "value": 7,
-          "line": 12,
-          "scope": "<module>",
-          "points": 20,
-          "threshold": 2,
-          "peer": "crates/ignore/src/gitignore.rs"
-        }
-      ],
-      "score": 80,
-      "priority": "Guided",
-      "reasons": [
-        "Structural score below 90",
-        "Import cycle"
-      ]
-    },
-    {
-      "path": "crates/ignore/src/pathutil.rs",
-      "language": "Rust",
-      "sloc": 106,
-      "functions": 18,
-      "annotated": 18,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "crates/ignore/src/walk.rs"
-      ],
-      "dependents": [
-        "crates/ignore/src/dir.rs",
-        "crates/ignore/src/gitignore.rs",
-        "crates/ignore/src/incremental.rs",
-        "crates/ignore/src/types.rs"
-      ],
-      "tests": [
-        "crates/ignore/src/pathutil.rs"
-      ],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "cycle",
-          "value": 7,
-          "line": 3,
-          "scope": "<module>",
-          "points": 20,
-          "threshold": 2,
-          "peer": "crates/ignore/src/walk.rs"
-        }
-      ],
-      "score": 80,
-      "priority": "Guided",
-      "reasons": [
-        "Structural score below 90",
         "Import cycle"
       ]
     },
@@ -2832,38 +2832,6 @@
       ]
     },
     {
-      "path": "crates/matcher/src/lib.rs",
-      "language": "Rust",
-      "sloc": 748,
-      "functions": 93,
-      "annotated": 93,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "crates/matcher/src/interpolate.rs"
-      ],
-      "dependents": [],
-      "tests": [],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "branches",
-          "value": 10,
-          "line": 692,
-          "scope": "try_find_iter_at",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        }
-      ],
-      "score": 88,
-      "priority": "Guided",
-      "reasons": [
-        "Structural score below 90",
-        "No linked test found"
-      ]
-    },
-    {
       "path": "crates/regex/src/ast.rs",
       "language": "Rust",
       "sloc": 104,
@@ -2894,6 +2862,38 @@
       "priority": "Guided",
       "reasons": [
         "Structural score below 90"
+      ]
+    },
+    {
+      "path": "crates/matcher/src/lib.rs",
+      "language": "Rust",
+      "sloc": 748,
+      "functions": 93,
+      "annotated": 93,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "crates/matcher/src/interpolate.rs"
+      ],
+      "dependents": [],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 10,
+          "line": 692,
+          "scope": "try_find_iter_at",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        }
+      ],
+      "score": 88,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90",
+        "No linked test found"
       ]
     },
     {
@@ -3015,6 +3015,172 @@
       ]
     },
     {
+      "path": "crates/regex/src/error.rs",
+      "language": "Rust",
+      "sloc": 61,
+      "functions": 5,
+      "annotated": 5,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "crates/regex/src/ban.rs",
+        "crates/regex/src/config.rs",
+        "crates/regex/src/lib.rs",
+        "crates/regex/src/literal.rs",
+        "crates/regex/src/matcher.rs",
+        "crates/regex/src/strip.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "crates/core/flags/lowargs.rs",
+      "language": "Rust",
+      "sloc": 452,
+      "functions": 31,
+      "annotated": 31,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "crates/core/flags/defs.rs",
+        "crates/core/flags/hiargs.rs",
+        "crates/core/flags/mod.rs",
+        "crates/core/flags/parse.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "crates/printer/src/stats.rs",
+      "language": "Rust",
+      "sloc": 120,
+      "functions": 20,
+      "annotated": 20,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "crates/printer/src/util.rs"
+      ],
+      "dependents": [
+        "crates/printer/src/json.rs",
+        "crates/printer/src/lib.rs",
+        "crates/printer/src/standard.rs",
+        "crates/printer/src/summary.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "crates/core/flags/doc/version.rs",
+      "language": "Rust",
+      "sloc": 106,
+      "functions": 8,
+      "annotated": 8,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "crates/core/flags/doc/help.rs",
+        "crates/core/flags/doc/man.rs",
+        "crates/core/flags/mod.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "crates/printer/src/counter.rs",
+      "language": "Rust",
+      "sloc": 74,
+      "functions": 14,
+      "annotated": 14,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "crates/printer/src/json.rs",
+        "crates/printer/src/standard.rs",
+        "crates/printer/src/summary.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "crates/cli/src/process.rs",
+      "language": "Rust",
+      "sloc": 178,
+      "functions": 19,
+      "annotated": 19,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "crates/cli/src/decompress.rs",
+        "crates/cli/src/lib.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "crates/pcre2/src/error.rs",
+      "language": "Rust",
+      "sloc": 31,
+      "functions": 4,
+      "annotated": 4,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "crates/pcre2/src/lib.rs",
+        "crates/pcre2/src/matcher.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
       "path": "crates/cli/src/hostname.rs",
       "language": "Rust",
       "sloc": 46,
@@ -3083,28 +3249,6 @@
       ]
     },
     {
-      "path": "crates/cli/src/process.rs",
-      "language": "Rust",
-      "sloc": 178,
-      "functions": 19,
-      "annotated": 19,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "crates/cli/src/decompress.rs",
-        "crates/cli/src/lib.rs"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
       "path": "crates/cli/src/wtr.rs",
       "language": "Rust",
       "sloc": 96,
@@ -3116,25 +3260,6 @@
       "dependents": [
         "crates/cli/src/lib.rs"
       ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "crates/core/flags/complete/mod.rs",
-      "language": "Rust",
-      "sloc": 6,
-      "functions": 0,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [],
       "tests": [],
       "coverage": null,
       "findings": [],
@@ -3166,72 +3291,6 @@
       ]
     },
     {
-      "path": "crates/core/flags/doc/mod.rs",
-      "language": "Rust",
-      "sloc": 23,
-      "functions": 2,
-      "annotated": 2,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "crates/core/flags/doc/version.rs",
-      "language": "Rust",
-      "sloc": 106,
-      "functions": 8,
-      "annotated": 8,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "crates/core/flags/doc/help.rs",
-        "crates/core/flags/doc/man.rs",
-        "crates/core/flags/mod.rs"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "crates/core/flags/lowargs.rs",
-      "language": "Rust",
-      "sloc": 452,
-      "functions": 31,
-      "annotated": 31,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "crates/core/flags/defs.rs",
-        "crates/core/flags/hiargs.rs",
-        "crates/core/flags/mod.rs",
-        "crates/core/flags/parse.rs"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
       "path": "crates/core/haystack.rs",
       "language": "Rust",
       "sloc": 84,
@@ -3243,25 +3302,6 @@
       "dependents": [
         "crates/core/flags/hiargs.rs"
       ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "crates/core/logger.rs",
-      "language": "Rust",
-      "sloc": 47,
-      "functions": 4,
-      "annotated": 4,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [],
       "tests": [],
       "coverage": null,
       "findings": [],
@@ -3303,11 +3343,57 @@
       ]
     },
     {
-      "path": "crates/globset/src/fnv.rs",
+      "path": "crates/globset/src/pathutil.rs",
       "language": "Rust",
-      "sloc": 23,
-      "functions": 3,
-      "annotated": 3,
+      "sloc": 46,
+      "functions": 5,
+      "annotated": 5,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "crates/globset/src/lib.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "crates/printer/src/path.rs",
+      "language": "Rust",
+      "sloc": 99,
+      "functions": 10,
+      "annotated": 10,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "crates/printer/src/color.rs",
+        "crates/printer/src/hyperlink/mod.rs",
+        "crates/printer/src/util.rs"
+      ],
+      "dependents": [
+        "crates/printer/src/lib.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "crates/core/flags/complete/mod.rs",
+      "language": "Rust",
+      "sloc": 6,
+      "functions": 0,
+      "annotated": 0,
       "effects": [],
       "checks": [],
       "imports": [],
@@ -3322,17 +3408,53 @@
       ]
     },
     {
-      "path": "crates/globset/src/pathutil.rs",
+      "path": "crates/core/flags/doc/mod.rs",
       "language": "Rust",
-      "sloc": 46,
-      "functions": 5,
-      "annotated": 5,
+      "sloc": 23,
+      "functions": 2,
+      "annotated": 2,
       "effects": [],
       "checks": [],
       "imports": [],
-      "dependents": [
-        "crates/globset/src/lib.rs"
-      ],
+      "dependents": [],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "crates/core/logger.rs",
+      "language": "Rust",
+      "sloc": 47,
+      "functions": 4,
+      "annotated": 4,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "crates/globset/src/fnv.rs",
+      "language": "Rust",
+      "sloc": 23,
+      "functions": 3,
+      "annotated": 3,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [],
       "tests": [],
       "coverage": null,
       "findings": [],
@@ -3362,28 +3484,6 @@
       ]
     },
     {
-      "path": "crates/pcre2/src/error.rs",
-      "language": "Rust",
-      "sloc": 31,
-      "functions": 4,
-      "annotated": 4,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "crates/pcre2/src/lib.rs",
-        "crates/pcre2/src/matcher.rs"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
       "path": "crates/pcre2/src/lib.rs",
       "language": "Rust",
       "sloc": 8,
@@ -3396,29 +3496,6 @@
         "crates/pcre2/src/matcher.rs"
       ],
       "dependents": [],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "crates/printer/src/counter.rs",
-      "language": "Rust",
-      "sloc": 74,
-      "functions": 14,
-      "annotated": 14,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "crates/printer/src/json.rs",
-        "crates/printer/src/standard.rs",
-        "crates/printer/src/summary.rs"
-      ],
       "tests": [],
       "coverage": null,
       "findings": [],
@@ -3487,83 +3564,6 @@
       "checks": [],
       "imports": [],
       "dependents": [],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "crates/printer/src/path.rs",
-      "language": "Rust",
-      "sloc": 99,
-      "functions": 10,
-      "annotated": 10,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "crates/printer/src/color.rs",
-        "crates/printer/src/hyperlink/mod.rs",
-        "crates/printer/src/util.rs"
-      ],
-      "dependents": [
-        "crates/printer/src/lib.rs"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "crates/printer/src/stats.rs",
-      "language": "Rust",
-      "sloc": 120,
-      "functions": 20,
-      "annotated": 20,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "crates/printer/src/util.rs"
-      ],
-      "dependents": [
-        "crates/printer/src/json.rs",
-        "crates/printer/src/lib.rs",
-        "crates/printer/src/standard.rs",
-        "crates/printer/src/summary.rs"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "crates/regex/src/error.rs",
-      "language": "Rust",
-      "sloc": 61,
-      "functions": 5,
-      "annotated": 5,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "crates/regex/src/ban.rs",
-        "crates/regex/src/config.rs",
-        "crates/regex/src/lib.rs",
-        "crates/regex/src/literal.rs",
-        "crates/regex/src/matcher.rs",
-        "crates/regex/src/strip.rs"
-      ],
       "tests": [],
       "coverage": null,
       "findings": [],
@@ -3664,6 +3664,30 @@
       ]
     },
     {
+      "path": "crates/searcher/src/lines.rs",
+      "language": "Rust",
+      "sloc": 125,
+      "functions": 16,
+      "annotated": 16,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "crates/searcher/src/lib.rs",
+        "crates/searcher/src/searcher/core.rs",
+        "crates/searcher/src/searcher/glue.rs",
+        "crates/searcher/src/sink.rs"
+      ],
+      "tests": [
+        "crates/searcher/src/lines.rs"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
       "path": "crates/cli/src/escape.rs",
       "language": "Rust",
       "sloc": 14,
@@ -3699,44 +3723,6 @@
       ],
       "tests": [
         "crates/cli/src/human.rs"
-      ],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Routine",
-      "reasons": []
-    },
-    {
-      "path": "crates/core/messages.rs",
-      "language": "Rust",
-      "sloc": 118,
-      "functions": 12,
-      "annotated": 12,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [],
-      "tests": [
-        "crates/core/messages.rs"
-      ],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Routine",
-      "reasons": []
-    },
-    {
-      "path": "crates/globset/src/serde_impl.rs",
-      "language": "Rust",
-      "sloc": 63,
-      "functions": 7,
-      "annotated": 7,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [],
-      "tests": [
-        "crates/globset/src/serde_impl.rs"
       ],
       "coverage": null,
       "findings": [],
@@ -3861,22 +3847,36 @@
       "reasons": []
     },
     {
-      "path": "crates/searcher/src/lines.rs",
+      "path": "crates/core/messages.rs",
       "language": "Rust",
-      "sloc": 125,
-      "functions": 16,
-      "annotated": 16,
+      "sloc": 118,
+      "functions": 12,
+      "annotated": 12,
       "effects": [],
       "checks": [],
       "imports": [],
-      "dependents": [
-        "crates/searcher/src/lib.rs",
-        "crates/searcher/src/searcher/core.rs",
-        "crates/searcher/src/searcher/glue.rs",
-        "crates/searcher/src/sink.rs"
-      ],
+      "dependents": [],
       "tests": [
-        "crates/searcher/src/lines.rs"
+        "crates/core/messages.rs"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "crates/globset/src/serde_impl.rs",
+      "language": "Rust",
+      "sloc": 63,
+      "functions": 7,
+      "annotated": 7,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [],
+      "tests": [
+        "crates/globset/src/serde_impl.rs"
       ],
       "coverage": null,
       "findings": [],

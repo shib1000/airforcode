@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "project": "gin",
-  "created": "2026-12-31T21:47:27.992198Z",
-  "engine": "rust/0.1.0",
+  "created": "2027-01-01T00:46:56.706928Z",
+  "engine": "rust/0.2.0",
   "scope": {
     "languages": [
       "Go"
@@ -948,6 +948,126 @@
       ]
     },
     {
+      "path": "codec/json/api.go",
+      "language": "Go",
+      "sloc": 19,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "binding/form_mapping.go",
+        "binding/json.go",
+        "errors.go",
+        "render/json.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "codec/json/go_json.go",
+      "language": "Go",
+      "sloc": 25,
+      "functions": 6,
+      "annotated": 6,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "binding/form_mapping.go",
+        "binding/json.go",
+        "errors.go",
+        "render/json.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "codec/json/json.go",
+      "language": "Go",
+      "sloc": 25,
+      "functions": 6,
+      "annotated": 6,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "binding/form_mapping.go",
+        "binding/json.go",
+        "errors.go",
+        "render/json.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "codec/json/jsoniter.go",
+      "language": "Go",
+      "sloc": 26,
+      "functions": 6,
+      "annotated": 6,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "binding/form_mapping.go",
+        "binding/json.go",
+        "errors.go",
+        "render/json.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "codec/json/sonic.go",
+      "language": "Go",
+      "sloc": 26,
+      "functions": 6,
+      "annotated": 6,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "binding/form_mapping.go",
+        "binding/json.go",
+        "errors.go",
+        "render/json.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
       "path": "binding/binding_nomsgpack.go",
       "language": "Go",
       "sloc": 73,
@@ -1108,284 +1228,6 @@
       "priority": "Guided",
       "reasons": [
         "No linked test found"
-      ]
-    },
-    {
-      "path": "codec/json/api.go",
-      "language": "Go",
-      "sloc": 19,
-      "functions": 0,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "binding/form_mapping.go",
-        "binding/json.go",
-        "errors.go",
-        "render/json.go"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "codec/json/go_json.go",
-      "language": "Go",
-      "sloc": 25,
-      "functions": 6,
-      "annotated": 6,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "binding/form_mapping.go",
-        "binding/json.go",
-        "errors.go",
-        "render/json.go"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "codec/json/json.go",
-      "language": "Go",
-      "sloc": 25,
-      "functions": 6,
-      "annotated": 6,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "binding/form_mapping.go",
-        "binding/json.go",
-        "errors.go",
-        "render/json.go"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "codec/json/jsoniter.go",
-      "language": "Go",
-      "sloc": 26,
-      "functions": 6,
-      "annotated": 6,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "binding/form_mapping.go",
-        "binding/json.go",
-        "errors.go",
-        "render/json.go"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "codec/json/sonic.go",
-      "language": "Go",
-      "sloc": 26,
-      "functions": 6,
-      "annotated": 6,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "binding/form_mapping.go",
-        "binding/json.go",
-        "errors.go",
-        "render/json.go"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "context_appengine.go",
-      "language": "Go",
-      "sloc": 4,
-      "functions": 1,
-      "annotated": 1,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "ginS/gins.go"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "doc.go",
-      "language": "Go",
-      "sloc": 1,
-      "functions": 0,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "ginS/gins.go"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "fs.go",
-      "language": "Go",
-      "sloc": 28,
-      "functions": 3,
-      "annotated": 3,
-      "effects": [
-        {
-          "line": 43,
-          "name": "http.Dir"
-        }
-      ],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "ginS/gins.go"
-      ],
-      "tests": [
-        "fs_test.go"
-      ],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "Possible external effects"
-      ]
-    },
-    {
-      "path": "ginS/gins.go",
-      "language": "Go",
-      "sloc": 92,
-      "functions": 27,
-      "annotated": 27,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "auth.go",
-        "context.go",
-        "context_appengine.go",
-        "debug.go",
-        "deprecated.go",
-        "doc.go",
-        "errors.go",
-        "fs.go",
-        "gin.go",
-        "logger.go",
-        "mode.go",
-        "path.go",
-        "recovery.go",
-        "response_writer.go",
-        "routergroup.go",
-        "test_helpers.go",
-        "tree.go",
-        "utils.go",
-        "version.go"
-      ],
-      "dependents": [],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "mode.go",
-      "language": "Go",
-      "sloc": 61,
-      "functions": 6,
-      "annotated": 6,
-      "effects": [
-        {
-          "line": 53,
-          "name": "os.Getenv"
-        },
-        {
-          "line": 75,
-          "name": "panic"
-        }
-      ],
-      "checks": [],
-      "imports": [
-        "binding/binding.go",
-        "binding/binding_nomsgpack.go",
-        "binding/default_validator.go",
-        "binding/form.go",
-        "binding/form_mapping.go",
-        "binding/header.go",
-        "binding/json.go",
-        "binding/msgpack.go",
-        "binding/multipart_form_mapping.go",
-        "binding/plain.go",
-        "binding/protobuf.go",
-        "binding/query.go",
-        "binding/toml.go",
-        "binding/uri.go",
-        "binding/xml.go",
-        "binding/yaml.go"
-      ],
-      "dependents": [
-        "ginS/gins.go"
-      ],
-      "tests": [
-        "mode_test.go"
-      ],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "Possible external effects"
       ]
     },
     {
@@ -1636,6 +1478,125 @@
       ]
     },
     {
+      "path": "context_appengine.go",
+      "language": "Go",
+      "sloc": 4,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "ginS/gins.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "doc.go",
+      "language": "Go",
+      "sloc": 1,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "ginS/gins.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "fs.go",
+      "language": "Go",
+      "sloc": 28,
+      "functions": 3,
+      "annotated": 3,
+      "effects": [
+        {
+          "line": 43,
+          "name": "http.Dir"
+        }
+      ],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "ginS/gins.go"
+      ],
+      "tests": [
+        "fs_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "Possible external effects"
+      ]
+    },
+    {
+      "path": "mode.go",
+      "language": "Go",
+      "sloc": 61,
+      "functions": 6,
+      "annotated": 6,
+      "effects": [
+        {
+          "line": 53,
+          "name": "os.Getenv"
+        },
+        {
+          "line": 75,
+          "name": "panic"
+        }
+      ],
+      "checks": [],
+      "imports": [
+        "binding/binding.go",
+        "binding/binding_nomsgpack.go",
+        "binding/default_validator.go",
+        "binding/form.go",
+        "binding/form_mapping.go",
+        "binding/header.go",
+        "binding/json.go",
+        "binding/msgpack.go",
+        "binding/multipart_form_mapping.go",
+        "binding/plain.go",
+        "binding/protobuf.go",
+        "binding/query.go",
+        "binding/toml.go",
+        "binding/uri.go",
+        "binding/xml.go",
+        "binding/yaml.go"
+      ],
+      "dependents": [
+        "ginS/gins.go"
+      ],
+      "tests": [
+        "mode_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "Possible external effects"
+      ]
+    },
+    {
       "path": "routergroup.go",
       "language": "Go",
       "sloc": 169,
@@ -1770,21 +1731,65 @@
       ]
     },
     {
-      "path": "auth.go",
+      "path": "ginS/gins.go",
       "language": "Go",
-      "sloc": 80,
-      "functions": 8,
-      "annotated": 8,
+      "sloc": 92,
+      "functions": 27,
+      "annotated": 27,
       "effects": [],
       "checks": [],
       "imports": [
-        "internal/bytesconv/bytesconv.go"
+        "auth.go",
+        "context.go",
+        "context_appengine.go",
+        "debug.go",
+        "deprecated.go",
+        "doc.go",
+        "errors.go",
+        "fs.go",
+        "gin.go",
+        "logger.go",
+        "mode.go",
+        "path.go",
+        "recovery.go",
+        "response_writer.go",
+        "routergroup.go",
+        "test_helpers.go",
+        "tree.go",
+        "utils.go",
+        "version.go"
       ],
+      "dependents": [],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "internal/bytesconv/bytesconv.go",
+      "language": "Go",
+      "sloc": 10,
+      "functions": 2,
+      "annotated": 2,
+      "effects": [],
+      "checks": [],
+      "imports": [],
       "dependents": [
-        "ginS/gins.go"
+        "auth.go",
+        "binding/form_mapping.go",
+        "binding/plain.go",
+        "gin.go",
+        "recovery.go",
+        "render/json.go",
+        "render/text.go",
+        "tree.go"
       ],
       "tests": [
-        "auth_test.go"
+        "internal/bytesconv/bytesconv_test.go"
       ],
       "coverage": null,
       "findings": [],
@@ -1983,6 +1988,95 @@
       "reasons": []
     },
     {
+      "path": "internal/fs/fs.go",
+      "language": "Go",
+      "sloc": 15,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "gin.go",
+        "render/html.go"
+      ],
+      "tests": [
+        "internal/fs/fs_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "render/reader.go",
+      "language": "Go",
+      "sloc": 35,
+      "functions": 3,
+      "annotated": 3,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "context.go",
+        "gin.go"
+      ],
+      "tests": [
+        "render/reader_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "render/render.go",
+      "language": "Go",
+      "sloc": 30,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "context.go",
+        "gin.go"
+      ],
+      "tests": [
+        "render/render_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "auth.go",
+      "language": "Go",
+      "sloc": 80,
+      "functions": 8,
+      "annotated": 8,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "internal/bytesconv/bytesconv.go"
+      ],
+      "dependents": [
+        "ginS/gins.go"
+      ],
+      "tests": [
+        "auth_test.go"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
       "path": "debug.go",
       "language": "Go",
       "sloc": 89,
@@ -2061,100 +2155,6 @@
       ],
       "tests": [
         "errors_test.go"
-      ],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Routine",
-      "reasons": []
-    },
-    {
-      "path": "internal/bytesconv/bytesconv.go",
-      "language": "Go",
-      "sloc": 10,
-      "functions": 2,
-      "annotated": 2,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "auth.go",
-        "binding/form_mapping.go",
-        "binding/plain.go",
-        "gin.go",
-        "recovery.go",
-        "render/json.go",
-        "render/text.go",
-        "tree.go"
-      ],
-      "tests": [
-        "internal/bytesconv/bytesconv_test.go"
-      ],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Routine",
-      "reasons": []
-    },
-    {
-      "path": "internal/fs/fs.go",
-      "language": "Go",
-      "sloc": 15,
-      "functions": 1,
-      "annotated": 1,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "gin.go",
-        "render/html.go"
-      ],
-      "tests": [
-        "internal/fs/fs_test.go"
-      ],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Routine",
-      "reasons": []
-    },
-    {
-      "path": "render/reader.go",
-      "language": "Go",
-      "sloc": 35,
-      "functions": 3,
-      "annotated": 3,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "context.go",
-        "gin.go"
-      ],
-      "tests": [
-        "render/reader_test.go"
-      ],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Routine",
-      "reasons": []
-    },
-    {
-      "path": "render/render.go",
-      "language": "Go",
-      "sloc": 30,
-      "functions": 1,
-      "annotated": 1,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "context.go",
-        "gin.go"
-      ],
-      "tests": [
-        "render/render_test.go"
       ],
       "coverage": null,
       "findings": [],

@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "project": "cobra",
-  "created": "2026-12-31T21:47:28.15694Z",
-  "engine": "rust/0.1.0",
+  "created": "2027-01-01T00:46:56.873916Z",
+  "engine": "rust/0.2.0",
   "scope": {
     "languages": [
       "Go"
@@ -1056,6 +1056,31 @@
       ]
     },
     {
+      "path": "shell_completions.go",
+      "language": "Go",
+      "sloc": 37,
+      "functions": 11,
+      "annotated": 11,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "doc/man_docs.go",
+        "doc/md_docs.go",
+        "doc/rest_docs.go",
+        "doc/util.go",
+        "doc/yaml_docs.go"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
       "path": "doc/man_docs.go",
       "language": "Go",
       "sloc": 196,
@@ -1207,31 +1232,6 @@
         "zsh_completions.go"
       ],
       "dependents": [],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "shell_completions.go",
-      "language": "Go",
-      "sloc": 37,
-      "functions": 11,
-      "annotated": 11,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "doc/man_docs.go",
-        "doc/md_docs.go",
-        "doc/rest_docs.go",
-        "doc/util.go",
-        "doc/yaml_docs.go"
-      ],
       "tests": [],
       "coverage": null,
       "findings": [],

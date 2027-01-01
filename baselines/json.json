@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "project": "json",
-  "created": "2026-12-31T21:47:28.346929Z",
-  "engine": "rust/0.1.0",
+  "created": "2027-01-01T00:46:57.062532Z",
+  "engine": "rust/0.2.0",
   "scope": {
     "languages": [
       "Rust"
@@ -635,76 +635,6 @@
       ]
     },
     {
-      "path": "src/lexical/cached.rs",
-      "language": "Rust",
-      "sloc": 50,
-      "functions": 6,
-      "annotated": 6,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "src/lexical/cached_float80.rs",
-        "src/lexical/float.rs"
-      ],
-      "dependents": [
-        "src/lexical/algorithm.rs",
-        "src/lexical/cached_float80.rs"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "cycle",
-          "value": 2,
-          "line": 5,
-          "scope": "<module>",
-          "points": 10,
-          "threshold": 2,
-          "peer": "src/lexical/cached_float80.rs"
-        }
-      ],
-      "score": 90,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found",
-        "Import cycle"
-      ]
-    },
-    {
-      "path": "src/lexical/cached_float80.rs",
-      "language": "Rust",
-      "sloc": 182,
-      "functions": 1,
-      "annotated": 1,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "src/lexical/cached.rs"
-      ],
-      "dependents": [
-        "src/lexical/cached.rs"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "cycle",
-          "value": 2,
-          "line": 13,
-          "scope": "<module>",
-          "points": 10,
-          "threshold": 2,
-          "peer": "src/lexical/cached.rs"
-        }
-      ],
-      "score": 90,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found",
-        "Import cycle"
-      ]
-    },
-    {
       "path": "src/lexical/float.rs",
       "language": "Rust",
       "sloc": 95,
@@ -743,80 +673,6 @@
       "score": 90,
       "priority": "Guided",
       "reasons": [
-        "Import cycle"
-      ]
-    },
-    {
-      "path": "src/lexical/rounding.rs",
-      "language": "Rust",
-      "sloc": 124,
-      "functions": 13,
-      "annotated": 13,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "src/lexical/float.rs",
-        "src/lexical/num.rs",
-        "src/lexical/shift.rs"
-      ],
-      "dependents": [
-        "src/lexical/bhcomp.rs",
-        "src/lexical/errors.rs",
-        "src/lexical/float.rs"
-      ],
-      "tests": [
-        "tests/lexical/rounding.rs"
-      ],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "cycle",
-          "value": 3,
-          "line": 5,
-          "scope": "<module>",
-          "points": 10,
-          "threshold": 2,
-          "peer": "src/lexical/float.rs"
-        }
-      ],
-      "score": 90,
-      "priority": "Guided",
-      "reasons": [
-        "Import cycle"
-      ]
-    },
-    {
-      "path": "src/lexical/shift.rs",
-      "language": "Rust",
-      "sloc": 30,
-      "functions": 3,
-      "annotated": 3,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "src/lexical/float.rs"
-      ],
-      "dependents": [
-        "src/lexical/float.rs",
-        "src/lexical/rounding.rs"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "cycle",
-          "value": 3,
-          "line": 5,
-          "scope": "<module>",
-          "points": 10,
-          "threshold": 2,
-          "peer": "src/lexical/float.rs"
-        }
-      ],
-      "score": 90,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found",
         "Import cycle"
       ]
     },
@@ -948,22 +804,147 @@
       ]
     },
     {
-      "path": "src/io/core.rs",
+      "path": "src/lexical/rounding.rs",
       "language": "Rust",
-      "sloc": 58,
-      "functions": 9,
-      "annotated": 9,
+      "sloc": 124,
+      "functions": 13,
+      "annotated": 13,
       "effects": [],
       "checks": [],
-      "imports": [],
-      "dependents": [],
-      "tests": [],
+      "imports": [
+        "src/lexical/float.rs",
+        "src/lexical/num.rs",
+        "src/lexical/shift.rs"
+      ],
+      "dependents": [
+        "src/lexical/bhcomp.rs",
+        "src/lexical/errors.rs",
+        "src/lexical/float.rs"
+      ],
+      "tests": [
+        "tests/lexical/rounding.rs"
+      ],
       "coverage": null,
-      "findings": [],
-      "score": 100,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 3,
+          "line": 5,
+          "scope": "<module>",
+          "points": 10,
+          "threshold": 2,
+          "peer": "src/lexical/float.rs"
+        }
+      ],
+      "score": 90,
       "priority": "Guided",
       "reasons": [
-        "No linked test found"
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/lexical/cached.rs",
+      "language": "Rust",
+      "sloc": 50,
+      "functions": 6,
+      "annotated": 6,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/lexical/cached_float80.rs",
+        "src/lexical/float.rs"
+      ],
+      "dependents": [
+        "src/lexical/algorithm.rs",
+        "src/lexical/cached_float80.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 2,
+          "line": 5,
+          "scope": "<module>",
+          "points": 10,
+          "threshold": 2,
+          "peer": "src/lexical/cached_float80.rs"
+        }
+      ],
+      "score": 90,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/lexical/shift.rs",
+      "language": "Rust",
+      "sloc": 30,
+      "functions": 3,
+      "annotated": 3,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/lexical/float.rs"
+      ],
+      "dependents": [
+        "src/lexical/float.rs",
+        "src/lexical/rounding.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 3,
+          "line": 5,
+          "scope": "<module>",
+          "points": 10,
+          "threshold": 2,
+          "peer": "src/lexical/float.rs"
+        }
+      ],
+      "score": 90,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found",
+        "Import cycle"
+      ]
+    },
+    {
+      "path": "src/lexical/cached_float80.rs",
+      "language": "Rust",
+      "sloc": 182,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/lexical/cached.rs"
+      ],
+      "dependents": [
+        "src/lexical/cached.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "cycle",
+          "value": 2,
+          "line": 13,
+          "scope": "<module>",
+          "points": 10,
+          "threshold": 2,
+          "peer": "src/lexical/cached.rs"
+        }
+      ],
+      "score": 90,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found",
+        "Import cycle"
       ]
     },
     {
@@ -981,29 +962,6 @@
         "src/read.rs",
         "src/ser.rs",
         "src/value/mod.rs"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "src/iter.rs",
-      "language": "Rust",
-      "sloc": 51,
-      "functions": 5,
-      "annotated": 5,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "src/io/mod.rs"
-      ],
-      "dependents": [
-        "src/read.rs"
       ],
       "tests": [],
       "coverage": null,
@@ -1045,6 +1003,114 @@
       ]
     },
     {
+      "path": "src/lexical/digit.rs",
+      "language": "Rust",
+      "sloc": 11,
+      "functions": 2,
+      "annotated": 2,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "src/lexical/bhcomp.rs",
+        "src/lexical/parse.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/lexical/small_powers.rs",
+      "language": "Rust",
+      "sloc": 62,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "src/lexical/algorithm.rs",
+        "src/lexical/math.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/raw.rs",
+      "language": "Rust",
+      "sloc": 518,
+      "functions": 69,
+      "annotated": 69,
+      "effects": [],
+      "checks": [
+        {
+          "line": 134,
+          "title": "Unsafe block",
+          "action": "Document and test the invariants that the caller and this block must uphold."
+        },
+        {
+          "line": 143,
+          "title": "Unsafe block",
+          "action": "Document and test the invariants that the caller and this block must uphold."
+        },
+        {
+          "line": 147,
+          "title": "Unsafe block",
+          "action": "Document and test the invariants that the caller and this block must uphold."
+        }
+      ],
+      "imports": [
+        "src/error.rs"
+      ],
+      "dependents": [
+        "src/read.rs",
+        "src/value/mod.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found",
+        "Unsafe block"
+      ]
+    },
+    {
+      "path": "src/iter.rs",
+      "language": "Rust",
+      "sloc": 51,
+      "functions": 5,
+      "annotated": 5,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/io/mod.rs"
+      ],
+      "dependents": [
+        "src/read.rs"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
       "path": "src/lexical/bignum.rs",
       "language": "Rust",
       "sloc": 24,
@@ -1057,28 +1123,6 @@
       ],
       "dependents": [
         "src/lexical/bhcomp.rs"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "src/lexical/digit.rs",
-      "language": "Rust",
-      "sloc": 11,
-      "functions": 2,
-      "annotated": 2,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "src/lexical/bhcomp.rs",
-        "src/lexical/parse.rs"
       ],
       "tests": [],
       "coverage": null,
@@ -1202,18 +1246,15 @@
       ]
     },
     {
-      "path": "src/lexical/small_powers.rs",
+      "path": "src/io/core.rs",
       "language": "Rust",
-      "sloc": 62,
-      "functions": 0,
-      "annotated": 0,
+      "sloc": 58,
+      "functions": 9,
+      "annotated": 9,
       "effects": [],
       "checks": [],
       "imports": [],
-      "dependents": [
-        "src/lexical/algorithm.rs",
-        "src/lexical/math.rs"
-      ],
+      "dependents": [],
       "tests": [],
       "coverage": null,
       "findings": [],
@@ -1265,47 +1306,6 @@
       "priority": "Guided",
       "reasons": [
         "No linked test found"
-      ]
-    },
-    {
-      "path": "src/raw.rs",
-      "language": "Rust",
-      "sloc": 518,
-      "functions": 69,
-      "annotated": 69,
-      "effects": [],
-      "checks": [
-        {
-          "line": 134,
-          "title": "Unsafe block",
-          "action": "Document and test the invariants that the caller and this block must uphold."
-        },
-        {
-          "line": 143,
-          "title": "Unsafe block",
-          "action": "Document and test the invariants that the caller and this block must uphold."
-        },
-        {
-          "line": 147,
-          "title": "Unsafe block",
-          "action": "Document and test the invariants that the caller and this block must uphold."
-        }
-      ],
-      "imports": [
-        "src/error.rs"
-      ],
-      "dependents": [
-        "src/read.rs",
-        "src/value/mod.rs"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found",
-        "Unsafe block"
       ]
     },
     {
@@ -1433,6 +1433,33 @@
       "reasons": []
     },
     {
+      "path": "src/lexical/num.rs",
+      "language": "Rust",
+      "sloc": 291,
+      "functions": 19,
+      "annotated": 19,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "src/lexical/algorithm.rs",
+        "src/lexical/bhcomp.rs",
+        "src/lexical/errors.rs",
+        "src/lexical/float.rs",
+        "src/lexical/math.rs",
+        "src/lexical/parse.rs",
+        "src/lexical/rounding.rs"
+      ],
+      "tests": [
+        "tests/lexical/num.rs"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
       "path": "src/lexical/exponent.rs",
       "language": "Rust",
       "sloc": 30,
@@ -1473,33 +1500,6 @@
       ],
       "tests": [
         "tests/lexical/math.rs"
-      ],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Routine",
-      "reasons": []
-    },
-    {
-      "path": "src/lexical/num.rs",
-      "language": "Rust",
-      "sloc": 291,
-      "functions": 19,
-      "annotated": 19,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "src/lexical/algorithm.rs",
-        "src/lexical/bhcomp.rs",
-        "src/lexical/errors.rs",
-        "src/lexical/float.rs",
-        "src/lexical/math.rs",
-        "src/lexical/parse.rs",
-        "src/lexical/rounding.rs"
-      ],
-      "tests": [
-        "tests/lexical/num.rs"
       ],
       "coverage": null,
       "findings": [],

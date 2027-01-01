@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "project": "order-tracker",
-  "created": "2026-12-31T21:54:57.765459Z",
-  "engine": "rust/0.1.0",
+  "created": "2027-01-01T00:48:24.380312Z",
+  "engine": "rust/0.2.0",
   "scope": {
     "languages": [],
     "exclude": []
@@ -354,6 +354,27 @@
       ]
     },
     {
+      "path": "web/events.js",
+      "language": "JavaScript",
+      "sloc": 3,
+      "functions": 2,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "web/alerts.js"
+      ],
+      "tests": [
+        "web/events.test.js"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
       "path": "api/orders.go",
       "language": "Go",
       "sloc": 8,
@@ -387,27 +408,6 @@
       "dependents": [],
       "tests": [
         "tools/test_audit.py"
-      ],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Routine",
-      "reasons": []
-    },
-    {
-      "path": "web/events.js",
-      "language": "JavaScript",
-      "sloc": 3,
-      "functions": 2,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "web/alerts.js"
-      ],
-      "tests": [
-        "web/events.test.js"
       ],
       "coverage": null,
       "findings": [],
