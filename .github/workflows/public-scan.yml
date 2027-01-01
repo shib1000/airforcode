@@ -9,10 +9,14 @@ on:
         required: true
         type: string
       exclude_folders:
-        description: "Optional comma-separated names or relative paths, e.g. examples, docs/samples"
+        description: "Optional comma-separated folder names or relative paths, e.g. examples, tmp"
         required: false
         type: string
         default: ""
+      use_air_defaults:
+        description: "Skip examples and tmp for shib1000/airforcode when the folder list is blank"
+        type: boolean
+        default: true
 
 permissions:
   actions: read

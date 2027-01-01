@@ -13,6 +13,7 @@ from scripts import public_scan as scan
 from scripts import release
 
 URL = "https://github.com/example/demo"
+AIR_URL = "https://github.com/shib1000/airforcode"
 META = dict(full_name="example/demo", visibility="public", private=False, disabled=False,
             default_branch="release/current")
 COMMIT = "a" * 40
@@ -137,26 +138,53 @@ class PublicScan(unittest.TestCase):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 scan.exclusions(raw)
 
-    def run_fixture(self, code, excluded="", extra_files=()):
+    def run_fixture(self, code, excluded="", extra_files=(), *, url=URL, use_air_defaults="true"):
         binary = Path(release.__file__).resolve().parents[1] / "target/release/airforcode"
         if not binary.is_file():
             self.skipTest("Build the release CLI first with make setup")
         version = release.current_version(binary.parents[2])
         event = self.folder / "event.json"
-        event.write_text(json.dumps({"inputs": {"repository_url": URL, "exclude_folders": excluded}}))
+        inputs = {"repository_url": url, "exclude_folders": excluded, "use_air_defaults": use_air_defaults}
+        event.write_text(json.dumps({"inputs": inputs}))
         env = dict(GITHUB_EVENT_PATH=str(event), AIR_VERSION=version, AIR_COMMIT="b" * 40, AIR_ARCHIVE_SHA256="c" * 64,
                    GITHUB_SHA="d" * 40, GITHUB_OUTPUT=str(self.folder / "output"),
                    GITHUB_STEP_SUMMARY=str(self.folder / "summary"))
         data = snapshot([("demo/main.py", code), ("demo/README.md", b"Demo"), *extra_files])
-        replies = [json.dumps(META), COMMIT.encode(), b'{"license":{"spdx_id":"MIT"}}', data]
+        repo = scan.repository(url)
+        meta = {**META, "full_name": repo.lower()}
+        replies = [json.dumps(meta), COMMIT.encode(), b'{"license":{"spdx_id":"MIT"}}', data]
         with patch.dict(os.environ, env), patch.object(scan, "fetch", side_effect=replies) as fetch:
             status = scan.main(binary, self.folder / "result")
         urls = [call.args[0] for call in fetch.call_args_list]
         self.assertTrue(urls[1].endswith("/commits/release%2Fcurrent"))
         self.assertTrue(urls[2].endswith("/license?ref=" + COMMIT))
-        self.assertEqual(urls[3], f"https://codeload.github.com/example/demo/tar.gz/{COMMIT}")
+        self.assertEqual(urls[3], f"https://codeload.github.com/{repo}/tar.gz/{COMMIT}")
         self.assertEqual((self.folder / "output").read_text(), "report_ready=true\n")
         return status, version
+
+    def test_air_defaults_match_the_self_scan(self):
+        extra = [("demo/examples/broken.py", b"def broken("), ("demo/tmp/broken.py", b"def broken(")]
+        status, _ = self.run_fixture(b"value = 42", "  ", extra, url="https://github.com/Shib1000/AirForCode.git/")
+        self.assertEqual(status, 0)
+        report = json.loads((self.folder / "result/report.json").read_bytes())
+        self.assertEqual(report["scope"]["exclude"], ["examples", "tmp"])
+        self.assertEqual([f["path"] for f in report["files"]], ["main.py"])
+        self.assertIn("Excluded paths · `examples`, `tmp`", (self.folder / "summary").read_text())
+
+    def test_custom_list_replaces_air_defaults(self):
+        self.run_fixture(b"value = 42", "docs/samples", url=AIR_URL)
+        report = json.loads((self.folder / "result/report.json").read_bytes())
+        self.assertEqual(report["scope"]["exclude"], ["docs/samples"])
+
+    def test_air_defaults_can_be_disabled(self):
+        self.run_fixture(b"value = 42", url=AIR_URL, use_air_defaults="false")
+        report = json.loads((self.folder / "result/report.json").read_bytes())
+        self.assertEqual(report["scope"]["exclude"], [])
+
+    def test_air_defaults_do_not_apply_to_another_owner(self):
+        self.run_fixture(b"value = 42", url="https://github.com/example/airforcode")
+        report = json.loads((self.folder / "result/report.json").read_bytes())
+        self.assertEqual(report["scope"]["exclude"], [])
 
     def test_exclude_folders_filters_the_scan_and_records_the_exact_scope(self):
         extra = [("demo/examples/broken.py", b"def broken("),
