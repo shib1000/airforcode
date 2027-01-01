@@ -70,7 +70,7 @@ class ReleaseVersion(unittest.TestCase):
 
     def test_refuse_inconsistent_sources_before_writing_anything(self):
         old = release.current_version(self.root)
-        (self.root / "readiness/__init__.py").write_text('__version__ = "unknown"\n')
+        (self.root / "README.md").write_text("AIR for Code **unknown**\n")
         with self.assertRaises(ValueError):
             release.stamp(self.root, release.select_version(old, [], "minor"))
         self.assertEqual(release.current_version(self.root), old)

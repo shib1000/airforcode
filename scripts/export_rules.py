@@ -1,15 +1,16 @@
-"""Freeze the shared rubric for Rust builds. Does not run when cargo builds."""
+"""Export the CI policy as the JSON embedded by the Rust scanner."""
 import json
 from pathlib import Path
+import runpy
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-from readiness.rules import READINESS, SCORE_GUIDE, language_limits, rubric
 
 
 def sync(out, check):
-    policy = {"rubric": rubric(), "languageLimits": language_limits(), "readiness": READINESS, "scoreGuide": SCORE_GUIDE}
+    rules = runpy.run_path(str(ROOT / "readiness/rules.py"))
+    policy = {"rubric": rules["RUBRIC"], "languageLimits": rules["LANGUAGE_LIMITS"],
+              "readiness": rules["READINESS"], "scoreGuide": rules["SCORE_GUIDE"]}
     content = json.dumps(policy, indent=2, ensure_ascii=False) + "\n"
     if check:
         if out.read_text(encoding="utf-8") != content:

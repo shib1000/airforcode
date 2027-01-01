@@ -11,9 +11,11 @@ The production command is a native Rust executable. It embeds the grammars, scor
 5. [Project readiness](../src/readiness.rs) combines the structural summary with test evidence, source sizes, local imports, setup paths and checks on eligible guides. Discovery collects text matches and guide scopes without retaining the text. The versioned `readiness` object is independent of file-level regression checks.
 6. [Report assets](../readiness/web) are embedded at compile time. The dashboard filters the same evidence used by the [terminal](../src/terminal.rs). JSON exports include all files even when the page is filtered.
 
-## Reference implementation
+## Verification
 
-The Python package provides a reference for Python, JavaScript, TypeScript and Go. `make reference-test` checks its own test suite, the example tests, and equality of the two scanners' file evidence, language summaries, readiness dimensions and policies on both fixtures. Rust uses Tree-sitter for Python as well. Parser acceptance, token-based duplicate detection, syntax locations and import resolution can differ on other codebases. Capture a fresh baseline when changing engines.
+Rust implements the scanner for all five languages. `make test` runs the [native tests](../tests/native.rs) against both example projects and compares their JSON with the saved reports. It checks the engine against the Cargo version and ignores the capture timestamp. The comparison covers file evidence, language summaries, readiness dimensions and the scoring policy.
+
+`make tooling-test` uses the Python standard library to test CI and release scripts and run the Python example tests. The public scan workflow uses [a Python script](../scripts/public_scan.py) to validate the request, download a snapshot and invoke the pinned Rust executable. These files appear in the repository’s self-scan alongside the Rust source and viewer.
 
 The policy source is [readiness/rules.py](../readiness/rules.py). After an intentional change run `python3 -B scripts/export_rules.py` and update [scoring.md](scoring.md) and tests. `make lint` checks the snapshot. Rust builds read only the committed JSON and do not invoke the exporter.
 

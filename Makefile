@@ -1,7 +1,7 @@
-.PHONY: setup test lint demo self bundle reference-test baselines verify-baselines
+.PHONY: setup test lint demo self bundle tooling-test baselines verify-baselines
 CARGO := scripts/cargo
 NATIVE := target/release/airforcode
-PYTHON ?= $(if $(wildcard .venv/bin/python),$(CURDIR)/.venv/bin/python,python3)
+PYTHON ?= python3
 ARCHIVES ?=
 
 setup:
@@ -15,11 +15,10 @@ lint:
 	$(CARGO) clippy --all-targets --locked -- -D warnings
 	$(PYTHON) -B scripts/export_rules.py --check
 
-reference-test: setup
+tooling-test: setup
 	$(PYTHON) -B -m unittest discover -s tests
 	cd examples/parcel-service && $(PYTHON) -B -m unittest discover -s tests
 	cd examples/order-tracker && $(PYTHON) -B -m unittest discover -s tools
-	$(PYTHON) -B scripts/check_parity.py
 
 demo: setup
 	$(NATIVE) examples/parcel-service --html reports/parcel-service.html --json reports/parcel-service.json
