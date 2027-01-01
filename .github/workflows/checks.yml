@@ -85,6 +85,15 @@ jobs:
             echo "archive=$archive" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Check macOS and Linux release URLs offline
+        if: runner.os != 'Windows'
+        run: sh tests/detect_air.sh
+
+      - name: Check Windows release URLs offline
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: .\tests\detect_air.ps1
+
       - name: Install the packaged CLI in isolation and verify its reports
         if: inputs.release_version
         env:

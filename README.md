@@ -6,25 +6,64 @@
 
 AIR for Code **0.2.0** is a Rust CLI that scans **Python, JavaScript, TypeScript, Go and Rust** locally. It scores code structure, AI readiness and human readiness, then points to the files, tests and dependencies worth reviewing.
 
+[**Download the latest release**](https://github.com/shib1000/airforcode/releases/latest) · [All releases](https://github.com/shib1000/airforcode/releases)
+
 ![AIR for Code scans your repository locally and produces a readiness report.](docs/images/local-scan.png)
 
 [Quick start](#quick-start) · [Reading the scores](#reading-the-scores) · [Open-source baselines](#open-source-baselines) · [Example review](#why-a-file-can-score-100-and-still-need-review) · [Scoring rules](docs/scoring.md) · [Study guide](docs/study.md)
 
 ## Quick start
 
-From this checkout, point the scanner at a project directory to get all three scores.
+### Find the right download
+
+Open the [latest release](https://github.com/shib1000/airforcode/releases/latest) or use the [shell](scripts/detect_air.sh) or [PowerShell](scripts/detect_air.ps1) detector to print the download URL for your OS and processor. Both scripts work offline. They leave downloading and running AIR to you.
+
+| Platform | Use the version in this checkout | Select a specific release |
+|---|---|---|
+| macOS or Linux | `sh scripts/detect_air.sh` | `sh scripts/detect_air.sh --version 0.1.0` |
+| Windows PowerShell | `.\scripts\detect_air.ps1` | `.\scripts\detect_air.ps1 -Version 0.1.0` |
+
+Open the printed URL to download the archive. A saved detector keeps the version it shipped with. It cannot check whether a requested release exists.
+
+### Run the standalone binary
+
+You can also choose the archive directly under **Assets** on the release page. The standalone executable runs without Rust or Python.
+
+| Platform | Filename ends in |
+|---|---|
+| Mac with Apple silicon | `macos-arm64.tar.gz` |
+| Mac with Intel | `macos-x86_64.tar.gz` |
+| Linux x86-64 | `linux-x86_64.tar.gz` |
+| Windows x86-64 | `windows-x86_64.zip` |
+
+Download `SHA256SUMS` from the same release and [verify the archive](docs/releases.md#verify-a-download). Extract it and open a terminal in the extracted folder. Replace `/path/to/project` with the directory you want to scan. In Windows PowerShell, use `.\airforcode.exe` in place of `./airforcode`.
 
 ```sh
+./airforcode --version
 ./airforcode /path/to/project --html report.html --json report.json
 ```
 
 To skip sample projects and temporary files, repeat `--exclude` for each folder.
 
 ```sh
-./airforcode . --exclude examples --exclude tmp --html report.html --json report.json
+./airforcode /path/to/project --exclude examples --exclude tmp --html report.html --json report.json
 ```
 
 Open `report.html` locally. Choose a dimension to see the evidence behind its score, or select a file to see specific lines to review. The scanner reads source files without running the project. It needs no model, API key or target dependencies.
+
+### Optional prompt and installation
+
+In a build from this checkout, AIR itself can ask for a project path and keep a copy of the executable in a directory of your choice. These options are new since the published v0.2.0 binaries.
+
+```sh
+./airforcode --prompt --install-dir "$HOME/.local/bin" --html report.html
+```
+
+```powershell
+.\airforcode.exe --prompt --install-dir "$HOME\.local\bin" --html report.html
+```
+
+Both options are independent. Omit `--install-dir` for a one-off scan. Choose a directory already on your `PATH` to run `airforcode` from other folders. AIR leaves your shell settings alone and refuses to replace a different executable.
 
 <details>
 <summary>Preview the interactive report for the order tracker</summary>
@@ -34,6 +73,8 @@ Open `report.html` locally. Choose a dimension to see the evidence behind its sc
 Open the [saved HTML report](reports/order-tracker.html) locally to explore it. **Review context** shows test candidates, effects, imports and dependents. **Open scan** loads saved JSON. **Export JSON** saves all languages.
 
 </details>
+
+### Build from source
 
 For a fresh checkout, use current stable Rust (the locked dependencies require at least 1.90), a C compiler and Make. Run `make setup` or `cargo build --release --locked`. The launcher builds in the scanner directory. `make bundle` creates a standalone `dist/airforcode` for the current platform. You can copy that executable into a directory on your PATH and run `airforcode .` without Cargo or Python.
 
@@ -138,6 +179,8 @@ Supply existing reports separately for each ecosystem. For example, if your tool
 
 | Option | Behavior |
 |---|---|
+| `--prompt` | Ask for the project path on standard input. Omit the positional path when using this option. |
+| `--install-dir DIR` | Keep a copy of the running executable in the chosen directory. Existing commands are protected. |
 | `--project-name NAME` | Override the report label without changing the scan root or file matching. |
 | `--language NAME` | Restrict analysis to python, javascript, typescript, go or rust. Repeat to include several. The default includes all five. |
 | `--json FILE` | Write evidence and the rubric as JSON. Use `-` for standard output. |
@@ -175,7 +218,7 @@ The Python reference API checks the Rust scanner’s results for Python, JavaScr
 
 ## Releases
 
-The [release workflow](https://github.com/shib1000/airforcode/actions/workflows/release.yml) builds standalone binaries for macOS (Apple silicon and Intel), Linux x86-64 and Windows x86-64. [Published releases](https://github.com/shib1000/airforcode/releases) include a license in each archive and a `SHA256SUMS` file. The binaries are unsigned.
+The [release workflow](https://github.com/shib1000/airforcode/actions/workflows/release.yml) builds standalone binaries for macOS (Apple silicon and Intel), Linux x86-64 and Windows x86-64. The [latest release](https://github.com/shib1000/airforcode/releases/latest) includes a license in each archive and a `SHA256SUMS` file. The binaries are unsigned.
 
 Releases from `main` require two owner approvals. **release-tests** starts the builds and tests the packaged executables on the sample projects. Linux also rescans all ten open-source baselines. After those checks pass, **release** authorizes the tag and publication. Previews stop after testing. See the [release guide](docs/releases.md) for version selection, approval and verification.
 
