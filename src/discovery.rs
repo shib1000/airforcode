@@ -188,12 +188,16 @@ pub fn environment(path: &Path) -> bool {
     })
 }
 
-const LIMIT: u64 = 1_000_000;
+pub const LIMIT: u64 = 1_000_000;
 pub fn read(path: &Path, python_encoding: bool) -> Result<String> {
     let mut data = Vec::new();
     Input::open(path)?.take(LIMIT + 1).read_to_end(&mut data)?;
+    decode(&data, python_encoding)
+}
+
+pub fn decode(data: &[u8], python_encoding: bool) -> Result<String> {
     ensure!(data.len() <= LIMIT as usize, "Exceeds the 1 MB file limit");
-    let data = data.strip_prefix(&[239, 187, 191]).unwrap_or(&data);
+    let data = data.strip_prefix(&[239, 187, 191]).unwrap_or(data);
     let mut encoding = encoding_rs::UTF_8;
     if python_encoding {
         static COOKIE: LazyLock<regex::Regex> =

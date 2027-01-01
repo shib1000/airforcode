@@ -1,0 +1,76 @@
+[
+  {
+    "edits": [
+      2
+    ],
+    "hidden_passes": 7,
+    "observations": [
+      "failed",
+      "passed"
+    ],
+    "project": "more-itertools",
+    "status": "resolved"
+  },
+  {
+    "edits": [
+      3
+    ],
+    "hidden_passes": 7,
+    "observations": [
+      "failed",
+      "passed"
+    ],
+    "project": "humanize",
+    "status": "resolved"
+  },
+  {
+    "edits": [
+      6
+    ],
+    "hidden_passes": 7,
+    "observations": [
+      "failed",
+      "passed"
+    ],
+    "project": "python-semver",
+    "status": "resolved"
+  },
+  {
+    "edits": [
+      7
+    ],
+    "hidden_passes": 7,
+    "observations": [
+      "failed",
+      "passed"
+    ],
+    "project": "schedule",
+    "status": "resolved"
+  },
+  {
+    "edits": [
+      10
+    ],
+    "hidden_passes": 7,
+    "observations": [
+      "failed",
+      "passed"
+    ],
+    "project": "simplejson",
+    "status": "resolved"
+  },
+  {
+    "edits": [
+      5,
+      16
+    ],
+    "hidden_passes": 7,
+    "observations": [
+      "failed",
+      "failed",
+      "passed"
+    ],
+    "project": "python-semver",
+    "status": "resolved"
+  }
+]

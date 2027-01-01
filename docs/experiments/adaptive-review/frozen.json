@@ -1,0 +1,316 @@
+{
+  "air": "d5b975d570d0694c96540ac68f63d8eff5d2faec1ffcb4051116749c3763d751",
+  "draft": [
+    {
+      "arm": "feedback",
+      "evidence": {
+        "failure": {
+          "actual": "[[1, 2]]",
+          "assertion": "assert list(chunked(iter([1, 2, 3]), 2)) == [[1, 2], [3]]",
+          "expected": "[[1, 2], [3]]",
+          "line": 8
+        },
+        "id": "tests/test_review.py::test_partial_tail",
+        "previous": "passed",
+        "status": "failed"
+      },
+      "excerpt": "b987bdeba9715dafca1915b44362c918953e30caa507b1ff5dff0787932507c2",
+      "extra_bytes": 0,
+      "model": "gpt-6-luna",
+      "project": "more-itertools",
+      "prompt": "09b6596a4dec6c101ffc5647cf6a4785d139b262b8ba8aacf406eaf50854fe11",
+      "seq": 1,
+      "snapshot": "5f3565de0afd817dc469d3685ff590bdc0173e66f9dd6ce9adddb286e1aac9db"
+    },
+    {
+      "arm": "air",
+      "evidence": {
+        "failure": {
+          "actual": "[[1, 2]]",
+          "assertion": "assert list(chunked(iter([1, 2, 3]), 2)) == [[1, 2], [3]]",
+          "expected": "[[1, 2], [3]]",
+          "line": 8
+        },
+        "id": "tests/test_review.py::test_partial_tail",
+        "previous": "passed",
+        "status": "failed"
+      },
+      "excerpt": "b987bdeba9715dafca1915b44362c918953e30caa507b1ff5dff0787932507c2",
+      "extra_bytes": 1430,
+      "model": "gpt-6-luna",
+      "project": "more-itertools",
+      "prompt": "6ead260245d1f3c40ac9696bd5b70851305e65c2333e4f255550c664050672ef",
+      "seq": 2,
+      "snapshot": "5f3565de0afd817dc469d3685ff590bdc0173e66f9dd6ce9adddb286e1aac9db"
+    },
+    {
+      "arm": "air",
+      "evidence": {
+        "failure": {
+          "actual": "'-1000.0 kB'",
+          "assertion": "assert naturalsize(-999999) == '-1.0 MB'",
+          "expected": "'-1.0 MB'",
+          "line": 4
+        },
+        "id": "tests/test_review.py::test_signed_promotion",
+        "previous": "passed",
+        "status": "failed"
+      },
+      "excerpt": "645a973b0bc954f34dcecbbefb6e95c78476b9b7c6f464617279d7b5d679a929",
+      "extra_bytes": 1538,
+      "model": "gpt-6-luna",
+      "project": "humanize",
+      "prompt": "486276da71a699c9c131c90b8e253ab4f98cc6cb2fa25bae761d9d6d53aa9e80",
+      "seq": 3,
+      "snapshot": "debac59c36ca4f27751458c8cfc1281620f575f90969d4a43c2ac7b6c79a7870"
+    },
+    {
+      "arm": "feedback",
+      "evidence": {
+        "failure": {
+          "actual": "'-1000.0 kB'",
+          "assertion": "assert naturalsize(-999999) == '-1.0 MB'",
+          "expected": "'-1.0 MB'",
+          "line": 4
+        },
+        "id": "tests/test_review.py::test_signed_promotion",
+        "previous": "passed",
+        "status": "failed"
+      },
+      "excerpt": "645a973b0bc954f34dcecbbefb6e95c78476b9b7c6f464617279d7b5d679a929",
+      "extra_bytes": 0,
+      "model": "gpt-6-luna",
+      "project": "humanize",
+      "prompt": "418452947e05dc97b9a797c561c787ca26c15067dc9382f9db73ad44d8a1af5f",
+      "seq": 4,
+      "snapshot": "debac59c36ca4f27751458c8cfc1281620f575f90969d4a43c2ac7b6c79a7870"
+    },
+    {
+      "arm": "feedback",
+      "evidence": {
+        "failure": {
+          "actual": "'v3.build.09z'",
+          "assertion": "assert Version._increment_string('v2.build.09z') == 'v2.build.10z'",
+          "expected": "'v2.build.10z'",
+          "line": 4
+        },
+        "id": "tests/test_review.py::test_last_digits",
+        "previous": "passed",
+        "status": "failed"
+      },
+      "excerpt": "d804ebab6462e8b9050287b0dfd62b5f784060c623519856f117c542a88a96ae",
+      "extra_bytes": 0,
+      "model": "gpt-6-luna",
+      "project": "python-semver",
+      "prompt": "9ac93f3428d59468b3b71c982cc9032c4e85f0e7b263478627a854b45def0742",
+      "seq": 5,
+      "snapshot": "47fecc789b51f7d8b3b8169f55332c994556bac4d73cb4b764c4c463b84b474f"
+    },
+    {
+      "arm": "air",
+      "evidence": {
+        "failure": {
+          "actual": "'v3.build.09z'",
+          "assertion": "assert Version._increment_string('v2.build.09z') == 'v2.build.10z'",
+          "expected": "'v2.build.10z'",
+          "line": 4
+        },
+        "id": "tests/test_review.py::test_last_digits",
+        "previous": "passed",
+        "status": "failed"
+      },
+      "excerpt": "d804ebab6462e8b9050287b0dfd62b5f784060c623519856f117c542a88a96ae",
+      "extra_bytes": 1985,
+      "model": "gpt-6-luna",
+      "project": "python-semver",
+      "prompt": "c58ab045b3c4e106742603e64b43eb23de552aa54270d17810d81e789055f268",
+      "seq": 6,
+      "snapshot": "47fecc789b51f7d8b3b8169f55332c994556bac4d73cb4b764c4c463b84b474f"
+    },
+    {
+      "arm": "air",
+      "evidence": {
+        "failure": {
+          "actual": "3",
+          "assertion": "assert len(scheduler.get_jobs(0)) == 1",
+          "expected": "1",
+          "line": 7
+        },
+        "id": "tests/test_review.py::test_zero_tag",
+        "previous": "passed",
+        "status": "failed"
+      },
+      "excerpt": "ee671e39fdc412794cc9fe57f6aefd8542a8384c9f7aafb747f0b69621403f19",
+      "extra_bytes": 1669,
+      "model": "gpt-6-luna",
+      "project": "schedule",
+      "prompt": "828957522d97aa68fe041f4ceba953a2a5dbc2eae0990634393069b443da14f1",
+      "seq": 7,
+      "snapshot": "7ab3902f185930a769ef1f3b4550e0c6bbb37ed452c8c28edd3ac1969beb3b4d"
+    },
+    {
+      "arm": "feedback",
+      "evidence": {
+        "failure": {
+          "actual": "3",
+          "assertion": "assert len(scheduler.get_jobs(0)) == 1",
+          "expected": "1",
+          "line": 7
+        },
+        "id": "tests/test_review.py::test_zero_tag",
+        "previous": "passed",
+        "status": "failed"
+      },
+      "excerpt": "ee671e39fdc412794cc9fe57f6aefd8542a8384c9f7aafb747f0b69621403f19",
+      "extra_bytes": 0,
+      "model": "gpt-6-luna",
+      "project": "schedule",
+      "prompt": "9b77ca2a5abde2fb2aff641cd3c4bca4025942e5bc3d617af6da7c92dc04fcf5",
+      "seq": 8,
+      "snapshot": "7ab3902f185930a769ef1f3b4550e0c6bbb37ed452c8c28edd3ac1969beb3b4d"
+    },
+    {
+      "arm": "feedback",
+      "evidence": {
+        "failure": {
+          "actual": "'1.23'",
+          "assertion": "assert _encode_decimal(Decimal('1.2300'), str) == '1.2300'",
+          "expected": "'1.2300'",
+          "line": 6
+        },
+        "id": "tests/test_review.py::test_fractional_zeros",
+        "previous": "passed",
+        "status": "failed"
+      },
+      "excerpt": "bd82689ca0d2ff54a8f8881915e27f036de83839bacc32210dbc2e9f58628188",
+      "extra_bytes": 0,
+      "model": "gpt-6-luna",
+      "project": "simplejson",
+      "prompt": "0ec18ce36cb9abcd200acc1407597ce21c51369d0699058b8fde956dff1ec1a0",
+      "seq": 9,
+      "snapshot": "9222ce4d7a1756c6969bcbecef2b4d5d4154bbd7fd984cf2bd8d579ecead4961"
+    },
+    {
+      "arm": "air",
+      "evidence": {
+        "failure": {
+          "actual": "'1.23'",
+          "assertion": "assert _encode_decimal(Decimal('1.2300'), str) == '1.2300'",
+          "expected": "'1.2300'",
+          "line": 6
+        },
+        "id": "tests/test_review.py::test_fractional_zeros",
+        "previous": "passed",
+        "status": "failed"
+      },
+      "excerpt": "bd82689ca0d2ff54a8f8881915e27f036de83839bacc32210dbc2e9f58628188",
+      "extra_bytes": 2296,
+      "model": "gpt-6-luna",
+      "project": "simplejson",
+      "prompt": "b0eefa6794a06676e54dd49c6f6b0aa7eab720f19a64ebd6faffa1b90f48c561",
+      "seq": 10,
+      "snapshot": "9222ce4d7a1756c6969bcbecef2b4d5d4154bbd7fd984cf2bd8d579ecead4961"
+    }
+  ],
+  "inputs": {
+    "adaptive_benchmark/packets.py": "d20b90143f33ac52797b5cab43b3231424e2ac835af06c1847a44d61d4a24fd2",
+    "adaptive_benchmark/protocol.md": "097dca591b293bd4061a25784dc34379fe4448004ef8fb3489ce1c0fedcd59c1",
+    "adaptive_benchmark/study.py": "31daa40ef7c7ff7c07455cabe48719c87c469deb82bf1e78e41e00bad18fd398",
+    "phase_benchmark/analysis/grade.py": "27ae7a5ad1fed0fac8d1cab5de95969df785ba86ca4cba59aa312340a05206d9",
+    "phase_benchmark/prompt.txt": "1b1a0d45b60e421a68ba6b11dc24bcf51f7f97d5c87f0b178f211f62b0e9940d",
+    "phase_benchmark/protocol.md": "1cfa5df17068ccb08e8a8f81220201f33f2465cae8ddb3301919252c9968fea6",
+    "phase_benchmark/run.py": "df6d7fe22da94e1ea08fd8d9c0c8e9abc63e2aac26282d0c8a026d37b4553ca5",
+    "review_benchmark/README.md": "e9adc839d22d95c1e9697d138d5282b8f9178fb5e83a81c213771254f9eb2e93",
+    "review_benchmark/audit.py": "a634e9849641ede5b30df268cdcb571c1dbad36b8953bad5a19c03fc54a0ac49",
+    "review_benchmark/cases.py": "1cbf16f09e899410e549743ccc480cf2d9f1e94bdc71a2adccdd61d96df34ec4",
+    "review_benchmark/fixtures.py": "0fee3cb9c215aacb6fef6c00e9806ed144fa47025b9f5e6fa27328f9ccf3100b",
+    "review_benchmark/isolate.py": "acb5c1bbbc7aaa9cf6b2fad38c7c4d5180b76e7dbd6d7cc5c2a30e72d39961f9",
+    "review_benchmark/prompt.txt": "ab58db27a751b0b4fc160c7dc465ec63d1abd8a4092ea7145fa923e01d90dfbf",
+    "review_benchmark/protocol.md": "32c3ce872c2992faa7dc533c779c39caa93a4748e28cbf49f04118a7a873cd28",
+    "review_benchmark/schema.json": "ac8715485f2514fdc2df21af7d5ab33a0bf18f4f00777f047bf609bb7dd5c872",
+    "review_benchmark/score.py": "984eee225f9635b2dc876726a82c24da1a7d160e02e11cf92e60d8067c0d944c",
+    "review_benchmark/trial.py": "c7f55e27609f82919fb0adfa871d21201d0f854974916ec476dc67a58611cd4d"
+  },
+  "order": [
+    [
+      "more-itertools",
+      "feedback"
+    ],
+    [
+      "more-itertools",
+      "air"
+    ],
+    [
+      "humanize",
+      "air"
+    ],
+    [
+      "humanize",
+      "feedback"
+    ],
+    [
+      "python-semver",
+      "feedback"
+    ],
+    [
+      "python-semver",
+      "air"
+    ],
+    [
+      "schedule",
+      "air"
+    ],
+    [
+      "schedule",
+      "feedback"
+    ],
+    [
+      "simplejson",
+      "feedback"
+    ],
+    [
+      "simplejson",
+      "air"
+    ],
+    [
+      "simplejson",
+      "air"
+    ],
+    [
+      "simplejson",
+      "feedback"
+    ],
+    [
+      "schedule",
+      "feedback"
+    ],
+    [
+      "schedule",
+      "air"
+    ],
+    [
+      "python-semver",
+      "air"
+    ],
+    [
+      "python-semver",
+      "feedback"
+    ],
+    [
+      "humanize",
+      "feedback"
+    ],
+    [
+      "humanize",
+      "air"
+    ],
+    [
+      "more-itertools",
+      "air"
+    ],
+    [
+      "more-itertools",
+      "feedback"
+    ]
+  ]
+}

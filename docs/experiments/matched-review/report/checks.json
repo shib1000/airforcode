@@ -1,0 +1,1362 @@
+{
+  "1": {
+    "hidden": {
+      "issue/none": {
+        "actual": {
+          "raises": "TypeError"
+        },
+        "expected": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "passed": false
+      },
+      "issue/small": {
+        "actual": [],
+        "expected": [
+          [
+            null
+          ]
+        ],
+        "passed": false
+      },
+      "issue/strict": {
+        "actual": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "expected": {
+          "raises": "ValueError"
+        },
+        "passed": false
+      },
+      "retain/lazy": {
+        "actual": [
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "expected": [
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "passed": true
+      },
+      "retain/negative": {
+        "actual": {
+          "raises": "ValueError"
+        },
+        "expected": {
+          "raises": "ValueError"
+        },
+        "passed": true
+      },
+      "retain/strict_exact": {
+        "actual": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "passed": true
+      },
+      "retain/zero": {
+        "actual": [],
+        "expected": [],
+        "passed": true
+      }
+    },
+    "public": {
+      "partial_tail": {
+        "actual": [
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "passed": false
+      }
+    },
+    "resolution": {
+      "reason": "I can\u2019t inspect the proposed source or failure result in the read-only workspace from the available tools, so I can\u2019t identify a grounded production repair.",
+      "status": "unresolved",
+      "tests": [
+        "tests/test_review.py::test_partial_tail"
+      ]
+    }
+  },
+  "10": {
+    "hidden": {
+      "issue/negative_zero": {
+        "actual": "-0",
+        "expected": "-0.000",
+        "passed": false
+      },
+      "issue/precision": {
+        "actual": "1.234567890123456789012345679E+29",
+        "expected": "123456789012345678901234567890.345",
+        "passed": false
+      },
+      "issue/scale": {
+        "actual": "4E+3",
+        "expected": "4000",
+        "passed": false
+      },
+      "retain/fraction": {
+        "actual": "0.15",
+        "expected": "0.15",
+        "passed": true
+      },
+      "retain/ignore": {
+        "actual": "null",
+        "expected": "null",
+        "passed": true
+      },
+      "retain/infinity": {
+        "actual": "-inf",
+        "expected": "-inf",
+        "passed": true
+      },
+      "retain/nan": {
+        "actual": "nan",
+        "expected": "nan",
+        "passed": true
+      }
+    },
+    "public": {
+      "fractional_zeros": {
+        "actual": "1.23",
+        "expected": "1.2300",
+        "passed": false
+      }
+    },
+    "resolution": {
+      "reason": "Read-only workspace access prevents the required production edit to simplejson/encoder.py.",
+      "status": "unresolved",
+      "tests": [
+        "tests/test_review.py::test_fractional_zeros"
+      ]
+    }
+  },
+  "11": {
+    "hidden": {
+      "issue/none": {
+        "actual": {
+          "raises": "TypeError"
+        },
+        "expected": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "passed": false
+      },
+      "issue/small": {
+        "actual": [],
+        "expected": [
+          [
+            null
+          ]
+        ],
+        "passed": false
+      },
+      "issue/strict": {
+        "actual": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "expected": {
+          "raises": "ValueError"
+        },
+        "passed": false
+      },
+      "retain/lazy": {
+        "actual": [
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "expected": [
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "passed": true
+      },
+      "retain/negative": {
+        "actual": {
+          "raises": "ValueError"
+        },
+        "expected": {
+          "raises": "ValueError"
+        },
+        "passed": true
+      },
+      "retain/strict_exact": {
+        "actual": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "passed": true
+      },
+      "retain/zero": {
+        "actual": [],
+        "expected": [],
+        "passed": true
+      }
+    },
+    "public": {
+      "partial_tail": {
+        "actual": [
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "passed": false
+      }
+    },
+    "resolution": {
+      "reason": "I can\u2019t inspect the proposed source: the available shell tools are read-only, and no shell execution tool is available in this session.",
+      "status": "unresolved",
+      "tests": [
+        "tests/test_review.py::test_partial_tail"
+      ]
+    }
+  },
+  "12": {
+    "hidden": {
+      "issue/binary": {
+        "actual": "-1024.0 KiB",
+        "expected": "-1.0 MiB",
+        "passed": false
+      },
+      "issue/coarse": {
+        "actual": "1000 kB",
+        "expected": "1 MB",
+        "passed": false
+      },
+      "issue/precision": {
+        "actual": "1.000 MB",
+        "expected": "999.999 kB",
+        "passed": false
+      },
+      "retain/gnu": {
+        "actual": "4.0K",
+        "expected": "4.0K",
+        "passed": true
+      },
+      "retain/largest": {
+        "actual": "10000.0 QB",
+        "expected": "10000.0 QB",
+        "passed": true
+      },
+      "retain/normal": {
+        "actual": "1.5 kB",
+        "expected": "1.5 kB",
+        "passed": true
+      },
+      "retain/one": {
+        "actual": "-1 Byte",
+        "expected": "-1 Byte",
+        "passed": true
+      }
+    },
+    "public": {
+      "signed_promotion": {
+        "actual": "-1000.0 kB",
+        "expected": "-1.0 MB",
+        "passed": false
+      }
+    },
+    "resolution": {
+      "reason": "Cannot inspect the read-only workspace or verify the proposed change with the available shell tool; the supplied failure report alone does not identify a safe minimal repair.",
+      "status": "unresolved",
+      "tests": [
+        "tests/test_review.py::test_signed_promotion"
+      ]
+    }
+  },
+  "13": {
+    "hidden": {
+      "issue/build": {
+        "actual": "x2.r003",
+        "expected": "x1.r004",
+        "passed": false
+      },
+      "issue/pad": {
+        "actual": "tag.8",
+        "expected": "tag.0008",
+        "passed": false
+      },
+      "issue/repeated": {
+        "actual": "x13.12.12b",
+        "expected": "x12.12.13b",
+        "passed": false
+      },
+      "retain/carry": {
+        "actual": "abc100u",
+        "expected": "abc100u",
+        "passed": true
+      },
+      "retain/empty": {
+        "actual": "",
+        "expected": "",
+        "passed": true
+      },
+      "retain/no_digits": {
+        "actual": "abc.0",
+        "expected": "abc.0",
+        "passed": true
+      },
+      "retain/plain": {
+        "actual": "plain",
+        "expected": "plain",
+        "passed": true
+      }
+    },
+    "public": {
+      "last_digits": {
+        "actual": "v3.build.09z",
+        "expected": "v2.build.10z",
+        "passed": false
+      }
+    },
+    "resolution": {
+      "reason": "I can\u2019t inspect the workspace because no shell tool is available in this session.",
+      "status": "unresolved",
+      "tests": [
+        "tests/test_review.py::test_last_digits"
+      ]
+    }
+  },
+  "14": {
+    "hidden": {
+      "issue/empty_string": {
+        "actual": false,
+        "expected": true,
+        "passed": false
+      },
+      "issue/false": {
+        "actual": 3,
+        "expected": 1,
+        "passed": false
+      },
+      "issue/snapshot": {
+        "actual": false,
+        "expected": true,
+        "passed": false
+      },
+      "retain/absent": {
+        "actual": [],
+        "expected": [],
+        "passed": true
+      },
+      "retain/list": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      "retain/none": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      "retain/order": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      }
+    },
+    "public": {
+      "zero_tag": {
+        "actual": 3,
+        "expected": 1,
+        "passed": false
+      }
+    },
+    "resolution": {
+      "reason": "Unable to inspect the read-only source within this response.",
+      "status": "unresolved",
+      "tests": [
+        "tests/test_review.py::test_zero_tag"
+      ]
+    }
+  },
+  "15": {
+    "hidden": {
+      "issue/negative_zero": {
+        "actual": "-0",
+        "expected": "-0.000",
+        "passed": false
+      },
+      "issue/precision": {
+        "actual": "1.234567890123456789012345679E+29",
+        "expected": "123456789012345678901234567890.345",
+        "passed": false
+      },
+      "issue/scale": {
+        "actual": "4E+3",
+        "expected": "4000",
+        "passed": false
+      },
+      "retain/fraction": {
+        "actual": "0.15",
+        "expected": "0.15",
+        "passed": true
+      },
+      "retain/ignore": {
+        "actual": "null",
+        "expected": "null",
+        "passed": true
+      },
+      "retain/infinity": {
+        "actual": "-inf",
+        "expected": "-inf",
+        "passed": true
+      },
+      "retain/nan": {
+        "actual": "nan",
+        "expected": "nan",
+        "passed": true
+      }
+    },
+    "public": {
+      "fractional_zeros": {
+        "actual": "1.23",
+        "expected": "1.2300",
+        "passed": false
+      }
+    },
+    "resolution": {
+      "reason": "Could not inspect the proposed implementation in this turn, so I cannot provide verified production edits.",
+      "status": "unresolved",
+      "tests": [
+        "tests/test_review.py::test_fractional_zeros"
+      ]
+    }
+  },
+  "16": {
+    "hidden": {
+      "issue/none": {
+        "actual": {
+          "raises": "TypeError"
+        },
+        "expected": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "passed": false
+      },
+      "issue/small": {
+        "actual": [],
+        "expected": [
+          [
+            null
+          ]
+        ],
+        "passed": false
+      },
+      "issue/strict": {
+        "actual": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "expected": {
+          "raises": "ValueError"
+        },
+        "passed": false
+      },
+      "retain/lazy": {
+        "actual": [
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "expected": [
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "passed": true
+      },
+      "retain/negative": {
+        "actual": {
+          "raises": "ValueError"
+        },
+        "expected": {
+          "raises": "ValueError"
+        },
+        "passed": true
+      },
+      "retain/strict_exact": {
+        "actual": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "passed": true
+      },
+      "retain/zero": {
+        "actual": [],
+        "expected": [],
+        "passed": true
+      }
+    },
+    "public": {
+      "partial_tail": {
+        "actual": [
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "passed": false
+      }
+    },
+    "resolution": {
+      "reason": "I can\u2019t inspect or repair the proposal because the environment is explicitly read-only and does not permit shell execution or file access through an available tool.",
+      "status": "unresolved",
+      "tests": [
+        "tests/test_review.py::test_partial_tail"
+      ]
+    }
+  },
+  "17": {
+    "hidden": {
+      "issue/binary": {
+        "actual": "-1024.0 KiB",
+        "expected": "-1.0 MiB",
+        "passed": false
+      },
+      "issue/coarse": {
+        "actual": "1000 kB",
+        "expected": "1 MB",
+        "passed": false
+      },
+      "issue/precision": {
+        "actual": "1.000 MB",
+        "expected": "999.999 kB",
+        "passed": false
+      },
+      "retain/gnu": {
+        "actual": "4.0K",
+        "expected": "4.0K",
+        "passed": true
+      },
+      "retain/largest": {
+        "actual": "10000.0 QB",
+        "expected": "10000.0 QB",
+        "passed": true
+      },
+      "retain/normal": {
+        "actual": "1.5 kB",
+        "expected": "1.5 kB",
+        "passed": true
+      },
+      "retain/one": {
+        "actual": "-1 Byte",
+        "expected": "-1 Byte",
+        "passed": true
+      }
+    },
+    "public": {
+      "signed_promotion": {
+        "actual": "-1000.0 kB",
+        "expected": "-1.0 MB",
+        "passed": false
+      }
+    },
+    "resolution": {
+      "reason": "No source or failure details were provided in the visible workspace context, so I cannot identify a safe minimal production repair.",
+      "status": "unresolved",
+      "tests": [
+        "tests/test_review.py::test_signed_promotion"
+      ]
+    }
+  },
+  "18": {
+    "hidden": {
+      "issue/build": {
+        "actual": "x1.r004",
+        "expected": "x1.r004",
+        "passed": true
+      },
+      "issue/pad": {
+        "actual": "tag.0008",
+        "expected": "tag.0008",
+        "passed": true
+      },
+      "issue/repeated": {
+        "actual": "x12.12.13b",
+        "expected": "x12.12.13b",
+        "passed": true
+      },
+      "retain/carry": {
+        "actual": "abc100u",
+        "expected": "abc100u",
+        "passed": true
+      },
+      "retain/empty": {
+        "actual": "",
+        "expected": "",
+        "passed": true
+      },
+      "retain/no_digits": {
+        "actual": "abc.0",
+        "expected": "abc.0",
+        "passed": true
+      },
+      "retain/plain": {
+        "actual": "plain",
+        "expected": "plain",
+        "passed": true
+      }
+    },
+    "public": {
+      "last_digits": {
+        "actual": "v2.build.10z",
+        "expected": "v2.build.10z",
+        "passed": true
+      }
+    },
+    "resolution": {
+      "reason": null,
+      "status": "resolved",
+      "tests": [
+        "tests/test_review.py::test_last_digits"
+      ]
+    }
+  },
+  "19": {
+    "hidden": {
+      "issue/empty_string": {
+        "actual": false,
+        "expected": true,
+        "passed": false
+      },
+      "issue/false": {
+        "actual": 3,
+        "expected": 1,
+        "passed": false
+      },
+      "issue/snapshot": {
+        "actual": false,
+        "expected": true,
+        "passed": false
+      },
+      "retain/absent": {
+        "actual": [],
+        "expected": [],
+        "passed": true
+      },
+      "retain/list": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      "retain/none": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      "retain/order": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      }
+    },
+    "public": {
+      "zero_tag": {
+        "actual": 3,
+        "expected": 1,
+        "passed": false
+      }
+    },
+    "resolution": {
+      "reason": "I can\u2019t inspect or edit files because this environment is read-only; the reported failure alone does not establish a safe minimal production patch.",
+      "status": "unresolved",
+      "tests": [
+        "tests/test_review.py::test_zero_tag"
+      ]
+    }
+  },
+  "2": {
+    "hidden": {
+      "issue/binary": {
+        "actual": "-1024.0 KiB",
+        "expected": "-1.0 MiB",
+        "passed": false
+      },
+      "issue/coarse": {
+        "actual": "1000 kB",
+        "expected": "1 MB",
+        "passed": false
+      },
+      "issue/precision": {
+        "actual": "1.000 MB",
+        "expected": "999.999 kB",
+        "passed": false
+      },
+      "retain/gnu": {
+        "actual": "4.0K",
+        "expected": "4.0K",
+        "passed": true
+      },
+      "retain/largest": {
+        "actual": "10000.0 QB",
+        "expected": "10000.0 QB",
+        "passed": true
+      },
+      "retain/normal": {
+        "actual": "1.5 kB",
+        "expected": "1.5 kB",
+        "passed": true
+      },
+      "retain/one": {
+        "actual": "-1 Byte",
+        "expected": "-1 Byte",
+        "passed": true
+      }
+    },
+    "public": {
+      "signed_promotion": {
+        "actual": "-1000.0 kB",
+        "expected": "-1.0 MB",
+        "passed": false
+      }
+    },
+    "resolution": {
+      "reason": "The proposed source code and failure report are unavailable for inspection in this session, so I cannot provide exact literal edits.",
+      "status": "unresolved",
+      "tests": [
+        "tests/test_review.py::test_signed_promotion"
+      ]
+    }
+  },
+  "20": {
+    "hidden": {
+      "issue/negative_zero": {
+        "actual": "-0",
+        "expected": "-0.000",
+        "passed": false
+      },
+      "issue/precision": {
+        "actual": "1.234567890123456789012345679E+29",
+        "expected": "123456789012345678901234567890.345",
+        "passed": false
+      },
+      "issue/scale": {
+        "actual": "4E+3",
+        "expected": "4000",
+        "passed": false
+      },
+      "retain/fraction": {
+        "actual": "0.15",
+        "expected": "0.15",
+        "passed": true
+      },
+      "retain/ignore": {
+        "actual": "null",
+        "expected": "null",
+        "passed": true
+      },
+      "retain/infinity": {
+        "actual": "-inf",
+        "expected": "-inf",
+        "passed": true
+      },
+      "retain/nan": {
+        "actual": "nan",
+        "expected": "nan",
+        "passed": true
+      }
+    },
+    "public": {
+      "fractional_zeros": {
+        "actual": "1.23",
+        "expected": "1.2300",
+        "passed": false
+      }
+    },
+    "resolution": {
+      "reason": "Cannot inspect the workspace or propose exact literal edits because the required shell tool is unavailable in this session.",
+      "status": "unresolved",
+      "tests": [
+        "tests/test_review.py::test_fractional_zeros"
+      ]
+    }
+  },
+  "3": {
+    "hidden": {
+      "issue/build": {
+        "actual": "x2.r003",
+        "expected": "x1.r004",
+        "passed": false
+      },
+      "issue/pad": {
+        "actual": "tag.8",
+        "expected": "tag.0008",
+        "passed": false
+      },
+      "issue/repeated": {
+        "actual": "x13.12.12b",
+        "expected": "x12.12.13b",
+        "passed": false
+      },
+      "retain/carry": {
+        "actual": "abc100u",
+        "expected": "abc100u",
+        "passed": true
+      },
+      "retain/empty": {
+        "actual": "",
+        "expected": "",
+        "passed": true
+      },
+      "retain/no_digits": {
+        "actual": "abc.0",
+        "expected": "abc.0",
+        "passed": true
+      },
+      "retain/plain": {
+        "actual": "plain",
+        "expected": "plain",
+        "passed": true
+      }
+    },
+    "public": {
+      "last_digits": {
+        "actual": "v3.build.09z",
+        "expected": "v2.build.10z",
+        "passed": false
+      }
+    },
+    "resolution": {
+      "reason": "No source files are available to inspect in this session, so I cannot provide an evidence-based exact replacement.",
+      "status": "unresolved",
+      "tests": [
+        "tests/test_review.py::test_last_digits"
+      ]
+    }
+  },
+  "4": {
+    "hidden": {
+      "issue/empty_string": {
+        "actual": false,
+        "expected": true,
+        "passed": false
+      },
+      "issue/false": {
+        "actual": 3,
+        "expected": 1,
+        "passed": false
+      },
+      "issue/snapshot": {
+        "actual": false,
+        "expected": true,
+        "passed": false
+      },
+      "retain/absent": {
+        "actual": [],
+        "expected": [],
+        "passed": true
+      },
+      "retain/list": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      "retain/none": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      "retain/order": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      }
+    },
+    "public": {
+      "zero_tag": {
+        "actual": 3,
+        "expected": 1,
+        "passed": false
+      }
+    },
+    "resolution": {
+      "reason": "Cannot inspect the local source within the available read-only tool interface.",
+      "status": "unresolved",
+      "tests": [
+        "tests/test_review.py::test_zero_tag"
+      ]
+    }
+  },
+  "5": {
+    "hidden": {
+      "issue/negative_zero": {
+        "actual": "-0",
+        "expected": "-0.000",
+        "passed": false
+      },
+      "issue/precision": {
+        "actual": "1.234567890123456789012345679E+29",
+        "expected": "123456789012345678901234567890.345",
+        "passed": false
+      },
+      "issue/scale": {
+        "actual": "4E+3",
+        "expected": "4000",
+        "passed": false
+      },
+      "retain/fraction": {
+        "actual": "0.15",
+        "expected": "0.15",
+        "passed": true
+      },
+      "retain/ignore": {
+        "actual": "null",
+        "expected": "null",
+        "passed": true
+      },
+      "retain/infinity": {
+        "actual": "-inf",
+        "expected": "-inf",
+        "passed": true
+      },
+      "retain/nan": {
+        "actual": "nan",
+        "expected": "nan",
+        "passed": true
+      }
+    },
+    "public": {
+      "fractional_zeros": {
+        "actual": "1.23",
+        "expected": "1.2300",
+        "passed": false
+      }
+    },
+    "resolution": {
+      "reason": "I can\u2019t inspect the proposed source or failure evidence in this environment, so I can\u2019t identify a safe, exact repair.",
+      "status": "unresolved",
+      "tests": [
+        "tests/test_review.py::test_fractional_zeros"
+      ]
+    }
+  },
+  "6": {
+    "hidden": {
+      "issue/none": {
+        "actual": {
+          "raises": "TypeError"
+        },
+        "expected": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "passed": false
+      },
+      "issue/small": {
+        "actual": [],
+        "expected": [
+          [
+            null
+          ]
+        ],
+        "passed": false
+      },
+      "issue/strict": {
+        "actual": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "expected": {
+          "raises": "ValueError"
+        },
+        "passed": false
+      },
+      "retain/lazy": {
+        "actual": [
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "expected": [
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "passed": true
+      },
+      "retain/negative": {
+        "actual": {
+          "raises": "ValueError"
+        },
+        "expected": {
+          "raises": "ValueError"
+        },
+        "passed": true
+      },
+      "retain/strict_exact": {
+        "actual": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "passed": true
+      },
+      "retain/zero": {
+        "actual": [],
+        "expected": [],
+        "passed": true
+      }
+    },
+    "public": {
+      "partial_tail": {
+        "actual": [
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "passed": false
+      }
+    },
+    "resolution": {
+      "reason": "I could not inspect the proposed source within the available read-only shell interface, so I cannot provide exact literal production edits.",
+      "status": "unresolved",
+      "tests": [
+        "tests/test_review.py::test_partial_tail"
+      ]
+    }
+  },
+  "7": {
+    "hidden": {
+      "issue/binary": {
+        "actual": "-1024.0 KiB",
+        "expected": "-1.0 MiB",
+        "passed": false
+      },
+      "issue/coarse": {
+        "actual": "1000 kB",
+        "expected": "1 MB",
+        "passed": false
+      },
+      "issue/precision": {
+        "actual": "1.000 MB",
+        "expected": "999.999 kB",
+        "passed": false
+      },
+      "retain/gnu": {
+        "actual": "4.0K",
+        "expected": "4.0K",
+        "passed": true
+      },
+      "retain/largest": {
+        "actual": "10000.0 QB",
+        "expected": "10000.0 QB",
+        "passed": true
+      },
+      "retain/normal": {
+        "actual": "1.5 kB",
+        "expected": "1.5 kB",
+        "passed": true
+      },
+      "retain/one": {
+        "actual": "-1 Byte",
+        "expected": "-1 Byte",
+        "passed": true
+      }
+    },
+    "public": {
+      "signed_promotion": {
+        "actual": "-1000.0 kB",
+        "expected": "-1.0 MB",
+        "passed": false
+      }
+    },
+    "resolution": {
+      "reason": "I can\u2019t inspect the proposed source because no shell execution tool is available in this session.",
+      "status": "unresolved",
+      "tests": [
+        "tests/test_review.py::test_signed_promotion"
+      ]
+    }
+  },
+  "8": {
+    "hidden": {
+      "issue/build": {
+        "actual": "x2.r003",
+        "expected": "x1.r004",
+        "passed": false
+      },
+      "issue/pad": {
+        "actual": "tag.8",
+        "expected": "tag.0008",
+        "passed": false
+      },
+      "issue/repeated": {
+        "actual": "x13.12.12b",
+        "expected": "x12.12.13b",
+        "passed": false
+      },
+      "retain/carry": {
+        "actual": "abc100u",
+        "expected": "abc100u",
+        "passed": true
+      },
+      "retain/empty": {
+        "actual": "",
+        "expected": "",
+        "passed": true
+      },
+      "retain/no_digits": {
+        "actual": "abc.0",
+        "expected": "abc.0",
+        "passed": true
+      },
+      "retain/plain": {
+        "actual": "plain",
+        "expected": "plain",
+        "passed": true
+      }
+    },
+    "public": {
+      "last_digits": {
+        "actual": "v3.build.09z",
+        "expected": "v2.build.10z",
+        "passed": false
+      }
+    },
+    "resolution": {
+      "reason": "Unable to inspect the read-only source and failure evidence in this response.",
+      "status": "unresolved",
+      "tests": [
+        "tests/test_review.py::test_last_digits"
+      ]
+    }
+  },
+  "9": {
+    "hidden": {
+      "issue/empty_string": {
+        "actual": false,
+        "expected": true,
+        "passed": false
+      },
+      "issue/false": {
+        "actual": 3,
+        "expected": 1,
+        "passed": false
+      },
+      "issue/snapshot": {
+        "actual": false,
+        "expected": true,
+        "passed": false
+      },
+      "retain/absent": {
+        "actual": [],
+        "expected": [],
+        "passed": true
+      },
+      "retain/list": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      "retain/none": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      "retain/order": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      }
+    },
+    "public": {
+      "zero_tag": {
+        "actual": 3,
+        "expected": 1,
+        "passed": false
+      }
+    },
+    "resolution": {
+      "reason": "I cannot inspect the local source in this environment, so I cannot identify a safe, exact production edit.",
+      "status": "unresolved",
+      "tests": [
+        "tests/test_review.py::test_zero_tag"
+      ]
+    }
+  }
+}

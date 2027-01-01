@@ -1,0 +1,119 @@
+{
+  "broken": "9222ce4d7a1756c6969bcbecef2b4d5d4154bbd7fd984cf2bd8d579ecead4961",
+  "commit": "d6852ee5b7847ee635c9ccb8f1cdce3da6ac3f5e",
+  "controls": {
+    "broken": {
+      "hidden": {
+        "issue/negative_zero": {
+          "actual": "-0",
+          "expected": "-0.000",
+          "passed": false
+        },
+        "issue/precision": {
+          "actual": "1.234567890123456789012345679E+29",
+          "expected": "123456789012345678901234567890.345",
+          "passed": false
+        },
+        "issue/scale": {
+          "actual": "4E+3",
+          "expected": "4000",
+          "passed": false
+        },
+        "retain/fraction": {
+          "actual": "0.15",
+          "expected": "0.15",
+          "passed": true
+        },
+        "retain/ignore": {
+          "actual": "null",
+          "expected": "null",
+          "passed": true
+        },
+        "retain/infinity": {
+          "actual": "-inf",
+          "expected": "-inf",
+          "passed": true
+        },
+        "retain/nan": {
+          "actual": "nan",
+          "expected": "nan",
+          "passed": true
+        }
+      },
+      "public": {
+        "fractional_zeros": {
+          "actual": "1.23",
+          "expected": "1.2300",
+          "passed": false
+        }
+      }
+    },
+    "original": {
+      "hidden": {
+        "issue/negative_zero": {
+          "actual": "-0.000",
+          "expected": "-0.000",
+          "passed": true
+        },
+        "issue/precision": {
+          "actual": "123456789012345678901234567890.345",
+          "expected": "123456789012345678901234567890.345",
+          "passed": true
+        },
+        "issue/scale": {
+          "actual": "4000",
+          "expected": "4000",
+          "passed": true
+        },
+        "retain/fraction": {
+          "actual": "0.15",
+          "expected": "0.15",
+          "passed": true
+        },
+        "retain/ignore": {
+          "actual": "null",
+          "expected": "null",
+          "passed": true
+        },
+        "retain/infinity": {
+          "actual": "-inf",
+          "expected": "-inf",
+          "passed": true
+        },
+        "retain/nan": {
+          "actual": "nan",
+          "expected": "nan",
+          "passed": true
+        }
+      },
+      "public": {
+        "fractional_zeros": {
+          "actual": "1.2300",
+          "expected": "1.2300",
+          "passed": true
+        }
+      }
+    }
+  },
+  "evidence": {
+    "failure": {
+      "actual": "'1.23'",
+      "assertion": "assert _encode_decimal(Decimal('1.2300'), str) == '1.2300'",
+      "expected": "'1.2300'",
+      "line": 6
+    },
+    "id": "tests/test_review.py::test_fractional_zeros",
+    "previous": "passed",
+    "status": "failed"
+  },
+  "issue": "Repair Decimal encoding after a formatting refactor. Preserve the original finite representation and precision. Non-finite values must still go through the caller's float policy.",
+  "notes": {
+    "current": "Verification failed \u00b7 1 failed, 0 pending, 0 skipped\nFix the failures and rerun, or declare UNRESOLVED with a reason. Do not accept unchanged.\nsimplejson/encoder.py:60  _encode_decimal\nREGRESSION  tests/test_review.py::test_fractional_zeros L6\n  assertion  \"assert _encode_decimal(Decimal('1.2300'), str) == '1.2300'\"\n  expected  \"'1.2300'\"\n  actual  \"'1.23'\"",
+    "feedback": "{\"id\": \"tests/test_review.py::test_fractional_zeros\", \"previous\": \"passed\", \"status\": \"failed\", \"failure\": {\"line\": 6, \"assertion\": \"assert _encode_decimal(Decimal('1.2300'), str) == '1.2300'\", \"expected\": \"'1.2300'\", \"actual\": \"'1.23'\"}}",
+    "previous": "Change review  \u00b7  1  \u00b7  base 898f09a359d8138cf114d9f7d0646c704b1a773b\nSnapshot  dd9aba36d4193e7e387b93cf0dc2e36332b4ccacb4b89caa8f868191b4c13c50\nVerification  failed  \u00b7  0 passed, 1 failed, 0 skipped, 0 pending\nAIR did not execute tests. Outcomes come from supplied results.\nPreserve the cases named below. Confirm the matches and test the changed behavior separately.\n\nmodified  simplejson/encoder.py  High\n  1 direct importers \u00b7 simplejson/__init__.py\n  L60  modified _encode_decimal  \u00b7  score 100/100  \u00b7  complexity 6  \u00b7  nesting 1\n    4 possible call sites \u00b7 simplejson/encoder.py:609, simplejson/encoder.py:674, simplejson/encoder.py:747, simplejson/encoder.py:836\n    failed   tests/test_review.py::test_fractional_zeros  L5  REGRESSION",
+    "unaided": ""
+  },
+  "original": "5b150c348fc4e5b31a8b02df513dbd2bc5fb366472b591c2deb77f846ea7e168",
+  "repo": "simplejson/simplejson",
+  "target": "simplejson/encoder.py"
+}

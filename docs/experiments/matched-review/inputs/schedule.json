@@ -1,0 +1,119 @@
+{
+  "broken": "7ab3902f185930a769ef1f3b4550e0c6bbb37ed452c8c28edd3ac1969beb3b4d",
+  "commit": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+  "controls": {
+    "broken": {
+      "hidden": {
+        "issue/empty_string": {
+          "actual": false,
+          "expected": true,
+          "passed": false
+        },
+        "issue/false": {
+          "actual": 3,
+          "expected": 1,
+          "passed": false
+        },
+        "issue/snapshot": {
+          "actual": false,
+          "expected": true,
+          "passed": false
+        },
+        "retain/absent": {
+          "actual": [],
+          "expected": [],
+          "passed": true
+        },
+        "retain/list": {
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        "retain/none": {
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        "retain/order": {
+          "actual": true,
+          "expected": true,
+          "passed": true
+        }
+      },
+      "public": {
+        "zero_tag": {
+          "actual": 3,
+          "expected": 1,
+          "passed": false
+        }
+      }
+    },
+    "original": {
+      "hidden": {
+        "issue/empty_string": {
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        "issue/false": {
+          "actual": 1,
+          "expected": 1,
+          "passed": true
+        },
+        "issue/snapshot": {
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        "retain/absent": {
+          "actual": [],
+          "expected": [],
+          "passed": true
+        },
+        "retain/list": {
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        "retain/none": {
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        "retain/order": {
+          "actual": true,
+          "expected": true,
+          "passed": true
+        }
+      },
+      "public": {
+        "zero_tag": {
+          "actual": 1,
+          "expected": 1,
+          "passed": true
+        }
+      }
+    }
+  },
+  "evidence": {
+    "failure": {
+      "actual": "3",
+      "assertion": "assert len(scheduler.get_jobs(0)) == 1",
+      "expected": "1",
+      "line": 7
+    },
+    "id": "tests/test_review.py::test_zero_tag",
+    "previous": "passed",
+    "status": "failed"
+  },
+  "issue": "Repair Scheduler.get_jobs so every hashable tag works, including falsy tags. Preserve ordered list snapshots and the existing no-filter behavior.",
+  "notes": {
+    "current": "Verification failed \u00b7 1 failed, 0 pending, 0 skipped\nFix the failures and rerun, or declare UNRESOLVED with a reason. Do not accept unchanged.\nschedule/__init__.py:122  Scheduler.get_jobs\nREGRESSION  tests/test_review.py::test_zero_tag L7\n  assertion  \"assert len(scheduler.get_jobs(0)) == 1\"\n  expected  \"1\"\n  actual  \"3\"",
+    "feedback": "{\"id\": \"tests/test_review.py::test_zero_tag\", \"previous\": \"passed\", \"status\": \"failed\", \"failure\": {\"line\": 7, \"assertion\": \"assert len(scheduler.get_jobs(0)) == 1\", \"expected\": \"1\", \"actual\": \"3\"}}",
+    "previous": "Change review  \u00b7  1  \u00b7  base 2fa362d03b1b8aa0e9ce3102bddbee664dde89f7\nSnapshot  7f23a6689c4a1e48db89729b79707386f3c723bf974d88bcbbbf908607670698\nVerification  failed  \u00b7  0 passed, 1 failed, 0 skipped, 0 pending\nAIR did not execute tests. Outcomes come from supplied results.\nPreserve the cases named below. Confirm the matches and test the changed behavior separately.\n\nmodified  schedule/__init__.py  High\n  L122  modified Scheduler.get_jobs  \u00b7  score 100/100  \u00b7  complexity 4  \u00b7  nesting 1\n    2 possible call sites \u00b7 schedule/__init__.py:189, schedule/__init__.py:867\n    failed   tests/test_review.py::test_zero_tag  L6  REGRESSION",
+    "unaided": ""
+  },
+  "original": "eb1a1d2663ff76e1cb195ed40cd548faeee4592b60dd5820f9c3a869e24b8974",
+  "repo": "dbader/schedule",
+  "target": "schedule/__init__.py"
+}

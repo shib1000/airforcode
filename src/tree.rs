@@ -133,7 +133,7 @@ fn ts_overloads(parser: &mut Parser, src: &[u8]) -> Option<Tree> {
     Some(tree)
 }
 
-fn rust_marked(n: Node, src: &[u8], markers: &[&str]) -> bool {
+pub fn rust_marked(n: Node, src: &[u8], markers: &[&str]) -> bool {
     let mut prev = n.prev_named_sibling();
     while let Some(attr) = prev {
         match attr.kind() {
@@ -216,6 +216,23 @@ pub fn fingerprint(root: Node, lang: Language, src: &[u8]) -> [u8; 32] {
         }
     }
     h.finalize().into()
+}
+
+pub fn function(n: Node) -> bool {
+    matches!(
+        n.kind(),
+        "function_definition"
+            | "function_item"
+            | "function_declaration"
+            | "function_expression"
+            | "arrow_function"
+            | "method_definition"
+            | "generator_function"
+            | "generator_function_declaration"
+            | "method_declaration"
+            | "func_literal"
+            | "closure_expression"
+    ) && field(n, "body").is_some()
 }
 
 pub fn signature(n: Node, lang: Language, src: &[u8]) -> (usize, bool) {

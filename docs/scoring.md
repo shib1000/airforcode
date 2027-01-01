@@ -170,9 +170,21 @@ A supplied statement coverage report overrides test links on matching paths. Sup
 
 Project signals list matched setup manifests, CI configurations and guide paths. The project readiness dimensions above use these paths and text checks. File scores and review priorities are independent of the presence of guides and setup files.
 
+### Change verification
+
+The optional [change review](change-review.md) gives each changed named function its own structure score. Start at 100 and subtract that function's deductions for path complexity, nesting depth, nested regions, condition size, parameter count and source length. Use the same language thresholds and floor of zero as file scoring. A nested function has its own findings. File-level duplication and cycles stay on the file. A removed function shows its last known score and location.
+
+Function scores help reveal changes even when a file already scores zero. AIR never averages them into the file or project score. Recent edit counts can order the change list within a priority group. They have no weight in the rubric. Test calls suggest verification steps. Only a supplied runner result establishes a pass or failure, and only a reported change from passed to failed counts as a test regression. The verification gate is independent of statement coverage and the baseline regression gate. A failed review can be closed only after a production edit and fresh results when the caller supplies `--resolve`. Runner-provided assertion details, declared blockers and resolution status have no effect on any score.
+
+### Task context and behavioral risk
+
+[Task guidance](task-guidance.md) uses lexical ordering and call relationships. Its syntax-based risk categories and missing-example hints are advisory. They change no rubric weights, thresholds, project scores, mandatory test IDs or observed pass counts. A structural baseline regression, a possible change in behavior and a runner-confirmed test regression are separate findings.
+
+[Repository analysis](agent-integration.md) adds graph links, naming and reuse examples, possible API changes and commit-subject signals. None carries a score penalty. Within a priority group, optional history orders possible corrections ahead of other edits. The API gate is opt-in. Adaptive budgets limit the amount of rendered guidance and leave the scoring rubric unchanged.
+
 ### Scan boundaries
 
-Directory scans score non-empty application files in the [supported languages](../README.md#language-support). A single-file scan has little context for tests, dependencies and duplicates. Symlinks, caches, common virtual environments, dependency and build directories are skipped. See [discovery.rs](../src/discovery.rs) for the exact list. Git ignore rules are not evaluated. Use repeated `--exclude` patterns to omit additional names or relative paths.
+Directory scans score non-empty application files in the [supported languages](../README.md#language-support). A single-file scan has little context for tests, dependencies and duplicates. Symlinks, caches, common virtual environments, dependency and build directories are skipped. See [discovery.rs](../src/discovery.rs) for the exact list. Ordinary scans ignore Git settings. Change reviews use tracked files and non-ignored untracked files, so their scan scope can differ. Use repeated `--exclude` patterns to omit additional names or relative paths.
 
 AIR scans application directories named `env`, such as `lib/env` in Axios. It skips a nested `env` directory containing a non-symlink `pyvenv.cfg` or `conda-meta` marker. The names `.env`, `.venv` and `venv` remain excluded. Use `--exclude env` for an unmarked environment or to reproduce the earlier scan scope. Rescan both revisions with the same scanner when comparing releases because newly visible files can affect totals, imports and test links.
 

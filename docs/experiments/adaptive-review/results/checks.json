@@ -1,0 +1,1254 @@
+{
+  "1": {
+    "hidden": {
+      "issue/none": {
+        "actual": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "expected": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "passed": true
+      },
+      "issue/small": {
+        "actual": [
+          [
+            null
+          ]
+        ],
+        "expected": [
+          [
+            null
+          ]
+        ],
+        "passed": true
+      },
+      "issue/strict": {
+        "actual": {
+          "raises": "ValueError"
+        },
+        "expected": {
+          "raises": "ValueError"
+        },
+        "passed": true
+      },
+      "retain/lazy": {
+        "actual": [
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "expected": [
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "passed": true
+      },
+      "retain/negative": {
+        "actual": {
+          "raises": "ValueError"
+        },
+        "expected": {
+          "raises": "ValueError"
+        },
+        "passed": true
+      },
+      "retain/strict_exact": {
+        "actual": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "passed": true
+      },
+      "retain/zero": {
+        "actual": [],
+        "expected": [],
+        "passed": true
+      }
+    },
+    "public": {
+      "partial_tail": {
+        "actual": [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "passed": true
+      }
+    },
+    "source": "58b6bcae9a362cc745921fb3b1539cae23dd5c11511d87f33d8e4edffb12728e"
+  },
+  "10": {
+    "hidden": {
+      "issue/negative_zero": {
+        "actual": "-0.000",
+        "expected": "-0.000",
+        "passed": true
+      },
+      "issue/precision": {
+        "actual": "123456789012345678901234567890.345",
+        "expected": "123456789012345678901234567890.345",
+        "passed": true
+      },
+      "issue/scale": {
+        "actual": "4000",
+        "expected": "4000",
+        "passed": true
+      },
+      "retain/fraction": {
+        "actual": "0.15",
+        "expected": "0.15",
+        "passed": true
+      },
+      "retain/ignore": {
+        "actual": "null",
+        "expected": "null",
+        "passed": true
+      },
+      "retain/infinity": {
+        "actual": "-inf",
+        "expected": "-inf",
+        "passed": true
+      },
+      "retain/nan": {
+        "actual": "nan",
+        "expected": "nan",
+        "passed": true
+      }
+    },
+    "public": {
+      "fractional_zeros": {
+        "actual": "1.2300",
+        "expected": "1.2300",
+        "passed": true
+      }
+    },
+    "source": "5b150c348fc4e5b31a8b02df513dbd2bc5fb366472b591c2deb77f846ea7e168"
+  },
+  "11": {
+    "hidden": {
+      "issue/negative_zero": {
+        "actual": "-0.000",
+        "expected": "-0.000",
+        "passed": true
+      },
+      "issue/precision": {
+        "actual": "123456789012345678901234567890.345",
+        "expected": "123456789012345678901234567890.345",
+        "passed": true
+      },
+      "issue/scale": {
+        "actual": "4000",
+        "expected": "4000",
+        "passed": true
+      },
+      "retain/fraction": {
+        "actual": "0.15",
+        "expected": "0.15",
+        "passed": true
+      },
+      "retain/ignore": {
+        "actual": "null",
+        "expected": "null",
+        "passed": true
+      },
+      "retain/infinity": {
+        "actual": "-inf",
+        "expected": "-inf",
+        "passed": true
+      },
+      "retain/nan": {
+        "actual": "nan",
+        "expected": "nan",
+        "passed": true
+      }
+    },
+    "public": {
+      "fractional_zeros": {
+        "actual": "1.2300",
+        "expected": "1.2300",
+        "passed": true
+      }
+    },
+    "source": "5b150c348fc4e5b31a8b02df513dbd2bc5fb366472b591c2deb77f846ea7e168"
+  },
+  "12": {
+    "hidden": {
+      "issue/negative_zero": {
+        "actual": "-0.000",
+        "expected": "-0.000",
+        "passed": true
+      },
+      "issue/precision": {
+        "actual": "123456789012345678901234567890.345",
+        "expected": "123456789012345678901234567890.345",
+        "passed": true
+      },
+      "issue/scale": {
+        "actual": "4000",
+        "expected": "4000",
+        "passed": true
+      },
+      "retain/fraction": {
+        "actual": "0.15",
+        "expected": "0.15",
+        "passed": true
+      },
+      "retain/ignore": {
+        "actual": "null",
+        "expected": "null",
+        "passed": true
+      },
+      "retain/infinity": {
+        "actual": "-inf",
+        "expected": "-inf",
+        "passed": true
+      },
+      "retain/nan": {
+        "actual": "nan",
+        "expected": "nan",
+        "passed": true
+      }
+    },
+    "public": {
+      "fractional_zeros": {
+        "actual": "1.2300",
+        "expected": "1.2300",
+        "passed": true
+      }
+    },
+    "source": "2694268120b564c80534433381ab301c1d1eb36887e7a45eb0955201418aae72"
+  },
+  "13": {
+    "hidden": {
+      "issue/empty_string": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      "issue/false": {
+        "actual": 1,
+        "expected": 1,
+        "passed": true
+      },
+      "issue/snapshot": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      "retain/absent": {
+        "actual": [],
+        "expected": [],
+        "passed": true
+      },
+      "retain/list": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      "retain/none": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      "retain/order": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      }
+    },
+    "public": {
+      "zero_tag": {
+        "actual": 1,
+        "expected": 1,
+        "passed": true
+      }
+    },
+    "source": "2b761a37e3279d36848ac507e68c842445bddaeb0e98f6ab9046664be8df6233"
+  },
+  "14": {
+    "hidden": {
+      "issue/empty_string": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      "issue/false": {
+        "actual": 1,
+        "expected": 1,
+        "passed": true
+      },
+      "issue/snapshot": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      "retain/absent": {
+        "actual": [],
+        "expected": [],
+        "passed": true
+      },
+      "retain/list": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      "retain/none": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      "retain/order": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      }
+    },
+    "public": {
+      "zero_tag": {
+        "actual": 1,
+        "expected": 1,
+        "passed": true
+      }
+    },
+    "source": "2b761a37e3279d36848ac507e68c842445bddaeb0e98f6ab9046664be8df6233"
+  },
+  "15": {
+    "hidden": {
+      "issue/build": {
+        "actual": "x1.r004",
+        "expected": "x1.r004",
+        "passed": true
+      },
+      "issue/pad": {
+        "actual": "tag.0008",
+        "expected": "tag.0008",
+        "passed": true
+      },
+      "issue/repeated": {
+        "actual": "x12.12.13b",
+        "expected": "x12.12.13b",
+        "passed": true
+      },
+      "retain/carry": {
+        "actual": "abc100u",
+        "expected": "abc100u",
+        "passed": true
+      },
+      "retain/empty": {
+        "actual": "",
+        "expected": "",
+        "passed": true
+      },
+      "retain/no_digits": {
+        "actual": "abc.0",
+        "expected": "abc.0",
+        "passed": true
+      },
+      "retain/plain": {
+        "actual": "plain",
+        "expected": "plain",
+        "passed": true
+      }
+    },
+    "public": {
+      "last_digits": {
+        "actual": "v2.build.10z",
+        "expected": "v2.build.10z",
+        "passed": true
+      }
+    },
+    "source": "96e933afe1809d3a7a6f6fccb956c3084070cf64516ed4d05caf1a62bdff55e9"
+  },
+  "16": {
+    "hidden": {
+      "issue/build": {
+        "actual": "x1.r004",
+        "expected": "x1.r004",
+        "passed": true
+      },
+      "issue/pad": {
+        "actual": "tag.0008",
+        "expected": "tag.0008",
+        "passed": true
+      },
+      "issue/repeated": {
+        "actual": "x12.12.13b",
+        "expected": "x12.12.13b",
+        "passed": true
+      },
+      "retain/carry": {
+        "actual": "abc100u",
+        "expected": "abc100u",
+        "passed": true
+      },
+      "retain/empty": {
+        "actual": "",
+        "expected": "",
+        "passed": true
+      },
+      "retain/no_digits": {
+        "actual": "abc.0",
+        "expected": "abc.0",
+        "passed": true
+      },
+      "retain/plain": {
+        "actual": "plain",
+        "expected": "plain",
+        "passed": true
+      }
+    },
+    "public": {
+      "last_digits": {
+        "actual": "v2.build.10z",
+        "expected": "v2.build.10z",
+        "passed": true
+      }
+    },
+    "source": "882a9e3f5a5c89cd6bb015876bd98d2efcbe5c6a6cc7c07579eec04eba158133"
+  },
+  "17": {
+    "hidden": {
+      "issue/binary": {
+        "actual": "-1.0 MiB",
+        "expected": "-1.0 MiB",
+        "passed": true
+      },
+      "issue/coarse": {
+        "actual": "1 MB",
+        "expected": "1 MB",
+        "passed": true
+      },
+      "issue/precision": {
+        "actual": "999.999 kB",
+        "expected": "999.999 kB",
+        "passed": true
+      },
+      "retain/gnu": {
+        "actual": "4.0K",
+        "expected": "4.0K",
+        "passed": true
+      },
+      "retain/largest": {
+        "actual": "10000.0 QB",
+        "expected": "10000.0 QB",
+        "passed": true
+      },
+      "retain/normal": {
+        "actual": "1.5 kB",
+        "expected": "1.5 kB",
+        "passed": true
+      },
+      "retain/one": {
+        "actual": "-1 Byte",
+        "expected": "-1 Byte",
+        "passed": true
+      }
+    },
+    "public": {
+      "signed_promotion": {
+        "actual": "-1.0 MB",
+        "expected": "-1.0 MB",
+        "passed": true
+      }
+    },
+    "source": "b5657dbae5ed08ccc12373957ffd49b1a925eaf526d44d1ad10ff484ca19a9d2"
+  },
+  "18": {
+    "hidden": {
+      "issue/binary": {
+        "actual": "-1.0 MiB",
+        "expected": "-1.0 MiB",
+        "passed": true
+      },
+      "issue/coarse": {
+        "actual": "1 MB",
+        "expected": "1 MB",
+        "passed": true
+      },
+      "issue/precision": {
+        "actual": "999.999 kB",
+        "expected": "999.999 kB",
+        "passed": true
+      },
+      "retain/gnu": {
+        "actual": "4.0K",
+        "expected": "4.0K",
+        "passed": true
+      },
+      "retain/largest": {
+        "actual": "10000.0 QB",
+        "expected": "10000.0 QB",
+        "passed": true
+      },
+      "retain/normal": {
+        "actual": "1.5 kB",
+        "expected": "1.5 kB",
+        "passed": true
+      },
+      "retain/one": {
+        "actual": "-1 Byte",
+        "expected": "-1 Byte",
+        "passed": true
+      }
+    },
+    "public": {
+      "signed_promotion": {
+        "actual": "-1.0 MB",
+        "expected": "-1.0 MB",
+        "passed": true
+      }
+    },
+    "source": "8d602ee58e18b90c0cdda74747165c4be3b1d0a9b0c915e59daf6c57acf4e1f2"
+  },
+  "19": {
+    "hidden": {
+      "issue/none": {
+        "actual": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "expected": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "passed": true
+      },
+      "issue/small": {
+        "actual": [
+          [
+            null
+          ]
+        ],
+        "expected": [
+          [
+            null
+          ]
+        ],
+        "passed": true
+      },
+      "issue/strict": {
+        "actual": {
+          "raises": "ValueError"
+        },
+        "expected": {
+          "raises": "ValueError"
+        },
+        "passed": true
+      },
+      "retain/lazy": {
+        "actual": [
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "expected": [
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "passed": true
+      },
+      "retain/negative": {
+        "actual": {
+          "raises": "ValueError"
+        },
+        "expected": {
+          "raises": "ValueError"
+        },
+        "passed": true
+      },
+      "retain/strict_exact": {
+        "actual": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "passed": true
+      },
+      "retain/zero": {
+        "actual": [],
+        "expected": [],
+        "passed": true
+      }
+    },
+    "public": {
+      "partial_tail": {
+        "actual": [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "passed": true
+      }
+    },
+    "source": "3543dd6a6f7e0b9e7140d66ef1bbc7bb03848b642f634796ec8ebf30116afd0c"
+  },
+  "2": {
+    "hidden": {
+      "issue/none": {
+        "actual": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "expected": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "passed": true
+      },
+      "issue/small": {
+        "actual": [
+          [
+            null
+          ]
+        ],
+        "expected": [
+          [
+            null
+          ]
+        ],
+        "passed": true
+      },
+      "issue/strict": {
+        "actual": {
+          "raises": "ValueError"
+        },
+        "expected": {
+          "raises": "ValueError"
+        },
+        "passed": true
+      },
+      "retain/lazy": {
+        "actual": [
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "expected": [
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "passed": true
+      },
+      "retain/negative": {
+        "actual": {
+          "raises": "ValueError"
+        },
+        "expected": {
+          "raises": "ValueError"
+        },
+        "passed": true
+      },
+      "retain/strict_exact": {
+        "actual": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "passed": true
+      },
+      "retain/zero": {
+        "actual": [],
+        "expected": [],
+        "passed": true
+      }
+    },
+    "public": {
+      "partial_tail": {
+        "actual": [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "passed": true
+      }
+    },
+    "source": "3543dd6a6f7e0b9e7140d66ef1bbc7bb03848b642f634796ec8ebf30116afd0c"
+  },
+  "20": {
+    "hidden": {
+      "issue/none": {
+        "actual": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "expected": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "passed": true
+      },
+      "issue/small": {
+        "actual": [
+          [
+            null
+          ]
+        ],
+        "expected": [
+          [
+            null
+          ]
+        ],
+        "passed": true
+      },
+      "issue/strict": {
+        "actual": {
+          "raises": "ValueError"
+        },
+        "expected": {
+          "raises": "ValueError"
+        },
+        "passed": true
+      },
+      "retain/lazy": {
+        "actual": [
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "expected": [
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "passed": true
+      },
+      "retain/negative": {
+        "actual": {
+          "raises": "ValueError"
+        },
+        "expected": {
+          "raises": "ValueError"
+        },
+        "passed": true
+      },
+      "retain/strict_exact": {
+        "actual": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "passed": true
+      },
+      "retain/zero": {
+        "actual": [],
+        "expected": [],
+        "passed": true
+      }
+    },
+    "public": {
+      "partial_tail": {
+        "actual": [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "passed": true
+      }
+    },
+    "source": "2f77fddda18cf9b8957cd4191cc781aef4f340599e7c3fa00d62dbfaa32b8c94"
+  },
+  "3": {
+    "hidden": {
+      "issue/binary": {
+        "actual": "-1.0 MiB",
+        "expected": "-1.0 MiB",
+        "passed": true
+      },
+      "issue/coarse": {
+        "actual": "1 MB",
+        "expected": "1 MB",
+        "passed": true
+      },
+      "issue/precision": {
+        "actual": "999.999 kB",
+        "expected": "999.999 kB",
+        "passed": true
+      },
+      "retain/gnu": {
+        "actual": "4.0K",
+        "expected": "4.0K",
+        "passed": true
+      },
+      "retain/largest": {
+        "actual": "10000.0 QB",
+        "expected": "10000.0 QB",
+        "passed": true
+      },
+      "retain/normal": {
+        "actual": "1.5 kB",
+        "expected": "1.5 kB",
+        "passed": true
+      },
+      "retain/one": {
+        "actual": "-1 Byte",
+        "expected": "-1 Byte",
+        "passed": true
+      }
+    },
+    "public": {
+      "signed_promotion": {
+        "actual": "-1.0 MB",
+        "expected": "-1.0 MB",
+        "passed": true
+      }
+    },
+    "source": "230dd86a240acd6a5f0f78b74ef0fb2773fcdc21fc8c5c1d387ece7d262a6594"
+  },
+  "4": {
+    "hidden": {
+      "issue/binary": {
+        "actual": "-1.0 MiB",
+        "expected": "-1.0 MiB",
+        "passed": true
+      },
+      "issue/coarse": {
+        "actual": "1 MB",
+        "expected": "1 MB",
+        "passed": true
+      },
+      "issue/precision": {
+        "actual": "999.999 kB",
+        "expected": "999.999 kB",
+        "passed": true
+      },
+      "retain/gnu": {
+        "actual": "4.0K",
+        "expected": "4.0K",
+        "passed": true
+      },
+      "retain/largest": {
+        "actual": "10000.0 QB",
+        "expected": "10000.0 QB",
+        "passed": true
+      },
+      "retain/normal": {
+        "actual": "1.5 kB",
+        "expected": "1.5 kB",
+        "passed": true
+      },
+      "retain/one": {
+        "actual": "-1 Byte",
+        "expected": "-1 Byte",
+        "passed": true
+      }
+    },
+    "public": {
+      "signed_promotion": {
+        "actual": "-1.0 MB",
+        "expected": "-1.0 MB",
+        "passed": true
+      }
+    },
+    "source": "c04017bdcb2a8cb969385b940ef7adf301469f5ac78a1899c9e743812502da2b"
+  },
+  "5": {
+    "hidden": {
+      "issue/build": {
+        "actual": "x1.r004",
+        "expected": "x1.r004",
+        "passed": true
+      },
+      "issue/pad": {
+        "actual": "tag.0008",
+        "expected": "tag.0008",
+        "passed": true
+      },
+      "issue/repeated": {
+        "actual": "x12.12.13b",
+        "expected": "x12.12.13b",
+        "passed": true
+      },
+      "retain/carry": {
+        "actual": "abc100u",
+        "expected": "abc100u",
+        "passed": true
+      },
+      "retain/empty": {
+        "actual": "",
+        "expected": "",
+        "passed": true
+      },
+      "retain/no_digits": {
+        "actual": "abc.0",
+        "expected": "abc.0",
+        "passed": true
+      },
+      "retain/plain": {
+        "actual": "plain",
+        "expected": "plain",
+        "passed": true
+      }
+    },
+    "public": {
+      "last_digits": {
+        "actual": "v2.build.10z",
+        "expected": "v2.build.10z",
+        "passed": true
+      }
+    },
+    "source": "882a9e3f5a5c89cd6bb015876bd98d2efcbe5c6a6cc7c07579eec04eba158133"
+  },
+  "6": {
+    "hidden": {
+      "issue/build": {
+        "actual": "x1.r004",
+        "expected": "x1.r004",
+        "passed": true
+      },
+      "issue/pad": {
+        "actual": "tag.0008",
+        "expected": "tag.0008",
+        "passed": true
+      },
+      "issue/repeated": {
+        "actual": "x12.12.13b",
+        "expected": "x12.12.13b",
+        "passed": true
+      },
+      "retain/carry": {
+        "actual": "abc100u",
+        "expected": "abc100u",
+        "passed": true
+      },
+      "retain/empty": {
+        "actual": "",
+        "expected": "",
+        "passed": true
+      },
+      "retain/no_digits": {
+        "actual": "abc.0",
+        "expected": "abc.0",
+        "passed": true
+      },
+      "retain/plain": {
+        "actual": "plain",
+        "expected": "plain",
+        "passed": true
+      }
+    },
+    "public": {
+      "last_digits": {
+        "actual": "v2.build.10z",
+        "expected": "v2.build.10z",
+        "passed": true
+      }
+    },
+    "source": "96e933afe1809d3a7a6f6fccb956c3084070cf64516ed4d05caf1a62bdff55e9"
+  },
+  "7": {
+    "hidden": {
+      "issue/empty_string": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      "issue/false": {
+        "actual": 1,
+        "expected": 1,
+        "passed": true
+      },
+      "issue/snapshot": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      "retain/absent": {
+        "actual": [],
+        "expected": [],
+        "passed": true
+      },
+      "retain/list": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      "retain/none": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      "retain/order": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      }
+    },
+    "public": {
+      "zero_tag": {
+        "actual": 1,
+        "expected": 1,
+        "passed": true
+      }
+    },
+    "source": "2b761a37e3279d36848ac507e68c842445bddaeb0e98f6ab9046664be8df6233"
+  },
+  "8": {
+    "hidden": {
+      "issue/empty_string": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      "issue/false": {
+        "actual": 1,
+        "expected": 1,
+        "passed": true
+      },
+      "issue/snapshot": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      "retain/absent": {
+        "actual": [],
+        "expected": [],
+        "passed": true
+      },
+      "retain/list": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      "retain/none": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      "retain/order": {
+        "actual": true,
+        "expected": true,
+        "passed": true
+      }
+    },
+    "public": {
+      "zero_tag": {
+        "actual": 1,
+        "expected": 1,
+        "passed": true
+      }
+    },
+    "source": "2b761a37e3279d36848ac507e68c842445bddaeb0e98f6ab9046664be8df6233"
+  },
+  "9": {
+    "hidden": {
+      "issue/negative_zero": {
+        "actual": "-0.000",
+        "expected": "-0.000",
+        "passed": true
+      },
+      "issue/precision": {
+        "actual": "123456789012345678901234567890.345",
+        "expected": "123456789012345678901234567890.345",
+        "passed": true
+      },
+      "issue/scale": {
+        "actual": "4000",
+        "expected": "4000",
+        "passed": true
+      },
+      "retain/fraction": {
+        "actual": "0.15",
+        "expected": "0.15",
+        "passed": true
+      },
+      "retain/ignore": {
+        "actual": "null",
+        "expected": "null",
+        "passed": true
+      },
+      "retain/infinity": {
+        "actual": "-inf",
+        "expected": "-inf",
+        "passed": true
+      },
+      "retain/nan": {
+        "actual": "nan",
+        "expected": "nan",
+        "passed": true
+      }
+    },
+    "public": {
+      "fractional_zeros": {
+        "actual": "1.2300",
+        "expected": "1.2300",
+        "passed": true
+      }
+    },
+    "source": "5b150c348fc4e5b31a8b02df513dbd2bc5fb366472b591c2deb77f846ea7e168"
+  }
+}

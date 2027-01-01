@@ -152,6 +152,47 @@ The [Python example](reports/parcel-service.html) has a Code Structure Score of 
 
 All three scores are experimental heuristics. They do not reproduce CodeScene CodeHealth or estimate a probability of agent success. The supplied study evaluated Python contest programs. The cross-language thresholds are uncalibrated extensions. Keep tests and human review in the workflow.
 
+## Find task context before editing
+
+Build from this checkout to use [task guidance and bounded repair](docs/task-guidance.md). These modes include source excerpts. Keep the reports private when reviewing sensitive code.
+
+```sh
+./airforcode examples/parcel-service --task "Change the weight limit in choose_carrier" --context-budget 2000
+./airforcode . --impact --diff HEAD --exclude examples --exclude tmp
+```
+
+The first command finds relevant functions, calls and candidate assertions without a Git requirement. The second suggests regression checks for edits in a Git working tree. Only an external runner can establish test outcomes.
+
+## Connect AIR to an editor or CI
+
+Build with `make bundle`. Use [repository analysis and agent integrations](docs/agent-integration.md) to inspect possible callers, find shared helpers, review API changes or supply guidance to a coding agent.
+
+```sh
+dist/airforcode . --graph --patterns --exclude examples --exclude tmp --json repository.json
+dist/airforcode . --pre-edit "Change the coverage threshold" --exclude examples --exclude tmp
+dist/airforcode . --post-edit --history --exclude examples --exclude tmp
+```
+
+The [setup guide](docs/agent-integration.md#connect-an-mcp-client) includes examples for Codex, Claude Code and Cursor. The MCP server and hooks are opt-in and read-only. Configure them only for projects whose excerpts you can share with your agent.
+
+## Review a Git change
+
+Build from this checkout and run the following commands in a local Git working tree. For uncommitted edits, use `--agent` alone. To include commits on your branch, choose a local base such as `origin/main`.
+
+```sh
+./airforcode . --agent --diff origin/main --history --json review.json
+```
+
+The agent view shows changed locations and up to three checks to address first. The JSON keeps all candidates, callers and history. For example, changing the parcel weight limit points to both the exact-limit test and the priority fallback test. These checks start **pending**. Run tests separately, then import the [observed results](docs/change-review.md) from your runner.
+
+```sh
+./airforcode . --agent --diff origin/main --test-results observed.json --fail-on verification --json checked.json
+```
+
+A reported failure stops the agent view with exit 1. For a repair, use [`--resolve checked.json`](docs/change-review.md#4-close-or-escalate-a-failed-review) to require a production edit and fresh passes. An agent that cannot repair the failure must give an explicit `--unresolved` reason. This keeps the gate closed.
+
+The gate checks the suggested tests for this snapshot. Keep your issue-specific tests and normal CI suite in place. AIR leaves the three scoring formulas unchanged. See the [five-project repair and review results](docs/experiments/five-project-repeat/README.md) and the [matched review benchmark](docs/experiments/matched-review/README.md) for observed outcomes and limitations. The [task guidance repeat](docs/experiments/phase-review/README.md) compares AIR with identical inline code and test feedback across five projects. The [adaptive guidance rerun](docs/experiments/adaptive-review/README.md) tied at 4/5 valid final decisions per group. Both groups produced passing code on all five tasks.
+
 ## Compare an edit
 
 1. Establish a passing test suite. Save a baseline with a stable scan root.
@@ -186,12 +227,28 @@ Supply existing reports separately for each ecosystem. For example, if your tool
 | `--json FILE` | Write evidence and the rubric as JSON. Use `-` for standard output. |
 | `--html FILE` | Write a standalone offline HTML report. |
 | `--coverage FILE` | Repeat for coverage.py JSON, Jest or Vitest Istanbul statement JSON, or a Go coverprofile. |
+| `--diff REV` | Compare supported files in a working directory with a local Git commit. Add a `review` section to the terminal and JSON output. |
+| `--graph`, `--patterns` | Export the static relationship graph or naming and reuse evidence in JSON. |
+| `--task DESCRIPTION`, `--pre-edit DESCRIPTION` | Rank functions and show relevant excerpts, precautions, assertions and callers. |
+| `--post-edit` | Review behavior, API risks, callers and verification. Defaults to `--diff HEAD`. |
+| `--api-compat` | Review possible changes to public signatures, types and return values. Defaults to `--diff HEAD`. |
+| `mcp --root DIR`, `hook --root DIR` | Run a local stdio server or process one editor event. |
+| `--contracts` | Preview static behavioral evidence from the selected source. |
+| `--impact`, `--regression-risk` | Show a combined caller and risk analysis. Default to HEAD. |
+| `--context-budget BYTES` | Override the adaptive context limit with 1–65,536 UTF-8 bytes. |
+| `--agent` | Show the most relevant checks, failures first. Defaults to `--diff HEAD`. Failed observations return 1. |
+| `--history` | Add possible fix patterns, edit counts and co-edited files to a change review using up to 100 local non-merge commits. |
+| `--test-results JSON` | Import external outcomes for the suggested checks in the same [review snapshot](docs/change-review.md). |
+| `--resolve FAILED_REPORT` | Recheck the failures in a saved AIR JSON report against a revised snapshot with the same base and filters. |
+| `--unresolved REASON` | Record why a failure remains open. Exits 1. |
 | `--baseline FILE` | Compare against a complete earlier JSON scan with the same rules. |
 | `--baseline-scope` | Reuse a native baseline’s language and exclusion filters. Supply new coverage separately if needed. |
-| `--exclude GLOB` | Skip file or directory names or relative paths. Repeat as needed. Git ignore files are not interpreted. |
+| `--exclude GLOB` | Skip file or directory names or relative paths. Repeat as needed. Change reviews, MCP and hooks also skip Git-ignored untracked paths. |
 | `--fail-on high` | Flag any high-priority file. |
 | `--fail-on guided` | Flag any high or guided file. |
 | `--fail-on regression` | Flag any regression against the required baseline. |
+| `--fail-on api` | Flag possible API incompatibilities in a change review. |
+| `--fail-on verification` | Flag failed, missing, skipped or pending checks in a change review. |
 
 A completed scan returns **0**. Gate violations return **1**. Input errors, incomplete scans or no scorable code return **2**, taking precedence over gates. Without a gate, high priority is advisory.
 
@@ -201,7 +258,7 @@ The [CI workflow](.github/workflows/checks.yml) runs on pushes, pull requests an
 
 Open the [Actions run](https://github.com/shib1000/airforcode/actions/workflows/checks.yml) to see all three scores. Download `airforcode-readiness` within seven days for the HTML and JSON reports.
 
-For pull requests, CI scans the base commit and proposed merge with the same binary, excluding `examples` and `tmp`. The check fails on a lower file score, a higher review priority or a new high-priority file. Changes to AI and human readiness appear in the summary and do not trigger the regression check.
+For pull requests, CI scans the base commit and proposed merge with the same binary, excluding `examples` and `tmp`. The check fails on a lower file score, a higher review priority or a new high-priority file. Changes to AI and human readiness appear in the summary and do not trigger the regression check. The Linux job also [summarizes possible API and behavior changes](docs/agent-integration.md#pull-request-verification) and the suggested checks it could match to this run of the native tests.
 
 ```sh
 make test       # Rust unit and integration tests

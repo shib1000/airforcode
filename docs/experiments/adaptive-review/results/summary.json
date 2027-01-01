@@ -1,0 +1,38 @@
+{
+  "air_vs_feedback": {
+    "draft": {
+      "losses": 0,
+      "ties": 5,
+      "two_sided_sign_p": 1,
+      "wins": 0
+    },
+    "review": {
+      "losses": 1,
+      "ties": 3,
+      "two_sided_sign_p": 1,
+      "wins": 1
+    }
+  },
+  "groups": {
+    "air": {
+      "air_prep_seconds": 3.08,
+      "draft": 5,
+      "final": 4,
+      "lost": 1,
+      "regressing_patches": 0,
+      "rescued": 0,
+      "seconds": 45.555,
+      "tokens": 98708
+    },
+    "feedback": {
+      "air_prep_seconds": 0.0,
+      "draft": 5,
+      "final": 4,
+      "lost": 1,
+      "regressing_patches": 0,
+      "rescued": 0,
+      "seconds": 49.459,
+      "tokens": 90672
+    }
+  }
+}

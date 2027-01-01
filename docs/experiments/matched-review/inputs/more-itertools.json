@@ -1,0 +1,272 @@
+{
+  "broken": "5f3565de0afd817dc469d3685ff590bdc0173e66f9dd6ce9adddb286e1aac9db",
+  "commit": "a49d0c5db3087f8788b0c0c9cf11769e1240850d",
+  "controls": {
+    "broken": {
+      "hidden": {
+        "issue/none": {
+          "actual": {
+            "raises": "TypeError"
+          },
+          "expected": [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "passed": false
+        },
+        "issue/small": {
+          "actual": [],
+          "expected": [
+            [
+              null
+            ]
+          ],
+          "passed": false
+        },
+        "issue/strict": {
+          "actual": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "expected": {
+            "raises": "ValueError"
+          },
+          "passed": false
+        },
+        "retain/lazy": {
+          "actual": [
+            [
+              3,
+              4
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "expected": [
+            [
+              3,
+              4
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "passed": true
+        },
+        "retain/negative": {
+          "actual": {
+            "raises": "ValueError"
+          },
+          "expected": {
+            "raises": "ValueError"
+          },
+          "passed": true
+        },
+        "retain/strict_exact": {
+          "actual": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "expected": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "passed": true
+        },
+        "retain/zero": {
+          "actual": [],
+          "expected": [],
+          "passed": true
+        }
+      },
+      "public": {
+        "partial_tail": {
+          "actual": [
+            [
+              1,
+              2
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "passed": false
+        }
+      }
+    },
+    "original": {
+      "hidden": {
+        "issue/none": {
+          "actual": [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "expected": [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "passed": true
+        },
+        "issue/small": {
+          "actual": [
+            [
+              null
+            ]
+          ],
+          "expected": [
+            [
+              null
+            ]
+          ],
+          "passed": true
+        },
+        "issue/strict": {
+          "actual": {
+            "raises": "ValueError"
+          },
+          "expected": {
+            "raises": "ValueError"
+          },
+          "passed": true
+        },
+        "retain/lazy": {
+          "actual": [
+            [
+              3,
+              4
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "expected": [
+            [
+              3,
+              4
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "passed": true
+        },
+        "retain/negative": {
+          "actual": {
+            "raises": "ValueError"
+          },
+          "expected": {
+            "raises": "ValueError"
+          },
+          "passed": true
+        },
+        "retain/strict_exact": {
+          "actual": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "expected": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "passed": true
+        },
+        "retain/zero": {
+          "actual": [],
+          "expected": [],
+          "passed": true
+        }
+      },
+      "public": {
+        "partial_tail": {
+          "actual": [
+            [
+              1,
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "passed": true
+        }
+      }
+    }
+  },
+  "evidence": {
+    "failure": {
+      "actual": "[[1, 2]]",
+      "assertion": "assert list(chunked(iter([1, 2, 3]), 2)) == [[1, 2], [3]]",
+      "expected": "[[1, 2], [3]]",
+      "line": 8
+    },
+    "id": "tests/test_review.py::test_partial_tail",
+    "previous": "passed",
+    "status": "failed"
+  },
+  "issue": "Repair chunked after an iterator refactor. Keep partial tails by default, reject incomplete chunks in strict mode and preserve laziness and the existing size semantics.",
+  "notes": {
+    "current": "Verification failed \u00b7 1 failed, 0 pending, 0 skipped\nFix the failures and rerun, or declare UNRESOLVED with a reason. Do not accept unchanged.\nmore_itertools/more.py:215  chunked\nREGRESSION  tests/test_review.py::test_partial_tail L8\n  assertion  \"assert list(chunked(iter([1, 2, 3]), 2)) == [[1, 2], [3]]\"\n  expected  \"[[1, 2], [3]]\"\n  actual  \"[[1, 2]]\"",
+    "feedback": "{\"id\": \"tests/test_review.py::test_partial_tail\", \"previous\": \"passed\", \"status\": \"failed\", \"failure\": {\"line\": 8, \"assertion\": \"assert list(chunked(iter([1, 2, 3]), 2)) == [[1, 2], [3]]\", \"expected\": \"[[1, 2], [3]]\", \"actual\": \"[[1, 2]]\"}}",
+    "previous": "Change review  \u00b7  1  \u00b7  base cd5c382f055014f85522ee679c7d228e394234ba\nSnapshot  c94406ad4f144c6eacf6efb983d14bb1da6f1b7c40c073b9d4cdf58e9c2de249\nVerification  failed  \u00b7  0 passed, 1 failed, 0 skipped, 0 pending\nAIR did not execute tests. Outcomes come from supplied results.\nPreserve the cases named below. Confirm the matches and test the changed behavior separately.\n\nmodified  more_itertools/more.py  High\n  1 direct importers \u00b7 more_itertools/__init__.py\n  L215  modified chunked  \u00b7  score 100/100  \u00b7  complexity 6  \u00b7  nesting 2\n    2 possible call sites \u00b7 more_itertools/more.py:1003, more_itertools/more.py:1535\n    failed   tests/test_review.py::test_partial_tail  L7  REGRESSION",
+    "unaided": ""
+  },
+  "original": "4cbbc0cf94de006d214f156ce7fbfbe881ce27e9a77f084115bf981bbeff891d",
+  "repo": "more-itertools/more-itertools",
+  "target": "more_itertools/more.py"
+}

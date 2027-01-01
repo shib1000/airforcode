@@ -1,0 +1,658 @@
+{
+  "current": "d5b975d570d0694c96540ac68f63d8eff5d2faec1ffcb4051116749c3763d751",
+  "prior": "a9e4bc87ca788a1f372699f5f58a3fbe679e74783dc176fda5d6c3a6f6035d3d",
+  "retrieval": {
+    "boltons": {
+      "commits": 100,
+      "edges": {
+        "defines": 1363,
+        "imports": 13,
+        "mayCall": 1499,
+        "mayTest": 1039
+      },
+      "helpers": 50,
+      "methods": {
+        "corrections": {
+          "first": "boltons/strutils.py",
+          "rank": 3
+        },
+        "current": {
+          "budget": 4608,
+          "bytes": 4608,
+          "first": "boltons/dictutils.py",
+          "rank": 1,
+          "shown": true
+        },
+        "fixed": {
+          "budget": 2048,
+          "bytes": 2048,
+          "first": "boltons/dictutils.py",
+          "rank": 1,
+          "shown": true
+        },
+        "original_air": {
+          "first": "boltons/dictutils.py",
+          "rank": 1
+        },
+        "original_history": {
+          "first": "boltons/strutils.py",
+          "rank": 5
+        },
+        "original_size": {
+          "first": "boltons/urlutils.py",
+          "rank": 1
+        },
+        "prior": {
+          "budget": 4096,
+          "bytes": 4096,
+          "first": "boltons/dictutils.py",
+          "rank": 1,
+          "shown": true
+        }
+      },
+      "nodes": {
+        "file": 61,
+        "function": 920,
+        "test": 351,
+        "type": 92
+      },
+      "reference": [
+        "boltons/dictutils.py",
+        "boltons/urlutils.py"
+      ]
+    },
+    "markdown": {
+      "commits": 100,
+      "edges": {
+        "defines": 1461,
+        "imports": 84,
+        "mayCall": 1089,
+        "mayTest": 216
+      },
+      "helpers": 41,
+      "methods": {
+        "corrections": {
+          "first": "markdown/htmlparser.py",
+          "rank": 11
+        },
+        "current": {
+          "budget": 4608,
+          "bytes": 4608,
+          "first": "markdown/serializers.py",
+          "rank": 2,
+          "shown": true
+        },
+        "fixed": {
+          "budget": 2048,
+          "bytes": 2048,
+          "first": "markdown/serializers.py",
+          "rank": 2,
+          "shown": true
+        },
+        "original_air": {
+          "first": "markdown/inlinepatterns.py",
+          "rank": 9
+        },
+        "original_history": {
+          "first": "markdown/inlinepatterns.py",
+          "rank": 8
+        },
+        "original_size": {
+          "first": "markdown/inlinepatterns.py",
+          "rank": null
+        },
+        "prior": {
+          "budget": 4096,
+          "bytes": 4096,
+          "first": "markdown/serializers.py",
+          "rank": 2,
+          "shown": true
+        }
+      },
+      "nodes": {
+        "file": 71,
+        "function": 401,
+        "test": 953,
+        "type": 107
+      },
+      "reference": [
+        "markdown/extensions/fenced_code.py"
+      ]
+    },
+    "packaging": {
+      "commits": 100,
+      "edges": {
+        "defines": 2260,
+        "imports": 41,
+        "mayCall": 976,
+        "mayTest": 3343
+      },
+      "helpers": 96,
+      "methods": {
+        "corrections": {
+          "first": "src/packaging/_parser.py",
+          "rank": null
+        },
+        "current": {
+          "budget": 3072,
+          "bytes": 3072,
+          "first": "src/packaging/_parser.py",
+          "rank": null,
+          "shown": false
+        },
+        "fixed": {
+          "budget": 2048,
+          "bytes": 2048,
+          "first": "src/packaging/_parser.py",
+          "rank": null,
+          "shown": false
+        },
+        "original_air": {
+          "first": "src/packaging/specifiers.py",
+          "rank": null
+        },
+        "original_history": {
+          "first": "src/packaging/markers.py",
+          "rank": null
+        },
+        "original_size": {
+          "first": "src/packaging/ranges.py",
+          "rank": null
+        },
+        "prior": {
+          "budget": 4096,
+          "bytes": 4096,
+          "first": "src/packaging/_parser.py",
+          "rank": null,
+          "shown": false
+        }
+      },
+      "nodes": {
+        "file": 61,
+        "function": 517,
+        "test": 1659,
+        "type": 84
+      },
+      "reference": [
+        "src/packaging/_tokenizer.py"
+      ]
+    },
+    "sqlparse": {
+      "commits": 100,
+      "edges": {
+        "defines": 565,
+        "imports": 65,
+        "mayCall": 515,
+        "mayTest": 431
+      },
+      "helpers": 25,
+      "methods": {
+        "corrections": {
+          "first": "sqlparse/keywords.py",
+          "rank": 5
+        },
+        "current": {
+          "budget": 4608,
+          "bytes": 4608,
+          "first": "sqlparse/sql.py",
+          "rank": 1,
+          "shown": true
+        },
+        "fixed": {
+          "budget": 2048,
+          "bytes": 2048,
+          "first": "sqlparse/sql.py",
+          "rank": 1,
+          "shown": true
+        },
+        "original_air": {
+          "first": "sqlparse/engine/statement_splitter.py",
+          "rank": 5
+        },
+        "original_history": {
+          "first": "sqlparse/engine/statement_splitter.py",
+          "rank": 4
+        },
+        "original_size": {
+          "first": "sqlparse/keywords.py",
+          "rank": 3
+        },
+        "prior": {
+          "budget": 4096,
+          "bytes": 4096,
+          "first": "sqlparse/sql.py",
+          "rank": 1,
+          "shown": true
+        }
+      },
+      "nodes": {
+        "file": 33,
+        "function": 213,
+        "test": 309,
+        "type": 43
+      },
+      "reference": [
+        "sqlparse/sql.py"
+      ]
+    },
+    "toolz": {
+      "commits": 100,
+      "edges": {
+        "defines": 330,
+        "imports": 21,
+        "mayCall": 122,
+        "mayTest": 174
+      },
+      "helpers": 16,
+      "methods": {
+        "corrections": {
+          "first": "toolz/tests/test_dicttoolz.py",
+          "rank": 5
+        },
+        "current": {
+          "budget": 4608,
+          "bytes": 4608,
+          "first": "toolz/functoolz.py",
+          "rank": 2,
+          "shown": true
+        },
+        "fixed": {
+          "budget": 2048,
+          "bytes": 2048,
+          "first": "toolz/functoolz.py",
+          "rank": 2,
+          "shown": true
+        },
+        "original_air": {
+          "first": "toolz/itertoolz.py",
+          "rank": 1
+        },
+        "original_history": {
+          "first": "toolz/functoolz.py",
+          "rank": 9
+        },
+        "original_size": {
+          "first": "toolz/_signatures.py",
+          "rank": 3
+        },
+        "prior": {
+          "budget": 4096,
+          "bytes": 4096,
+          "first": "toolz/functoolz.py",
+          "rank": 2,
+          "shown": true
+        }
+      },
+      "nodes": {
+        "file": 31,
+        "function": 161,
+        "test": 162,
+        "type": 7
+      },
+      "reference": [
+        "toolz/itertoolz.py"
+      ]
+    }
+  },
+  "saved_reviews": {
+    "1": {
+      "api": [],
+      "arm": "history",
+      "changed": true,
+      "context_bytes": 1860,
+      "imported": 2,
+      "old_status": "pending",
+      "project": "boltons",
+      "regressions": 0,
+      "signals": [],
+      "solved": true,
+      "status": "pending",
+      "tests_added": [],
+      "tests_removed": []
+    },
+    "10": {
+      "api": [],
+      "arm": "air",
+      "changed": true,
+      "context_bytes": 1233,
+      "imported": 1,
+      "old_status": "passed",
+      "project": "toolz",
+      "regressions": 0,
+      "signals": [
+        "iteration",
+        "presence",
+        "result"
+      ],
+      "solved": true,
+      "status": "passed",
+      "tests_added": [],
+      "tests_removed": []
+    },
+    "11": {
+      "api": [],
+      "arm": "size",
+      "changed": true,
+      "context_bytes": 2845,
+      "imported": 2,
+      "old_status": "pending",
+      "project": "boltons",
+      "regressions": 0,
+      "signals": [
+        "condition",
+        "iteration",
+        "presence",
+        "state"
+      ],
+      "solved": true,
+      "status": "pending",
+      "tests_added": [],
+      "tests_removed": []
+    },
+    "12": {
+      "api": [],
+      "arm": "none",
+      "changed": true,
+      "context_bytes": 1868,
+      "imported": 11,
+      "old_status": "passed",
+      "project": "sqlparse",
+      "regressions": 0,
+      "signals": [
+        "condition",
+        "iteration",
+        "presence",
+        "state"
+      ],
+      "solved": true,
+      "status": "passed",
+      "tests_added": [],
+      "tests_removed": []
+    },
+    "13": {
+      "api": [],
+      "arm": "history",
+      "changed": true,
+      "context_bytes": 1973,
+      "imported": 0,
+      "old_status": "pending",
+      "project": "markdown",
+      "regressions": 0,
+      "signals": [
+        "condition",
+        "iteration",
+        "presence"
+      ],
+      "solved": true,
+      "status": "pending",
+      "tests_added": [],
+      "tests_removed": []
+    },
+    "14": {
+      "api": [],
+      "arm": "air",
+      "changed": true,
+      "context_bytes": 634,
+      "imported": 0,
+      "old_status": "pending",
+      "project": "packaging",
+      "regressions": 0,
+      "signals": [],
+      "solved": true,
+      "status": "pending",
+      "tests_added": [],
+      "tests_removed": []
+    },
+    "15": {
+      "api": [],
+      "arm": "size",
+      "changed": true,
+      "context_bytes": 1233,
+      "imported": 1,
+      "old_status": "passed",
+      "project": "toolz",
+      "regressions": 0,
+      "signals": [
+        "iteration",
+        "presence",
+        "result"
+      ],
+      "solved": true,
+      "status": "passed",
+      "tests_added": [],
+      "tests_removed": []
+    },
+    "16": {
+      "api": [],
+      "arm": "none",
+      "changed": true,
+      "context_bytes": 1860,
+      "imported": 2,
+      "old_status": "pending",
+      "project": "boltons",
+      "regressions": 0,
+      "signals": [],
+      "solved": true,
+      "status": "pending",
+      "tests_added": [],
+      "tests_removed": []
+    },
+    "17": {
+      "api": [],
+      "arm": "history",
+      "changed": true,
+      "context_bytes": 2157,
+      "imported": 11,
+      "old_status": "failed",
+      "project": "sqlparse",
+      "regressions": 2,
+      "signals": [
+        "condition",
+        "iteration",
+        "presence",
+        "result",
+        "state"
+      ],
+      "solved": false,
+      "status": "failed",
+      "tests_added": [],
+      "tests_removed": []
+    },
+    "18": {
+      "api": [],
+      "arm": "air",
+      "changed": true,
+      "context_bytes": 1973,
+      "imported": 0,
+      "old_status": "pending",
+      "project": "markdown",
+      "regressions": 0,
+      "signals": [
+        "condition",
+        "iteration",
+        "presence"
+      ],
+      "solved": true,
+      "status": "pending",
+      "tests_added": [],
+      "tests_removed": []
+    },
+    "19": {
+      "api": [],
+      "arm": "size",
+      "changed": true,
+      "context_bytes": 634,
+      "imported": 0,
+      "old_status": "pending",
+      "project": "packaging",
+      "regressions": 0,
+      "signals": [],
+      "solved": true,
+      "status": "pending",
+      "tests_added": [],
+      "tests_removed": []
+    },
+    "2": {
+      "api": [],
+      "arm": "air",
+      "changed": true,
+      "context_bytes": 1765,
+      "imported": 11,
+      "old_status": "failed",
+      "project": "sqlparse",
+      "regressions": 0,
+      "signals": [
+        "condition",
+        "ordering",
+        "presence",
+        "result",
+        "state"
+      ],
+      "solved": false,
+      "status": "failed",
+      "tests_added": [],
+      "tests_removed": []
+    },
+    "20": {
+      "api": [],
+      "arm": "none",
+      "changed": true,
+      "context_bytes": 1285,
+      "imported": 1,
+      "old_status": "passed",
+      "project": "toolz",
+      "regressions": 0,
+      "signals": [
+        "errors",
+        "iteration",
+        "result"
+      ],
+      "solved": true,
+      "status": "passed",
+      "tests_added": [],
+      "tests_removed": []
+    },
+    "3": {
+      "api": [],
+      "arm": "size",
+      "changed": true,
+      "context_bytes": 2088,
+      "imported": 0,
+      "old_status": "pending",
+      "project": "markdown",
+      "regressions": 0,
+      "signals": [
+        "condition",
+        "iteration",
+        "presence"
+      ],
+      "solved": true,
+      "status": "pending",
+      "tests_added": [],
+      "tests_removed": []
+    },
+    "4": {
+      "api": [],
+      "arm": "none",
+      "changed": true,
+      "context_bytes": 634,
+      "imported": 0,
+      "old_status": "pending",
+      "project": "packaging",
+      "regressions": 0,
+      "signals": [],
+      "solved": true,
+      "status": "pending",
+      "tests_added": [],
+      "tests_removed": []
+    },
+    "5": {
+      "api": [],
+      "arm": "history",
+      "changed": true,
+      "context_bytes": 1233,
+      "imported": 1,
+      "old_status": "passed",
+      "project": "toolz",
+      "regressions": 0,
+      "signals": [
+        "iteration",
+        "presence",
+        "result"
+      ],
+      "solved": true,
+      "status": "passed",
+      "tests_added": [],
+      "tests_removed": []
+    },
+    "6": {
+      "api": [],
+      "arm": "air",
+      "changed": true,
+      "context_bytes": 2777,
+      "imported": 2,
+      "old_status": "pending",
+      "project": "boltons",
+      "regressions": 0,
+      "signals": [
+        "condition",
+        "iteration",
+        "presence",
+        "state"
+      ],
+      "solved": true,
+      "status": "pending",
+      "tests_added": [],
+      "tests_removed": []
+    },
+    "7": {
+      "api": [],
+      "arm": "size",
+      "changed": true,
+      "context_bytes": 1436,
+      "imported": 11,
+      "old_status": "failed",
+      "project": "sqlparse",
+      "regressions": 0,
+      "signals": [
+        "ordering",
+        "result",
+        "state"
+      ],
+      "solved": false,
+      "status": "failed",
+      "tests_added": [],
+      "tests_removed": []
+    },
+    "8": {
+      "api": [],
+      "arm": "none",
+      "changed": false,
+      "context_bytes": 97,
+      "imported": 0,
+      "old_status": "unchanged",
+      "project": "markdown",
+      "regressions": 0,
+      "signals": [],
+      "solved": false,
+      "status": "unchanged",
+      "tests_added": [],
+      "tests_removed": []
+    },
+    "9": {
+      "api": [],
+      "arm": "history",
+      "changed": true,
+      "context_bytes": 634,
+      "imported": 0,
+      "old_status": "pending",
+      "project": "packaging",
+      "regressions": 0,
+      "signals": [],
+      "solved": true,
+      "status": "pending",
+      "tests_added": [],
+      "tests_removed": []
+    }
+  }
+}
