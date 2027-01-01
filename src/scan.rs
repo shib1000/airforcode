@@ -1,6 +1,6 @@
 use crate::{
     coverage,
-    discovery::{read, signals, Guides, IGNORE},
+    discovery::{environment, read, signals, Guides, IGNORE},
     graph,
     links::{self, Modules},
     model::*,
@@ -137,6 +137,7 @@ impl Scan {
                         .exclude
                         .iter()
                         .any(|p| p.matches(&name) || p.matches(&relative(root, e.path())))
+                    && !(name == "env" && e.file_type().is_dir() && environment(e.path()))
             });
         for item in entries {
             match item {
@@ -175,8 +176,13 @@ impl Scan {
         for f in &mut files {
             f.assess()
         }
-        files.sort_by(|a, b| {
-            (rank(a.priority), a.score, &a.path).cmp(&(rank(b.priority), b.score, &b.path))
+        // Stable sort keeps the BTreeMap's path order for remaining ties.
+        files.sort_by_key(|f| {
+            (
+                rank(f.priority),
+                f.score,
+                std::cmp::Reverse(f.dependents.len()),
+            )
         });
         let mut languages = BTreeMap::new();
         for f in &files {

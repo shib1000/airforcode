@@ -7,14 +7,14 @@ These are fixed reference points for future changes to each project. The sample 
 ![AI readiness, human readiness and code structure by release. The table below lists all three scores and links to the underlying evidence.](../docs/images/open-source-baselines.svg)
 
 <!-- BEGIN RESULTS -->
-Across 10 releases, the scanner scored **364 files** containing **67,200 source lines**. **70 files** reached high priority.
+Across 10 releases, the scanner scored **366 files** containing **67,203 source lines**. **70 files** reached high priority.
 
 | Language | Source release | AI readiness | Human readiness | Code Structure Score | Files | High | Guided | Routine | Test links | Evidence |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | Python | [psf/requests v2.34.2](https://github.com/psf/requests/tree/6e83187b8feb273ed4c6cdab5efd8d54901dfab3) | 59.2 | 65.3 | 70.5 | 19 | 6 | 8 | 5 | 14 | [Report](requests.html) · [JSON](requests.json) |
 | Python | [pallets/flask 3.1.3](https://github.com/pallets/flask/tree/22d924701a6ae2e4cd01e9a15bbaf3946094af65) | 65.2 | 73.4 | 69.6 | 24 | 9 | 12 | 3 | 15 | [Report](flask.html) · [JSON](flask.json) |
 | JavaScript | [expressjs/express v5.3.0](https://github.com/expressjs/express/tree/cf6722bf89a86905281d9160b6482e08166b5ef0) | 59.2 | 70.8 | 89.7 | 7 | 1 | 5 | 1 | 1 | [Report](express.html) · [JSON](express.json) |
-| JavaScript | [axios/axios v1.23.0](https://github.com/axios/axios/tree/18688132587885a6e376057b1cf7daaffdeae9d0) | 85.5 | 85.9 | 84.0 | 74 | 14 | 33 | 27 | 49 | [Report](axios.html) · [JSON](axios.json) |
+| JavaScript | [axios/axios v1.23.0](https://github.com/axios/axios/tree/18688132587885a6e376057b1cf7daaffdeae9d0) | 85.6 | 86.0 | 84.4 | 76 | 14 | 34 | 28 | 50 | [Report](axios.html) · [JSON](axios.json) |
 | TypeScript | [reduxjs/redux v5.0.1](https://github.com/reduxjs/redux/tree/50b010210df25c470386f7e39a9389a4a77b3842) | 70.2 | 85.4 | 94.9 | 17 | 1 | 9 | 7 | 8 | [Report](redux.html) · [JSON](redux.json) |
 | TypeScript | [sindresorhus/ky v2.3.0](https://github.com/sindresorhus/ky/tree/253f2974a1c8e61f885a62206471e4e3972518b5) | 72.5 | 61.6 | 80.6 | 31 | 5 | 23 | 3 | 11 | [Report](ky.html) · [JSON](ky.json) |
 | Go | [gin-gonic/gin v1.11.0](https://github.com/gin-gonic/gin/tree/6ad6205e9c94a4b8a320219e28c37c29d22a7a2c) | 72.5 | 80.4 | 94.0 | 55 | 5 | 33 | 17 | 28 | [Report](gin.html) · [JSON](gin.json) |

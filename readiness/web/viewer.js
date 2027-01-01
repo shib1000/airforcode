@@ -85,6 +85,7 @@ function validateFile(f, comparison) {
   check(integer(f.score) && f.score<=100 && supportedLanguages.includes(languageOf(f)));
   check([f.functions,f.annotated,f.sloc].every(integer));
   check([f.tests,f.reasons,f.imports,f.dependents].every(strings));
+  if (f.indirectTests !== undefined) check(strings(f.indirectTests));
   if (f.coverage) check([f.coverage.total,f.coverage.covered].every(integer));
   if (comparison || f.change) check(f.change.new===true || Number.isSafeInteger(f.change.delta));
   validateFindings(f);

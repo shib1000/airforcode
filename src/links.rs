@@ -3,6 +3,7 @@ use std::{
     collections::{BTreeMap, BTreeSet},
     path::Path,
 };
+mod web_tests;
 type Groups = BTreeMap<String, Vec<String>>;
 pub type Modules = BTreeMap<String, String>;
 
@@ -232,10 +233,7 @@ impl Index {
                 Some(format!("{}.go", path.trim_end_matches("_test.go")))
             }
             Language::Rust => unique(&self.rs_stems, st.trim_end_matches("_test")),
-            _ if found.is_empty() => unique(
-                &self.web_stems,
-                st.trim_end_matches(".spec").trim_end_matches(".test"),
-            ),
+            _ if found.is_empty() => unique(&self.web_stems, web_tests::subject(path)),
             _ => None,
         };
         if let Some(p) = name.filter(|p| files.contains_key(p)) {
@@ -253,14 +251,22 @@ pub fn resolve(
     modules: &Modules,
 ) -> Graph {
     let index = Index::build(files, project, modules);
+    let graph = refs
+        .iter()
+        .map(|(path, imports)| (path.clone(), index.resolve(path, imports, files)))
+        .collect();
+    let mut indirect = web_tests::Candidates::default();
     for (test, imports) in tests {
-        for target in index.test_matches(test, imports, files) {
+        let matches = index.test_matches(test, imports, files);
+        if Language::from_path(test).is_some_and(Language::web) {
+            indirect.consider(test, &matches, &index.web_stems, files);
+        }
+        for target in matches {
             files.get_mut(&target).unwrap().tests.push(test.clone());
         }
     }
-    refs.iter()
-        .map(|(path, imports)| (path.clone(), index.resolve(path, imports, files)))
-        .collect()
+    indirect.attach(files, &graph);
+    graph
 }
 
 pub fn duplicates(files: &mut Files, bodies: BTreeMap<[u8; 32], Vec<(String, Body)>>) {

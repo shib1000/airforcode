@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "project": "parcel-service",
-  "created": "2026-12-31T21:54:57.755125Z",
-  "engine": "rust/0.1.0",
+  "created": "2027-01-01T00:48:24.365071Z",
+  "engine": "rust/0.2.0",
   "scope": {
     "languages": [],
     "exclude": []
@@ -371,25 +371,6 @@
       ]
     },
     {
-      "path": "parcel/tracking.py",
-      "language": "Python",
-      "sloc": 4,
-      "functions": 1,
-      "annotated": 1,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [],
-      "tests": [
-        "tests/test_parcel.py"
-      ],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Routine",
-      "reasons": []
-    },
-    {
       "path": "parcel/validation.py",
       "language": "Python",
       "sloc": 2,
@@ -422,6 +403,25 @@
       "dependents": [
         "parcel/pricing.py"
       ],
+      "tests": [
+        "tests/test_parcel.py"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "parcel/tracking.py",
+      "language": "Python",
+      "sloc": 4,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [],
       "tests": [
         "tests/test_parcel.py"
       ],

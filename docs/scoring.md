@@ -138,6 +138,8 @@ Tree-sitter parses the selected grammar, including JSX and TSX. For a rejected T
 | Routine | Score at least 90, test evidence, no flagged external calls, language-specific review notes or import cycles | Make a focused edit, run the relevant tests and review the diff. |
 | Guided | All other scored files | Resolve missing evidence, inspect callers and isolate side effects before delegating. |
 
+AIR lists High, Guided and Routine files in that order, with the lowest structure scores first in each group. For equal scores within a group, files with more direct local importers come first, then paths in alphabetical order. This helps a reviewer start with shared code. An importer is a file with a resolved static dependency. It may never execute the code in question. This ordering leaves the scores, priority labels and CI gates unchanged.
+
 Missing test evidence, project metadata, type annotations and external calls never lower the structure score. Test evidence and possible external calls can change the priority. Review context shows imports, dependents, annotated function count and flagged calls. The external-call list includes common file, process, database and HTTP names. It is a name match and can both miss aliases and flag unrelated methods.
 
 The following issues prompt at least guided review and carry zero structural deductions.
@@ -150,7 +152,17 @@ The following issues prompt at least guided review and carry zero structural ded
 
 Files under test, tests or testing directories and common Python test filenames are separate from the application score. A candidate must contain a function or method starting with test. The scanner links it to an application module by import or a unique matching stem, such as test_price.py and price.py. A placeholder test can still match. Indirect tests and custom layouts may be missed.
 
-Web test candidates use .test or .spec naming or a conventional tests, test, spec or __tests__ directory, plus a test, it or specify call. The scanner uses resolved imports and falls back to a unique matching stem. Go requires a Test-prefixed function in a matching name_test.go file beside name.go. Test files cannot confer credit on a different language family.
+Web test candidates use `.test` or `.spec` naming or a conventional `tests`, `test`, `spec` or `__tests__` directory, plus a `test`, `it` or `specify` call. The scanner links resolved local imports. When none resolve, it falls back to a unique matching filename stem. Within each source file's `tests` list, exact stem matches come first, then other links. Each group is sorted by path. For example, `z.spec.ts` comes before `a.test.js` when both import `z.js`. The terminal shows the first candidate. The HTML and JSON reports retain the full list.
+
+**Indirect web tests** appear separately in `indirectTests`. For example, `test/compose.spec.ts` may import `src/index.ts`, which re-exports a function from `src/compose.ts`. AIR suggests the test for `compose.ts` when all of these conditions hold.
+
+- The test imports a local `index` module and the resolved import graph leads from that module to the source file.
+- Exactly one scanned JavaScript or TypeScript source file matches the test stem, case sensitively, after removing the extension and optional `.test` or `.spec` suffix. The file contains at least one detected function.
+- The test does not already import that file directly.
+
+These suggestions can help locate integration tests. An import path alone cannot show which code runs. Indirect suggestions give no testability credit and cannot make a file Routine. Explicit coverage still takes precedence. Files without indirect suggestions omit the field.
+
+Go requires a Test-prefixed function in a matching name_test.go file beside name.go. Test files cannot confer credit on a different language family.
 
 A supplied statement coverage report overrides test links on matching paths. Supported inputs are coverage.py JSON, Istanbul coverage-final.json (statement hits), coverage-summary.json (statement totals) and Go set, count or atomic coverprofiles. Go blocks are weighted by their statement count. Absolute or scan-root-relative paths are accepted. Go module-qualified paths are resolved via go.mod. Repeat --coverage to combine reports with disjoint files. Overlapping reports are rejected. The threshold requires at least one statement and at least 80% of statements covered. Files omitted from the coverage input fall back to candidate test links. Passing no matching paths is an error. Verify the coverage came from the same revision. Statement coverage cannot establish branch coverage, assertion quality or passing results.
 
@@ -158,7 +170,9 @@ Project signals list matched setup manifests, CI configurations and guide paths.
 
 ### Scan boundaries
 
-Directory scans score non-empty application files in the [supported languages](../README.md#language-support). A single-file scan has little context for tests, dependencies and duplicates. Symlinks, caches, common virtual environments, dependency and build directories are skipped. See [scan.rs](../src/scan.rs) for the exact list. Git ignore rules are not evaluated. Use repeated --exclude patterns to omit additional names or relative paths.
+Directory scans score non-empty application files in the [supported languages](../README.md#language-support). A single-file scan has little context for tests, dependencies and duplicates. Symlinks, caches, common virtual environments, dependency and build directories are skipped. See [discovery.rs](../src/discovery.rs) for the exact list. Git ignore rules are not evaluated. Use repeated `--exclude` patterns to omit additional names or relative paths.
+
+AIR scans application directories named `env`, such as `lib/env` in Axios. It skips a nested `env` directory containing a non-symlink `pyvenv.cfg` or `conda-meta` marker. The names `.env`, `.venv` and `venv` remain excluded. Use `--exclude env` for an unmarked environment or to reproduce the earlier scan scope. Rescan both revisions with the same scanner when comparing releases because newly visible files can affect totals, imports and test links.
 
 Each source file is limited to 1,000,000 bytes. Syntax errors, unsupported syntax for the selected grammar, oversized files and failed reads are reported. An incomplete or empty scan returns exit status 2. If there are valid files their scores still appear. Unsupported languages and non-code assets are outside the assessment. Exclude generated or minified files explicitly where needed.
 

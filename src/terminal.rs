@@ -62,6 +62,17 @@ fn overview(r: &Value) {
     }
 }
 
+fn test_candidates(f: &Value) {
+    if let Some(test) = f["tests"].as_array().unwrap().first() {
+        println!("  Test candidate: {}", plain(test));
+    }
+    if let Some(tests) = f["indirectTests"].as_array() {
+        for test in tests {
+            println!("  Indirect test candidate (unscored): {}", plain(test));
+        }
+    }
+}
+
 fn file_details(f: &Value) {
     let change = match f.get("change") {
         Some(c) if c["new"] == true => " (new file)".into(),
@@ -85,6 +96,7 @@ fn file_details(f: &Value) {
             reasons.iter().map(plain).collect::<Vec<_>>().join(" · ")
         )
     }
+    test_candidates(f);
     for note in f["checks"].as_array().unwrap() {
         println!(
             "  L{} {} · {}",

@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "project": "axios",
-  "created": "2026-12-31T21:47:27.175908Z",
-  "engine": "rust/0.1.0",
+  "created": "2027-01-01T00:46:55.875046Z",
+  "engine": "rust/0.2.0",
   "scope": {
     "languages": [
       "JavaScript"
@@ -157,34 +157,386 @@
     }
   },
   "summary": {
-    "score": 84.0,
-    "sloc": 7304,
-    "files": 74,
+    "score": 84.4,
+    "sloc": 7307,
+    "files": 76,
     "checks": 1,
     "findings": 117,
-    "supported": 49,
+    "supported": 50,
     "counts": {
       "High": 14,
-      "Guided": 33,
-      "Routine": 27
+      "Guided": 34,
+      "Routine": 28
     }
   },
   "languages": {
     "JavaScript": {
-      "score": 84.0,
-      "sloc": 7304,
-      "files": 74,
+      "score": 84.4,
+      "sloc": 7307,
+      "files": 76,
       "checks": 1,
       "findings": 117,
-      "supported": 49,
+      "supported": 50,
       "counts": {
         "High": 14,
-        "Guided": 33,
-        "Routine": 27
+        "Guided": 34,
+        "Routine": 28
       }
     }
   },
   "files": [
+    {
+      "path": "lib/utils.js",
+      "language": "JavaScript",
+      "sloc": 618,
+      "functions": 69,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "lib/helpers/bind.js"
+      ],
+      "dependents": [
+        "lib/adapters/adapters.js",
+        "lib/adapters/fetch.js",
+        "lib/adapters/http.js",
+        "lib/adapters/xhr.js",
+        "lib/axios.js",
+        "lib/core/Axios.js",
+        "lib/core/AxiosError.js",
+        "lib/core/AxiosHeaders.js",
+        "lib/core/InterceptorManager.js",
+        "lib/core/assertParamsAcyclic.js",
+        "lib/core/assertValidRequestUrl.js",
+        "lib/core/createMultipartBody.js",
+        "lib/core/dispatchRequest.js",
+        "lib/core/mergeConfig.js",
+        "lib/core/transformData.js",
+        "lib/defaults/index.js",
+        "lib/helpers/AxiosTransformStream.js",
+        "lib/helpers/buildURL.js",
+        "lib/helpers/callbackify.js",
+        "lib/helpers/composeSignals.js",
+        "lib/helpers/cookies.js",
+        "lib/helpers/formDataToBlob.js",
+        "lib/helpers/formDataToJSON.js",
+        "lib/helpers/formDataToStream.js",
+        "lib/helpers/isAxiosError.js",
+        "lib/helpers/parseHeaders.js",
+        "lib/helpers/progressEventReducer.js",
+        "lib/helpers/resolveConfig.js",
+        "lib/helpers/sanitizeHeaderValue.js",
+        "lib/helpers/toFormData.js",
+        "lib/helpers/toURLEncodedForm.js"
+      ],
+      "tests": [
+        "tests/unit/utils.test.js",
+        "tests/unit/adapters/fetch.test.js",
+        "tests/unit/helpers/indexedFormFields.test.js",
+        "tests/unit/helpers/requestConsistency.test.js",
+        "tests/unit/parseProtocol.test.js",
+        "tests/unit/prototypePollution.test.js",
+        "tests/unit/utils/endsWith.test.js",
+        "tests/unit/utils/extend.test.js",
+        "tests/unit/utils/forEach.test.js",
+        "tests/unit/utils/isX.test.js",
+        "tests/unit/utils/kindOf.test.js",
+        "tests/unit/utils/kindOfTest.test.js",
+        "tests/unit/utils/merge.test.js",
+        "tests/unit/utils/toArray.test.js",
+        "tests/unit/utils/toFlatObject.test.js",
+        "tests/unit/utils/trim.test.js"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 14,
+          "line": 132,
+          "scope": "toSafeFlatObject",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 10,
+          "line": 440,
+          "scope": "isFormData",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 13,
+          "line": 587,
+          "scope": "merge",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 15,
+          "line": 596,
+          "scope": "merge.assignValue",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 12,
+          "line": 752,
+          "scope": "toFlatObject",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 12,
+          "line": 804,
+          "scope": "toArray",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 10,
+          "line": 1029,
+          "scope": "toJSONObject.visit",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "depth",
+          "value": 4,
+          "line": 1048,
+          "scope": "toJSONObject.visit",
+          "points": 12,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 55,
+          "line": 587,
+          "scope": "merge",
+          "points": 8,
+          "threshold": 50,
+          "peer": null
+        },
+        {
+          "rule": "condition",
+          "value": 4,
+          "line": 773,
+          "scope": "toFlatObject",
+          "points": 6,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "condition",
+          "value": 5,
+          "line": 825,
+          "scope": "toArray.<anonymous@823>",
+          "points": 6,
+          "threshold": 4,
+          "peer": null
+        }
+      ],
+      "score": 0,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90"
+      ]
+    },
+    {
+      "path": "lib/core/AxiosError.js",
+      "language": "JavaScript",
+      "sloc": 481,
+      "functions": 31,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "lib/core/AxiosHeaders.js",
+        "lib/utils.js"
+      ],
+      "dependents": [
+        "lib/adapters/adapters.js",
+        "lib/adapters/fetch.js",
+        "lib/adapters/http.js",
+        "lib/adapters/xhr.js",
+        "lib/axios.js",
+        "lib/cancel/CanceledError.js",
+        "lib/core/Axios.js",
+        "lib/core/assertParamsAcyclic.js",
+        "lib/core/assertValidRequestUrl.js",
+        "lib/core/buildFullPath.js",
+        "lib/core/createMultipartBody.js",
+        "lib/core/settle.js",
+        "lib/defaults/index.js",
+        "lib/helpers/composeSignals.js",
+        "lib/helpers/formDataToJSON.js",
+        "lib/helpers/fromDataURI.js",
+        "lib/helpers/resolveConfig.js",
+        "lib/helpers/toFormData.js",
+        "lib/helpers/validator.js"
+      ],
+      "tests": [
+        "tests/unit/core/AxiosError.test.js",
+        "tests/browser/errorStack.browser.test.js",
+        "tests/browser/requests.browser.test.js",
+        "tests/browser/settle.browser.test.js",
+        "tests/browser/transform.browser.test.js",
+        "tests/unit/adapters/adapters.test.js",
+        "tests/unit/adapters/fetch.test.js",
+        "tests/unit/adapters/http.test.js",
+        "tests/unit/core/Axios.test.js",
+        "tests/unit/core/buildFullPath.test.js",
+        "tests/unit/core/dispatchRequest.test.js",
+        "tests/unit/core/settle.test.js",
+        "tests/unit/helpers/formDataToJSON.test.js",
+        "tests/unit/helpers/isAxiosError.test.js",
+        "tests/unit/helpers/resolveConfig.test.js",
+        "tests/unit/helpers/validator.test.js",
+        "tests/unit/prototypePollution.test.js",
+        "tests/unit/toFormData.test.js",
+        "tests/unit/transformResponse.test.js"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 32,
+          "line": 330,
+          "scope": "snapshotErrorResponseValue.visit",
+          "points": 24,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 102,
+          "line": 324,
+          "scope": "snapshotErrorResponseValue",
+          "points": 16,
+          "threshold": 50,
+          "peer": null
+        },
+        {
+          "rule": "length",
+          "value": 93,
+          "line": 330,
+          "scope": "snapshotErrorResponseValue.visit",
+          "points": 16,
+          "threshold": 50,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 4,
+          "line": 330,
+          "scope": "snapshotErrorResponseValue.visit",
+          "points": 16,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 12,
+          "line": 182,
+          "scope": "redactConfig.visit",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 14,
+          "line": 456,
+          "scope": "serializeErrorResponse",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "branches",
+          "value": 11,
+          "line": 655,
+          "scope": "toJSON",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        },
+        {
+          "rule": "regions",
+          "value": 2,
+          "line": 456,
+          "scope": "serializeErrorResponse",
+          "points": 8,
+          "threshold": 2,
+          "peer": null
+        },
+        {
+          "rule": "condition",
+          "value": 4,
+          "line": 43,
+          "scope": "hasOwnOrPrototypeToJSON",
+          "points": 6,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "condition",
+          "value": 5,
+          "line": 160,
+          "scope": "createAgentReplacer.<anonymous@159>",
+          "points": 6,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "condition",
+          "value": 6,
+          "line": 340,
+          "scope": "snapshotErrorResponseValue.visit",
+          "points": 6,
+          "threshold": 4,
+          "peer": null
+        },
+        {
+          "rule": "parameters",
+          "value": 6,
+          "line": 579,
+          "scope": "from",
+          "points": 6,
+          "threshold": 5,
+          "peer": null,
+          "action": "Check all callers and default values before grouping inputs into an options object."
+        },
+        {
+          "rule": "parameters",
+          "value": 5,
+          "line": 628,
+          "scope": "constructor",
+          "points": 6,
+          "threshold": 5,
+          "peer": null,
+          "action": "Check all callers and default values before grouping inputs into an options object."
+        }
+      ],
+      "score": 0,
+      "priority": "High",
+      "reasons": [
+        "Structural score below 90"
+      ]
+    },
     {
       "path": "lib/adapters/fetch.js",
       "language": "JavaScript",
@@ -198,6 +550,7 @@
         "lib/core/AxiosHeaders.js",
         "lib/core/createMultipartBody.js",
         "lib/core/settle.js",
+        "lib/env/data.js",
         "lib/helpers/composeSignals.js",
         "lib/helpers/estimateDataURLDecodedBytes.js",
         "lib/helpers/progressEventReducer.js",
@@ -303,6 +656,7 @@
         "lib/core/setFormDataHeaders.js",
         "lib/core/settle.js",
         "lib/defaults/transitional.js",
+        "lib/env/data.js",
         "lib/helpers/AxiosTransformStream.js",
         "lib/helpers/Http2Sessions.js",
         "lib/helpers/ZlibHeaderTransformStream.js",
@@ -324,8 +678,8 @@
         "lib/adapters/adapters.js"
       ],
       "tests": [
-        "tests/unit/adapters/directAgent.test.js",
         "tests/unit/adapters/http.test.js",
+        "tests/unit/adapters/directAgent.test.js",
         "tests/unit/adapters/routingConsistency.test.js"
       ],
       "coverage": null,
@@ -527,6 +881,9 @@
         "lib/adapters/adapters.js"
       ],
       "tests": [],
+      "indirectTests": [
+        "tests/unit/adapters/xhr.test.js"
+      ],
       "coverage": null,
       "findings": [
         {
@@ -606,359 +963,7 @@
       "priority": "High",
       "reasons": [
         "Structural score below 90",
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "lib/core/AxiosError.js",
-      "language": "JavaScript",
-      "sloc": 481,
-      "functions": 31,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "lib/core/AxiosHeaders.js",
-        "lib/utils.js"
-      ],
-      "dependents": [
-        "lib/adapters/adapters.js",
-        "lib/adapters/fetch.js",
-        "lib/adapters/http.js",
-        "lib/adapters/xhr.js",
-        "lib/axios.js",
-        "lib/cancel/CanceledError.js",
-        "lib/core/Axios.js",
-        "lib/core/assertParamsAcyclic.js",
-        "lib/core/assertValidRequestUrl.js",
-        "lib/core/buildFullPath.js",
-        "lib/core/createMultipartBody.js",
-        "lib/core/settle.js",
-        "lib/defaults/index.js",
-        "lib/helpers/composeSignals.js",
-        "lib/helpers/formDataToJSON.js",
-        "lib/helpers/fromDataURI.js",
-        "lib/helpers/resolveConfig.js",
-        "lib/helpers/toFormData.js",
-        "lib/helpers/validator.js"
-      ],
-      "tests": [
-        "tests/browser/errorStack.browser.test.js",
-        "tests/browser/requests.browser.test.js",
-        "tests/browser/settle.browser.test.js",
-        "tests/browser/transform.browser.test.js",
-        "tests/unit/adapters/adapters.test.js",
-        "tests/unit/adapters/fetch.test.js",
-        "tests/unit/adapters/http.test.js",
-        "tests/unit/core/Axios.test.js",
-        "tests/unit/core/AxiosError.test.js",
-        "tests/unit/core/buildFullPath.test.js",
-        "tests/unit/core/dispatchRequest.test.js",
-        "tests/unit/core/settle.test.js",
-        "tests/unit/helpers/formDataToJSON.test.js",
-        "tests/unit/helpers/isAxiosError.test.js",
-        "tests/unit/helpers/resolveConfig.test.js",
-        "tests/unit/helpers/validator.test.js",
-        "tests/unit/prototypePollution.test.js",
-        "tests/unit/toFormData.test.js",
-        "tests/unit/transformResponse.test.js"
-      ],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "branches",
-          "value": 32,
-          "line": 330,
-          "scope": "snapshotErrorResponseValue.visit",
-          "points": 24,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "length",
-          "value": 102,
-          "line": 324,
-          "scope": "snapshotErrorResponseValue",
-          "points": 16,
-          "threshold": 50,
-          "peer": null
-        },
-        {
-          "rule": "length",
-          "value": 93,
-          "line": 330,
-          "scope": "snapshotErrorResponseValue.visit",
-          "points": 16,
-          "threshold": 50,
-          "peer": null
-        },
-        {
-          "rule": "regions",
-          "value": 4,
-          "line": 330,
-          "scope": "snapshotErrorResponseValue.visit",
-          "points": 16,
-          "threshold": 2,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 12,
-          "line": 182,
-          "scope": "redactConfig.visit",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 14,
-          "line": 456,
-          "scope": "serializeErrorResponse",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 11,
-          "line": 655,
-          "scope": "toJSON",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "regions",
-          "value": 2,
-          "line": 456,
-          "scope": "serializeErrorResponse",
-          "points": 8,
-          "threshold": 2,
-          "peer": null
-        },
-        {
-          "rule": "condition",
-          "value": 4,
-          "line": 43,
-          "scope": "hasOwnOrPrototypeToJSON",
-          "points": 6,
-          "threshold": 4,
-          "peer": null
-        },
-        {
-          "rule": "condition",
-          "value": 5,
-          "line": 160,
-          "scope": "createAgentReplacer.<anonymous@159>",
-          "points": 6,
-          "threshold": 4,
-          "peer": null
-        },
-        {
-          "rule": "condition",
-          "value": 6,
-          "line": 340,
-          "scope": "snapshotErrorResponseValue.visit",
-          "points": 6,
-          "threshold": 4,
-          "peer": null
-        },
-        {
-          "rule": "parameters",
-          "value": 6,
-          "line": 579,
-          "scope": "from",
-          "points": 6,
-          "threshold": 5,
-          "peer": null,
-          "action": "Check all callers and default values before grouping inputs into an options object."
-        },
-        {
-          "rule": "parameters",
-          "value": 5,
-          "line": 628,
-          "scope": "constructor",
-          "points": 6,
-          "threshold": 5,
-          "peer": null,
-          "action": "Check all callers and default values before grouping inputs into an options object."
-        }
-      ],
-      "score": 0,
-      "priority": "High",
-      "reasons": [
-        "Structural score below 90"
-      ]
-    },
-    {
-      "path": "lib/utils.js",
-      "language": "JavaScript",
-      "sloc": 618,
-      "functions": 69,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "lib/helpers/bind.js"
-      ],
-      "dependents": [
-        "lib/adapters/adapters.js",
-        "lib/adapters/fetch.js",
-        "lib/adapters/http.js",
-        "lib/adapters/xhr.js",
-        "lib/axios.js",
-        "lib/core/Axios.js",
-        "lib/core/AxiosError.js",
-        "lib/core/AxiosHeaders.js",
-        "lib/core/InterceptorManager.js",
-        "lib/core/assertParamsAcyclic.js",
-        "lib/core/assertValidRequestUrl.js",
-        "lib/core/createMultipartBody.js",
-        "lib/core/dispatchRequest.js",
-        "lib/core/mergeConfig.js",
-        "lib/core/transformData.js",
-        "lib/defaults/index.js",
-        "lib/helpers/AxiosTransformStream.js",
-        "lib/helpers/buildURL.js",
-        "lib/helpers/callbackify.js",
-        "lib/helpers/composeSignals.js",
-        "lib/helpers/cookies.js",
-        "lib/helpers/formDataToBlob.js",
-        "lib/helpers/formDataToJSON.js",
-        "lib/helpers/formDataToStream.js",
-        "lib/helpers/isAxiosError.js",
-        "lib/helpers/parseHeaders.js",
-        "lib/helpers/progressEventReducer.js",
-        "lib/helpers/resolveConfig.js",
-        "lib/helpers/sanitizeHeaderValue.js",
-        "lib/helpers/toFormData.js",
-        "lib/helpers/toURLEncodedForm.js"
-      ],
-      "tests": [
-        "tests/unit/adapters/fetch.test.js",
-        "tests/unit/helpers/indexedFormFields.test.js",
-        "tests/unit/helpers/requestConsistency.test.js",
-        "tests/unit/parseProtocol.test.js",
-        "tests/unit/prototypePollution.test.js",
-        "tests/unit/utils.test.js",
-        "tests/unit/utils/endsWith.test.js",
-        "tests/unit/utils/extend.test.js",
-        "tests/unit/utils/forEach.test.js",
-        "tests/unit/utils/isX.test.js",
-        "tests/unit/utils/kindOf.test.js",
-        "tests/unit/utils/kindOfTest.test.js",
-        "tests/unit/utils/merge.test.js",
-        "tests/unit/utils/toArray.test.js",
-        "tests/unit/utils/toFlatObject.test.js",
-        "tests/unit/utils/trim.test.js"
-      ],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "branches",
-          "value": 14,
-          "line": 132,
-          "scope": "toSafeFlatObject",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 10,
-          "line": 440,
-          "scope": "isFormData",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 13,
-          "line": 587,
-          "scope": "merge",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 15,
-          "line": 596,
-          "scope": "merge.assignValue",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 12,
-          "line": 752,
-          "scope": "toFlatObject",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 12,
-          "line": 804,
-          "scope": "toArray",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "branches",
-          "value": 10,
-          "line": 1029,
-          "scope": "toJSONObject.visit",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        },
-        {
-          "rule": "depth",
-          "value": 4,
-          "line": 1048,
-          "scope": "toJSONObject.visit",
-          "points": 12,
-          "threshold": 4,
-          "peer": null
-        },
-        {
-          "rule": "length",
-          "value": 55,
-          "line": 587,
-          "scope": "merge",
-          "points": 8,
-          "threshold": 50,
-          "peer": null
-        },
-        {
-          "rule": "condition",
-          "value": 4,
-          "line": 773,
-          "scope": "toFlatObject",
-          "points": 6,
-          "threshold": 4,
-          "peer": null
-        },
-        {
-          "rule": "condition",
-          "value": 5,
-          "line": 825,
-          "scope": "toArray.<anonymous@823>",
-          "points": 6,
-          "threshold": 4,
-          "peer": null
-        }
-      ],
-      "score": 0,
-      "priority": "High",
-      "reasons": [
-        "Structural score below 90"
+        "Only indirect test candidates found"
       ]
     },
     {
@@ -976,9 +981,9 @@
         "lib/adapters/http.js"
       ],
       "tests": [
+        "tests/unit/helpers/shouldBypassProxy.test.js",
         "tests/unit/adapters/routingConsistency.test.js",
-        "tests/unit/helpers/proxyFromEnv.test.js",
-        "tests/unit/helpers/shouldBypassProxy.test.js"
+        "tests/unit/helpers/proxyFromEnv.test.js"
       ],
       "coverage": null,
       "findings": [
@@ -1090,6 +1095,9 @@
       ],
       "tests": [
         "tests/unit/axios.test.js"
+      ],
+      "indirectTests": [
+        "tests/unit/core/Axios.test.js"
       ],
       "coverage": null,
       "findings": [
@@ -1271,10 +1279,10 @@
         "lib/helpers/toURLEncodedForm.js"
       ],
       "tests": [
+        "tests/unit/toFormData.test.js",
         "tests/browser/toFormData.browser.test.js",
         "tests/unit/helpers/indexedFormFields.test.js",
-        "tests/unit/helpers/requestConsistency.test.js",
-        "tests/unit/toFormData.test.js"
+        "tests/unit/helpers/requestConsistency.test.js"
       ],
       "coverage": null,
       "findings": [
@@ -1416,10 +1424,10 @@
         "lib/adapters/http.js"
       ],
       "tests": [
+        "tests/unit/estimateDataURLDecodedBytes.test.js",
         "tests/setup/formBodyLengthCases.js",
         "tests/unit/adapters/bodyLength.test.js",
-        "tests/unit/adapters/runtimeConsistency.test.js",
-        "tests/unit/estimateDataURLDecodedBytes.test.js"
+        "tests/unit/adapters/runtimeConsistency.test.js"
       ],
       "coverage": null,
       "findings": [
@@ -1491,9 +1499,9 @@
         "lib/adapters/xhr.js"
       ],
       "tests": [
+        "tests/unit/helpers/resolveConfig.test.js",
         "tests/browser/baseURLResolution.browser.test.js",
         "tests/unit/core/dispatchRequest.test.js",
-        "tests/unit/helpers/resolveConfig.test.js",
         "tests/unit/prototypePollution.test.js"
       ],
       "coverage": null,
@@ -1832,8 +1840,8 @@
         "lib/helpers/resolveConfig.js"
       ],
       "tests": [
-        "tests/unit/core/paramsMerge.test.js",
         "tests/unit/helpers/buildURL.test.js",
+        "tests/unit/core/paramsMerge.test.js",
         "tests/unit/helpers/requestConsistency.test.js"
       ],
       "coverage": null,
@@ -1843,6 +1851,45 @@
           "value": 10,
           "line": 31,
           "scope": "buildURL",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        }
+      ],
+      "score": 88,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90"
+      ]
+    },
+    {
+      "path": "lib/helpers/progressEventReducer.js",
+      "language": "JavaScript",
+      "sloc": 46,
+      "functions": 7,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "lib/helpers/speedometer.js",
+        "lib/helpers/throttle.js",
+        "lib/utils.js"
+      ],
+      "dependents": [
+        "lib/adapters/fetch.js",
+        "lib/adapters/http.js",
+        "lib/adapters/xhr.js"
+      ],
+      "tests": [
+        "tests/unit/helpers/progressEventReducer.test.js"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 10,
+          "line": 9,
+          "scope": "progressEventReducer.<anonymous@9>",
           "points": 12,
           "threshold": 10,
           "peer": null
@@ -1895,6 +1942,40 @@
       ]
     },
     {
+      "path": "lib/helpers/proxyFromEnv.js",
+      "language": "JavaScript",
+      "sloc": 74,
+      "functions": 6,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "lib/adapters/http.js",
+        "lib/helpers/shouldBypassProxy.js"
+      ],
+      "tests": [
+        "tests/unit/helpers/proxyFromEnv.test.js"
+      ],
+      "coverage": null,
+      "findings": [
+        {
+          "rule": "branches",
+          "value": 12,
+          "line": 130,
+          "scope": "getProxyForUrl",
+          "points": 12,
+          "threshold": 10,
+          "peer": null
+        }
+      ],
+      "score": 88,
+      "priority": "Guided",
+      "reasons": [
+        "Structural score below 90"
+      ]
+    },
+    {
       "path": "lib/helpers/fromDataURI.js",
       "language": "JavaScript",
       "sloc": 44,
@@ -1920,79 +2001,6 @@
           "value": 15,
           "line": 24,
           "scope": "fromDataURI",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        }
-      ],
-      "score": 88,
-      "priority": "Guided",
-      "reasons": [
-        "Structural score below 90"
-      ]
-    },
-    {
-      "path": "lib/helpers/progressEventReducer.js",
-      "language": "JavaScript",
-      "sloc": 46,
-      "functions": 7,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "lib/helpers/speedometer.js",
-        "lib/helpers/throttle.js",
-        "lib/utils.js"
-      ],
-      "dependents": [
-        "lib/adapters/fetch.js",
-        "lib/adapters/http.js",
-        "lib/adapters/xhr.js"
-      ],
-      "tests": [
-        "tests/unit/helpers/progressEventReducer.test.js"
-      ],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "branches",
-          "value": 10,
-          "line": 9,
-          "scope": "progressEventReducer.<anonymous@9>",
-          "points": 12,
-          "threshold": 10,
-          "peer": null
-        }
-      ],
-      "score": 88,
-      "priority": "Guided",
-      "reasons": [
-        "Structural score below 90"
-      ]
-    },
-    {
-      "path": "lib/helpers/proxyFromEnv.js",
-      "language": "JavaScript",
-      "sloc": 74,
-      "functions": 6,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "lib/adapters/http.js",
-        "lib/helpers/shouldBypassProxy.js"
-      ],
-      "tests": [
-        "tests/unit/helpers/proxyFromEnv.test.js"
-      ],
-      "coverage": null,
-      "findings": [
-        {
-          "rule": "branches",
-          "value": 12,
-          "line": 130,
-          "scope": "getProxyForUrl",
           "points": 12,
           "threshold": 10,
           "peer": null
@@ -2041,141 +2049,19 @@
       ]
     },
     {
-      "path": "gulpfile.js",
+      "path": "lib/defaults/transitional.js",
       "language": "JavaScript",
-      "sloc": 64,
-      "functions": 9,
+      "sloc": 10,
+      "functions": 0,
       "annotated": 0,
-      "effects": [
-        {
-          "line": 13,
-          "name": "fs.emptyDir"
-        },
-        {
-          "line": 18,
-          "name": "axios.get"
-        },
-        {
-          "line": 29,
-          "name": "axios.get"
-        },
-        {
-          "line": 39,
-          "name": "fs.readFile"
-        },
-        {
-          "line": 51,
-          "name": "fs.writeFile"
-        },
-        {
-          "line": 53,
-          "name": "axios.isAxiosError"
-        },
-        {
-          "line": 61,
-          "name": "fs.readFile"
-        },
-        {
-          "line": 65,
-          "name": "fs.writeFile"
-        }
-      ],
+      "effects": [],
       "checks": [],
       "imports": [],
-      "dependents": [],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found",
-        "Possible external effects"
-      ]
-    },
-    {
-      "path": "lib/axios.js",
-      "language": "JavaScript",
-      "sloc": 49,
-      "functions": 4,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "lib/adapters/adapters.js",
-        "lib/cancel/CancelToken.js",
-        "lib/cancel/CanceledError.js",
-        "lib/cancel/isCancel.js",
+      "dependents": [
+        "lib/adapters/http.js",
+        "lib/adapters/xhr.js",
         "lib/core/Axios.js",
-        "lib/core/AxiosError.js",
-        "lib/core/AxiosHeaders.js",
-        "lib/core/mergeConfig.js",
-        "lib/defaults/index.js",
-        "lib/helpers/HttpStatusCode.js",
-        "lib/helpers/bind.js",
-        "lib/helpers/formDataToJSON.js",
-        "lib/helpers/isAxiosError.js",
-        "lib/helpers/spread.js",
-        "lib/helpers/toFormData.js",
-        "lib/utils.js"
-      ],
-      "dependents": [
-        "index.js"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "lib/cancel/CancelToken.js",
-      "language": "JavaScript",
-      "sloc": 85,
-      "functions": 15,
-      "annotated": 0,
-      "effects": [],
-      "checks": [
-        {
-          "line": 27,
-          "title": "Unobserved promise chain",
-          "action": "Check how rejection reaches the caller. Return, await or handle the promise explicitly."
-        }
-      ],
-      "imports": [
-        "lib/cancel/CanceledError.js"
-      ],
-      "dependents": [
-        "lib/axios.js"
-      ],
-      "tests": [
-        "tests/browser/cancelToken.browser.test.js"
-      ],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "Unobserved promise chain"
-      ]
-    },
-    {
-      "path": "lib/core/assertParamsAcyclic.js",
-      "language": "JavaScript",
-      "sloc": 43,
-      "functions": 3,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "lib/core/AxiosError.js",
-        "lib/utils.js"
-      ],
-      "dependents": [
-        "lib/core/mergeConfig.js"
+        "lib/defaults/index.js"
       ],
       "tests": [],
       "coverage": null,
@@ -2235,19 +2121,158 @@
       ]
     },
     {
-      "path": "lib/defaults/transitional.js",
+      "path": "lib/helpers/normalizeURLForProtocolCheck.js",
       "language": "JavaScript",
-      "sloc": 10,
-      "functions": 0,
+      "sloc": 12,
+      "functions": 1,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "lib/adapters/xhr.js",
+        "lib/core/buildFullPath.js"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "lib/helpers/readBlob.js",
+      "language": "JavaScript",
+      "sloc": 13,
+      "functions": 1,
       "annotated": 0,
       "effects": [],
       "checks": [],
       "imports": [],
       "dependents": [
         "lib/adapters/http.js",
-        "lib/adapters/xhr.js",
+        "lib/helpers/formDataToStream.js"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "lib/platform/node/classes/FormData.js",
+      "language": "JavaScript",
+      "sloc": 2,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "lib/helpers/toFormData.js",
+        "lib/platform/node/index.js"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "lib/axios.js",
+      "language": "JavaScript",
+      "sloc": 49,
+      "functions": 4,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "lib/adapters/adapters.js",
+        "lib/cancel/CancelToken.js",
+        "lib/cancel/CanceledError.js",
+        "lib/cancel/isCancel.js",
         "lib/core/Axios.js",
-        "lib/defaults/index.js"
+        "lib/core/AxiosError.js",
+        "lib/core/AxiosHeaders.js",
+        "lib/core/mergeConfig.js",
+        "lib/defaults/index.js",
+        "lib/env/data.js",
+        "lib/helpers/HttpStatusCode.js",
+        "lib/helpers/bind.js",
+        "lib/helpers/formDataToJSON.js",
+        "lib/helpers/isAxiosError.js",
+        "lib/helpers/spread.js",
+        "lib/helpers/toFormData.js",
+        "lib/utils.js"
+      ],
+      "dependents": [
+        "index.js"
+      ],
+      "tests": [],
+      "indirectTests": [
+        "tests/unit/axios.test.js"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "Only indirect test candidates found"
+      ]
+    },
+    {
+      "path": "lib/cancel/CancelToken.js",
+      "language": "JavaScript",
+      "sloc": 85,
+      "functions": 15,
+      "annotated": 0,
+      "effects": [],
+      "checks": [
+        {
+          "line": 27,
+          "title": "Unobserved promise chain",
+          "action": "Check how rejection reaches the caller. Return, await or handle the promise explicitly."
+        }
+      ],
+      "imports": [
+        "lib/cancel/CanceledError.js"
+      ],
+      "dependents": [
+        "lib/axios.js"
+      ],
+      "tests": [
+        "tests/browser/cancelToken.browser.test.js"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "Unobserved promise chain"
+      ]
+    },
+    {
+      "path": "lib/core/assertParamsAcyclic.js",
+      "language": "JavaScript",
+      "sloc": 43,
+      "functions": 3,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "lib/core/AxiosError.js",
+        "lib/utils.js"
+      ],
+      "dependents": [
+        "lib/core/mergeConfig.js"
       ],
       "tests": [],
       "coverage": null,
@@ -2292,88 +2317,6 @@
       ],
       "dependents": [
         "lib/adapters/http.js"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "lib/helpers/deprecatedMethod.js",
-      "language": "JavaScript",
-      "sloc": 16,
-      "functions": 1,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "lib/helpers/normalizeURLForProtocolCheck.js",
-      "language": "JavaScript",
-      "sloc": 12,
-      "functions": 1,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "lib/adapters/xhr.js",
-        "lib/core/buildFullPath.js"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "lib/helpers/null.js",
-      "language": "JavaScript",
-      "sloc": 1,
-      "functions": 0,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "lib/helpers/readBlob.js",
-      "language": "JavaScript",
-      "sloc": 13,
-      "functions": 1,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "lib/adapters/http.js",
-        "lib/helpers/formDataToStream.js"
       ],
       "tests": [],
       "coverage": null,
@@ -2496,29 +2439,6 @@
       ]
     },
     {
-      "path": "lib/platform/browser/index.js",
-      "language": "JavaScript",
-      "sloc": 12,
-      "functions": 0,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "lib/platform/browser/classes/Blob.js",
-        "lib/platform/browser/classes/FormData.js",
-        "lib/platform/browser/classes/URLSearchParams.js"
-      ],
-      "dependents": [],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
       "path": "lib/platform/common/utils.js",
       "language": "JavaScript",
       "sloc": 20,
@@ -2550,28 +2470,6 @@
       "imports": [],
       "dependents": [
         "lib/helpers/toFormData.js"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "lib/platform/node/classes/FormData.js",
-      "language": "JavaScript",
-      "sloc": 2,
-      "functions": 0,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "lib/helpers/toFormData.js",
-        "lib/platform/node/index.js"
       ],
       "tests": [],
       "coverage": null,
@@ -2618,6 +2516,139 @@
       "dependents": [
         "lib/platform/index.js"
       ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "gulpfile.js",
+      "language": "JavaScript",
+      "sloc": 64,
+      "functions": 9,
+      "annotated": 0,
+      "effects": [
+        {
+          "line": 13,
+          "name": "fs.emptyDir"
+        },
+        {
+          "line": 18,
+          "name": "axios.get"
+        },
+        {
+          "line": 29,
+          "name": "axios.get"
+        },
+        {
+          "line": 39,
+          "name": "fs.readFile"
+        },
+        {
+          "line": 51,
+          "name": "fs.writeFile"
+        },
+        {
+          "line": 53,
+          "name": "axios.isAxiosError"
+        },
+        {
+          "line": 61,
+          "name": "fs.readFile"
+        },
+        {
+          "line": 65,
+          "name": "fs.writeFile"
+        }
+      ],
+      "checks": [],
+      "imports": [],
+      "dependents": [],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found",
+        "Possible external effects"
+      ]
+    },
+    {
+      "path": "lib/env/classes/FormData.js",
+      "language": "JavaScript",
+      "sloc": 2,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "lib/helpers/deprecatedMethod.js",
+      "language": "JavaScript",
+      "sloc": 16,
+      "functions": 1,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "lib/helpers/null.js",
+      "language": "JavaScript",
+      "sloc": 1,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "lib/platform/browser/index.js",
+      "language": "JavaScript",
+      "sloc": 12,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "lib/platform/browser/classes/Blob.js",
+        "lib/platform/browser/classes/FormData.js",
+        "lib/platform/browser/classes/URLSearchParams.js"
+      ],
+      "dependents": [],
       "tests": [],
       "coverage": null,
       "findings": [],
@@ -2715,9 +2746,9 @@
         "lib/adapters/fetch.js"
       ],
       "tests": [
-        "tests/unit/adapters/runtimeConsistency.test.js",
         "tests/unit/composeSignals.test.js",
-        "tests/unit/helpers/composeSignals.test.js"
+        "tests/unit/helpers/composeSignals.test.js",
+        "tests/unit/adapters/runtimeConsistency.test.js"
       ],
       "coverage": null,
       "findings": [
@@ -2752,10 +2783,10 @@
         "lib/helpers/resolveConfig.js"
       ],
       "tests": [
+        "tests/unit/helpers/cookies.test.js",
         "tests/browser/cookies.browser.test.js",
         "tests/browser/xsrf.browser.test.js",
-        "tests/browser/xsrfCookieStore.browser.test.js",
-        "tests/unit/helpers/cookies.test.js"
+        "tests/browser/xsrfCookieStore.browser.test.js"
       ],
       "coverage": null,
       "findings": [
@@ -2775,66 +2806,33 @@
       "reasons": []
     },
     {
-      "path": "index.js",
+      "path": "lib/platform/index.js",
       "language": "JavaScript",
-      "sloc": 40,
+      "sloc": 6,
       "functions": 0,
       "annotated": 0,
       "effects": [],
       "checks": [],
       "imports": [
-        "lib/axios.js"
+        "lib/platform/common/utils.js",
+        "lib/platform/node/index.js"
       ],
-      "dependents": [],
+      "dependents": [
+        "lib/adapters/fetch.js",
+        "lib/adapters/http.js",
+        "lib/adapters/xhr.js",
+        "lib/core/createMultipartBody.js",
+        "lib/defaults/index.js",
+        "lib/helpers/cookies.js",
+        "lib/helpers/formDataToStream.js",
+        "lib/helpers/fromDataURI.js",
+        "lib/helpers/isURLSameOrigin.js",
+        "lib/helpers/resolveConfig.js",
+        "lib/helpers/toURLEncodedForm.js"
+      ],
       "tests": [
-        "tests/browser/adapter.browser.test.js",
-        "tests/browser/basicAuth.browser.test.js",
-        "tests/browser/cancel.browser.test.js",
-        "tests/browser/defaults.browser.test.js",
-        "tests/browser/errorStack.browser.test.js",
-        "tests/browser/fetchCache.browser.test.js",
-        "tests/browser/fetchHeaders.browser.test.js",
-        "tests/browser/fetchResponseErrors.browser.test.js",
-        "tests/browser/fetchUserAgent.browser.test.js",
-        "tests/browser/formdata.browser.test.js",
-        "tests/browser/headers.browser.test.js",
-        "tests/browser/instance.browser.test.js",
-        "tests/browser/interceptors.browser.test.js",
-        "tests/browser/options.browser.test.js",
-        "tests/browser/progress.browser.test.js",
-        "tests/browser/promise.browser.test.js",
-        "tests/browser/requestUrl.browser.test.js",
-        "tests/browser/requests.browser.test.js",
-        "tests/browser/responseDuration.browser.test.js",
-        "tests/browser/transform.browser.test.js",
-        "tests/browser/xsrf.browser.test.js",
-        "tests/browser/xsrfCookieStore.browser.test.js",
         "tests/setup/formBodyLengthCases.js",
-        "tests/unit/adapters/basicAuth.test.js",
-        "tests/unit/adapters/bodyLength.test.js",
-        "tests/unit/adapters/cancellationLifecycle.test.js",
-        "tests/unit/adapters/dataURLProtocol.test.js",
-        "tests/unit/adapters/directAgent.test.js",
-        "tests/unit/adapters/errorDetails.test.js",
-        "tests/unit/adapters/fetch.test.js",
-        "tests/unit/adapters/fetchStreamCleanup.test.js",
-        "tests/unit/adapters/http.test.js",
-        "tests/unit/adapters/http2Session.test.js",
-        "tests/unit/adapters/responseDuration.test.js",
-        "tests/unit/adapters/routingConsistency.test.js",
-        "tests/unit/adapters/runtimeConsistency.test.js",
-        "tests/unit/adapters/xhr.test.js",
-        "tests/unit/api.test.js",
-        "tests/unit/axios.test.js",
-        "tests/unit/core/Axios.test.js",
-        "tests/unit/core/AxiosError.test.js",
-        "tests/unit/core/dispatchRequest.test.js",
-        "tests/unit/core/mergeConfig.test.js",
-        "tests/unit/core/paramsMerge.test.js",
-        "tests/unit/helpers/proxyFromEnv.test.js",
-        "tests/unit/helpers/requestConsistency.test.js",
-        "tests/unit/prototypePollution.test.js",
-        "tests/unit/query.test.js",
+        "tests/unit/platform.test.js",
         "tests/unit/regression.test.js"
       ],
       "coverage": null,
@@ -2874,43 +2872,22 @@
       "reasons": []
     },
     {
-      "path": "lib/cancel/isCancel.js",
+      "path": "lib/env/data.js",
       "language": "JavaScript",
-      "sloc": 4,
-      "functions": 1,
+      "sloc": 1,
+      "functions": 0,
       "annotated": 0,
       "effects": [],
       "checks": [],
       "imports": [],
       "dependents": [
+        "lib/adapters/fetch.js",
+        "lib/adapters/http.js",
         "lib/axios.js",
-        "lib/core/dispatchRequest.js"
+        "lib/helpers/validator.js"
       ],
       "tests": [
-        "tests/unit/cancel/isCancel.test.js"
-      ],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Routine",
-      "reasons": []
-    },
-    {
-      "path": "lib/core/InterceptorManager.js",
-      "language": "JavaScript",
-      "sloc": 117,
-      "functions": 11,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "lib/utils.js"
-      ],
-      "dependents": [
-        "lib/core/Axios.js"
-      ],
-      "tests": [
-        "tests/unit/core/InterceptorManager.test.js"
+        "tests/unit/adapters/fetch.test.js"
       ],
       "coverage": null,
       "findings": [],
@@ -2947,6 +2924,77 @@
       "reasons": []
     },
     {
+      "path": "lib/core/settle.js",
+      "language": "JavaScript",
+      "sloc": 16,
+      "functions": 1,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "lib/core/AxiosError.js"
+      ],
+      "dependents": [
+        "lib/adapters/fetch.js",
+        "lib/adapters/http.js",
+        "lib/adapters/xhr.js"
+      ],
+      "tests": [
+        "tests/unit/core/settle.test.js",
+        "tests/browser/settle.browser.test.js"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "lib/helpers/bind.js",
+      "language": "JavaScript",
+      "sloc": 6,
+      "functions": 2,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "lib/adapters/http.js",
+        "lib/axios.js",
+        "lib/utils.js"
+      ],
+      "tests": [
+        "tests/unit/helpers/bind.test.js"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "lib/cancel/isCancel.js",
+      "language": "JavaScript",
+      "sloc": 4,
+      "functions": 1,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "lib/axios.js",
+        "lib/core/dispatchRequest.js"
+      ],
+      "tests": [
+        "tests/unit/cancel/isCancel.test.js"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
       "path": "lib/core/methodList.js",
       "language": "JavaScript",
       "sloc": 15,
@@ -2969,24 +3017,68 @@
       "reasons": []
     },
     {
-      "path": "lib/core/settle.js",
+      "path": "lib/helpers/AxiosURLSearchParams.js",
       "language": "JavaScript",
-      "sloc": 16,
-      "functions": 1,
+      "sloc": 34,
+      "functions": 7,
       "annotated": 0,
       "effects": [],
       "checks": [],
       "imports": [
-        "lib/core/AxiosError.js"
+        "lib/helpers/toFormData.js"
       ],
       "dependents": [
-        "lib/adapters/fetch.js",
-        "lib/adapters/http.js",
-        "lib/adapters/xhr.js"
+        "lib/helpers/buildURL.js",
+        "lib/platform/browser/classes/URLSearchParams.js"
       ],
       "tests": [
-        "tests/browser/settle.browser.test.js",
-        "tests/unit/core/settle.test.js"
+        "tests/unit/helpers/AxiosURLSearchParams.test.js",
+        "tests/unit/toFormData.test.js"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "lib/helpers/parseProtocol.js",
+      "language": "JavaScript",
+      "sloc": 5,
+      "functions": 1,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "lib/adapters/xhr.js",
+        "lib/helpers/fromDataURI.js"
+      ],
+      "tests": [
+        "tests/unit/parseProtocol.test.js"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "lib/core/InterceptorManager.js",
+      "language": "JavaScript",
+      "sloc": 117,
+      "functions": 11,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "lib/utils.js"
+      ],
+      "dependents": [
+        "lib/core/Axios.js"
+      ],
+      "tests": [
+        "tests/unit/core/InterceptorManager.test.js"
       ],
       "coverage": null,
       "findings": [],
@@ -3021,31 +3113,6 @@
       "reasons": []
     },
     {
-      "path": "lib/helpers/AxiosURLSearchParams.js",
-      "language": "JavaScript",
-      "sloc": 34,
-      "functions": 7,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "lib/helpers/toFormData.js"
-      ],
-      "dependents": [
-        "lib/helpers/buildURL.js",
-        "lib/platform/browser/classes/URLSearchParams.js"
-      ],
-      "tests": [
-        "tests/unit/helpers/AxiosURLSearchParams.test.js",
-        "tests/unit/toFormData.test.js"
-      ],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Routine",
-      "reasons": []
-    },
-    {
       "path": "lib/helpers/HttpStatusCode.js",
       "language": "JavaScript",
       "sloc": 80,
@@ -3059,29 +3126,6 @@
       ],
       "tests": [
         "tests/unit/helpers/HttpStatusCode.test.js"
-      ],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Routine",
-      "reasons": []
-    },
-    {
-      "path": "lib/helpers/bind.js",
-      "language": "JavaScript",
-      "sloc": 6,
-      "functions": 2,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "lib/adapters/http.js",
-        "lib/axios.js",
-        "lib/utils.js"
-      ],
-      "tests": [
-        "tests/unit/helpers/bind.test.js"
       ],
       "coverage": null,
       "findings": [],
@@ -3194,9 +3238,9 @@
         "lib/helpers/resolveConfig.js"
       ],
       "tests": [
+        "tests/unit/helpers/isURLSameOrigin.test.js",
         "tests/browser/baseURLResolution.browser.test.js",
-        "tests/browser/isURLSameOrigin.browser.test.js",
-        "tests/unit/helpers/isURLSameOrigin.test.js"
+        "tests/browser/isURLSameOrigin.browser.test.js"
       ],
       "coverage": null,
       "findings": [],
@@ -3220,28 +3264,6 @@
       ],
       "tests": [
         "tests/unit/helpers/parseHeaders.test.js"
-      ],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Routine",
-      "reasons": []
-    },
-    {
-      "path": "lib/helpers/parseProtocol.js",
-      "language": "JavaScript",
-      "sloc": 5,
-      "functions": 1,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "lib/adapters/xhr.js",
-        "lib/helpers/fromDataURI.js"
-      ],
-      "tests": [
-        "tests/unit/parseProtocol.test.js"
       ],
       "coverage": null,
       "findings": [],
@@ -3321,7 +3343,8 @@
       "effects": [],
       "checks": [],
       "imports": [
-        "lib/core/AxiosError.js"
+        "lib/core/AxiosError.js",
+        "lib/env/data.js"
       ],
       "dependents": [
         "lib/core/Axios.js"
@@ -3336,33 +3359,66 @@
       "reasons": []
     },
     {
-      "path": "lib/platform/index.js",
+      "path": "index.js",
       "language": "JavaScript",
-      "sloc": 6,
+      "sloc": 40,
       "functions": 0,
       "annotated": 0,
       "effects": [],
       "checks": [],
       "imports": [
-        "lib/platform/common/utils.js",
-        "lib/platform/node/index.js"
+        "lib/axios.js"
       ],
-      "dependents": [
-        "lib/adapters/fetch.js",
-        "lib/adapters/http.js",
-        "lib/adapters/xhr.js",
-        "lib/core/createMultipartBody.js",
-        "lib/defaults/index.js",
-        "lib/helpers/cookies.js",
-        "lib/helpers/formDataToStream.js",
-        "lib/helpers/fromDataURI.js",
-        "lib/helpers/isURLSameOrigin.js",
-        "lib/helpers/resolveConfig.js",
-        "lib/helpers/toURLEncodedForm.js"
-      ],
+      "dependents": [],
       "tests": [
+        "tests/browser/adapter.browser.test.js",
+        "tests/browser/basicAuth.browser.test.js",
+        "tests/browser/cancel.browser.test.js",
+        "tests/browser/defaults.browser.test.js",
+        "tests/browser/errorStack.browser.test.js",
+        "tests/browser/fetchCache.browser.test.js",
+        "tests/browser/fetchHeaders.browser.test.js",
+        "tests/browser/fetchResponseErrors.browser.test.js",
+        "tests/browser/fetchUserAgent.browser.test.js",
+        "tests/browser/formdata.browser.test.js",
+        "tests/browser/headers.browser.test.js",
+        "tests/browser/instance.browser.test.js",
+        "tests/browser/interceptors.browser.test.js",
+        "tests/browser/options.browser.test.js",
+        "tests/browser/progress.browser.test.js",
+        "tests/browser/promise.browser.test.js",
+        "tests/browser/requestUrl.browser.test.js",
+        "tests/browser/requests.browser.test.js",
+        "tests/browser/responseDuration.browser.test.js",
+        "tests/browser/transform.browser.test.js",
+        "tests/browser/xsrf.browser.test.js",
+        "tests/browser/xsrfCookieStore.browser.test.js",
         "tests/setup/formBodyLengthCases.js",
-        "tests/unit/platform.test.js",
+        "tests/unit/adapters/basicAuth.test.js",
+        "tests/unit/adapters/bodyLength.test.js",
+        "tests/unit/adapters/cancellationLifecycle.test.js",
+        "tests/unit/adapters/dataURLProtocol.test.js",
+        "tests/unit/adapters/directAgent.test.js",
+        "tests/unit/adapters/errorDetails.test.js",
+        "tests/unit/adapters/fetch.test.js",
+        "tests/unit/adapters/fetchStreamCleanup.test.js",
+        "tests/unit/adapters/http.test.js",
+        "tests/unit/adapters/http2Session.test.js",
+        "tests/unit/adapters/responseDuration.test.js",
+        "tests/unit/adapters/routingConsistency.test.js",
+        "tests/unit/adapters/runtimeConsistency.test.js",
+        "tests/unit/adapters/xhr.test.js",
+        "tests/unit/api.test.js",
+        "tests/unit/axios.test.js",
+        "tests/unit/core/Axios.test.js",
+        "tests/unit/core/AxiosError.test.js",
+        "tests/unit/core/dispatchRequest.test.js",
+        "tests/unit/core/mergeConfig.test.js",
+        "tests/unit/core/paramsMerge.test.js",
+        "tests/unit/helpers/proxyFromEnv.test.js",
+        "tests/unit/helpers/requestConsistency.test.js",
+        "tests/unit/prototypePollution.test.js",
+        "tests/unit/query.test.js",
         "tests/unit/regression.test.js"
       ],
       "coverage": null,
@@ -3419,15 +3475,15 @@
     "version": 1,
     "status": "complete",
     "ai": {
-      "score": 85.5,
+      "score": 85.6,
       "dimensions": [
         {
           "id": "structure",
           "label": "Code structure",
           "weight": 25,
-          "score": 84.0,
+          "score": 84.4,
           "evidence": [
-            "File scores averaged · 74",
+            "File scores averaged · 76",
             "117 structural findings"
           ],
           "action": "Start with the lowest-scoring files. Cover their existing behavior before simplifying them."
@@ -3436,9 +3492,9 @@
           "id": "tests",
           "label": "Testability",
           "weight": 20,
-          "score": 66.2,
+          "score": 65.8,
           "evidence": [
-            "49 of 74 files without coverage have a candidate test link",
+            "50 of 76 files without coverage have a candidate test link",
             "No statement coverage was supplied.",
             "This measures static test evidence. Tests were not run."
           ],
@@ -3463,10 +3519,10 @@
           "weight": 15,
           "score": 100.0,
           "evidence": [
-            "Guide with 20+ words · 74/74 files in scope",
-            "Verification command · 74/74 files in scope",
-            "Editing boundaries · 74/74 files in scope",
-            "Coding conventions · 74/74 files in scope"
+            "Guide with 20+ words · 76/76 files in scope",
+            "Verification command · 76/76 files in scope",
+            "Editing boundaries · 76/76 files in scope",
+            "Coding conventions · 76/76 files in scope"
           ],
           "action": "Document verification commands, edit boundaries and coding conventions in AGENTS.md for the relevant directories."
         },
@@ -3474,10 +3530,10 @@
           "id": "context",
           "label": "Context efficiency",
           "weight": 15,
-          "score": 91.9,
+          "score": 92.1,
           "evidence": [
-            "68/74 files have at most 300 source lines",
-            "68/74 files have at most 8 direct local imports"
+            "70/76 files have at most 300 source lines",
+            "70/76 files have at most 8 direct local imports"
           ],
           "action": "Review long files and modules with many dependencies. Separate responsibilities where that makes changes easier to follow."
         },
@@ -3497,15 +3553,15 @@
       ]
     },
     "human": {
-      "score": 85.9,
+      "score": 86.0,
       "dimensions": [
         {
           "id": "structure",
           "label": "Code structure",
           "weight": 25,
-          "score": 84.0,
+          "score": 84.4,
           "evidence": [
-            "File scores averaged · 74",
+            "File scores averaged · 76",
             "117 structural findings"
           ],
           "action": "Start with the lowest-scoring files. Cover their existing behavior before simplifying them."
@@ -3514,9 +3570,9 @@
           "id": "tests",
           "label": "Testability",
           "weight": 20,
-          "score": 66.2,
+          "score": 65.8,
           "evidence": [
-            "49 of 74 files without coverage have a candidate test link",
+            "50 of 76 files without coverage have a candidate test link",
             "No statement coverage was supplied.",
             "This measures static test evidence. Tests were not run."
           ],
@@ -3552,10 +3608,10 @@
           "id": "context",
           "label": "Context efficiency",
           "weight": 10,
-          "score": 91.9,
+          "score": 92.1,
           "evidence": [
-            "68/74 files have at most 300 source lines",
-            "68/74 files have at most 8 direct local imports"
+            "70/76 files have at most 300 source lines",
+            "70/76 files have at most 8 direct local imports"
           ],
           "action": "Review long files and modules with many dependencies. Separate responsibilities where that makes changes easier to follow."
         },

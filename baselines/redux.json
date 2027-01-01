@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "project": "redux",
-  "created": "2026-12-31T21:47:27.378991Z",
-  "engine": "rust/0.1.0",
+  "created": "2027-01-01T00:46:56.085347Z",
+  "engine": "rust/0.2.0",
   "scope": {
     "languages": [
       "TypeScript"
@@ -336,53 +336,6 @@
       ]
     },
     {
-      "path": "src/bindActionCreators.ts",
-      "language": "TypeScript",
-      "sloc": 51,
-      "functions": 3,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "src/types/actions.ts",
-        "src/types/store.ts",
-        "src/utils/kindOf.ts"
-      ],
-      "dependents": [
-        "src/index.ts"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "src/compose.ts",
-      "language": "TypeScript",
-      "sloc": 36,
-      "functions": 4,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "src/applyMiddleware.ts",
-        "src/index.ts"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
       "path": "src/types/actions.ts",
       "language": "TypeScript",
       "sloc": 15,
@@ -399,56 +352,6 @@
         "src/types/reducers.ts",
         "src/types/store.ts",
         "src/utils/isAction.ts"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "src/types/middleware.ts",
-      "language": "TypeScript",
-      "sloc": 14,
-      "functions": 0,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "src/types/store.ts"
-      ],
-      "dependents": [
-        "src/applyMiddleware.ts",
-        "src/index.ts"
-      ],
-      "tests": [],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Guided",
-      "reasons": [
-        "No linked test found"
-      ]
-    },
-    {
-      "path": "src/types/reducers.ts",
-      "language": "TypeScript",
-      "sloc": 49,
-      "functions": 0,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "src/types/actions.ts"
-      ],
-      "dependents": [
-        "src/combineReducers.ts",
-        "src/createStore.ts",
-        "src/index.ts",
-        "src/types/store.ts"
       ],
       "tests": [],
       "coverage": null,
@@ -489,6 +392,32 @@
       ]
     },
     {
+      "path": "src/types/reducers.ts",
+      "language": "TypeScript",
+      "sloc": 49,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/types/actions.ts"
+      ],
+      "dependents": [
+        "src/combineReducers.ts",
+        "src/createStore.ts",
+        "src/index.ts",
+        "src/types/store.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
       "path": "src/utils/actionTypes.ts",
       "language": "TypeScript",
       "sloc": 8,
@@ -512,6 +441,129 @@
       ]
     },
     {
+      "path": "src/compose.ts",
+      "language": "TypeScript",
+      "sloc": 36,
+      "functions": 4,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "src/applyMiddleware.ts",
+        "src/index.ts"
+      ],
+      "tests": [],
+      "indirectTests": [
+        "test/compose.spec.ts"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "Only indirect test candidates found"
+      ]
+    },
+    {
+      "path": "src/types/middleware.ts",
+      "language": "TypeScript",
+      "sloc": 14,
+      "functions": 0,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/types/store.ts"
+      ],
+      "dependents": [
+        "src/applyMiddleware.ts",
+        "src/index.ts"
+      ],
+      "tests": [],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "No linked test found"
+      ]
+    },
+    {
+      "path": "src/bindActionCreators.ts",
+      "language": "TypeScript",
+      "sloc": 51,
+      "functions": 3,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/types/actions.ts",
+        "src/types/store.ts",
+        "src/utils/kindOf.ts"
+      ],
+      "dependents": [
+        "src/index.ts"
+      ],
+      "tests": [],
+      "indirectTests": [
+        "test/bindActionCreators.spec.ts"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Guided",
+      "reasons": [
+        "Only indirect test candidates found"
+      ]
+    },
+    {
+      "path": "src/utils/isPlainObject.ts",
+      "language": "TypeScript",
+      "sloc": 10,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "src/combineReducers.ts",
+        "src/createStore.ts",
+        "src/index.ts",
+        "src/utils/isAction.ts"
+      ],
+      "tests": [
+        "test/utils/isPlainObject.spec.ts"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "src/utils/symbol-observable.ts",
+      "language": "TypeScript",
+      "sloc": 8,
+      "functions": 1,
+      "annotated": 0,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "src/createStore.ts",
+        "src/types/store.ts"
+      ],
+      "tests": [
+        "test/createStore.spec.ts"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
       "path": "src/applyMiddleware.ts",
       "language": "TypeScript",
       "sloc": 55,
@@ -529,6 +581,51 @@
       ],
       "tests": [
         "test/applyMiddleware.spec.ts"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "src/utils/isAction.ts",
+      "language": "TypeScript",
+      "sloc": 9,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [
+        "src/types/actions.ts",
+        "src/utils/isPlainObject.ts"
+      ],
+      "dependents": [
+        "src/index.ts"
+      ],
+      "tests": [
+        "test/utils/isAction.spec.ts"
+      ],
+      "coverage": null,
+      "findings": [],
+      "score": 100,
+      "priority": "Routine",
+      "reasons": []
+    },
+    {
+      "path": "src/utils/warning.ts",
+      "language": "TypeScript",
+      "sloc": 8,
+      "functions": 1,
+      "annotated": 1,
+      "effects": [],
+      "checks": [],
+      "imports": [],
+      "dependents": [
+        "src/combineReducers.ts"
+      ],
+      "tests": [
+        "test/utils/warning.spec.ts"
       ],
       "coverage": null,
       "findings": [],
@@ -581,97 +678,6 @@
       "dependents": [],
       "tests": [
         "test/utils/formatProdErrorMessage.spec.ts"
-      ],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Routine",
-      "reasons": []
-    },
-    {
-      "path": "src/utils/isAction.ts",
-      "language": "TypeScript",
-      "sloc": 9,
-      "functions": 1,
-      "annotated": 1,
-      "effects": [],
-      "checks": [],
-      "imports": [
-        "src/types/actions.ts",
-        "src/utils/isPlainObject.ts"
-      ],
-      "dependents": [
-        "src/index.ts"
-      ],
-      "tests": [
-        "test/utils/isAction.spec.ts"
-      ],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Routine",
-      "reasons": []
-    },
-    {
-      "path": "src/utils/isPlainObject.ts",
-      "language": "TypeScript",
-      "sloc": 10,
-      "functions": 1,
-      "annotated": 1,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "src/combineReducers.ts",
-        "src/createStore.ts",
-        "src/index.ts",
-        "src/utils/isAction.ts"
-      ],
-      "tests": [
-        "test/utils/isPlainObject.spec.ts"
-      ],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Routine",
-      "reasons": []
-    },
-    {
-      "path": "src/utils/symbol-observable.ts",
-      "language": "TypeScript",
-      "sloc": 8,
-      "functions": 1,
-      "annotated": 0,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "src/createStore.ts",
-        "src/types/store.ts"
-      ],
-      "tests": [
-        "test/createStore.spec.ts"
-      ],
-      "coverage": null,
-      "findings": [],
-      "score": 100,
-      "priority": "Routine",
-      "reasons": []
-    },
-    {
-      "path": "src/utils/warning.ts",
-      "language": "TypeScript",
-      "sloc": 8,
-      "functions": 1,
-      "annotated": 1,
-      "effects": [],
-      "checks": [],
-      "imports": [],
-      "dependents": [
-        "src/combineReducers.ts"
-      ],
-      "tests": [
-        "test/utils/warning.spec.ts"
       ],
       "coverage": null,
       "findings": [],

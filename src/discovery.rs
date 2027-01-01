@@ -157,7 +157,6 @@ pub const IGNORE: &[&str] = &[
     ".venv",
     ".env",
     "venv",
-    "env",
     ".nox",
     ".toolchain",
     ".eggs",
@@ -179,6 +178,15 @@ pub const IGNORE: &[&str] = &[
     ".yarn",
     ".svelte-kit",
 ];
+
+// A directory named env may be application code. Inspect marker metadata only.
+pub fn environment(path: &Path) -> bool {
+    ["pyvenv.cfg", "conda-meta"].iter().any(|marker| {
+        path.join(marker)
+            .symlink_metadata()
+            .is_ok_and(|meta| !meta.is_symlink())
+    })
+}
 
 const LIMIT: u64 = 1_000_000;
 pub fn read(path: &Path, python_encoding: bool) -> Result<String> {

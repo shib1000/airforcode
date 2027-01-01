@@ -37,6 +37,10 @@ def file_details(file):
     yield f"\n{file['priority']:<8} {file['score']:>3}  {file['path']}{change_note(file)}"
     if file["reasons"]:
         yield "  " + " · ".join(file["reasons"])
+    if file["tests"]:
+        yield "  Test candidate: " + file["tests"][0]
+    for test in file.get("indirectTests", []):
+        yield "  Indirect test candidate (unscored): " + test
     for note in file["checks"]:
         yield f"  L{note['line']} {note['title']} · {note['action']}"
     for item in file["findings"]:

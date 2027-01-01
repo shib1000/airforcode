@@ -70,19 +70,63 @@ def fill_edges(files, graph):
     return reverse
 
 
+def web_subject(path):
+    return re.sub(r"\.(test|spec)$", "", PurePosixPath(path).stem)
+
+
+def imports_from(entry, graph):
+    seen, pending = set(), [entry]
+    while pending:
+        node = pending.pop()
+        if node not in seen:
+            seen.add(node)
+            pending.extend(graph[node])
+    return seen
+
+
+def web_matches(files, matches, names, test, indirect):
+    if len(names) != 1:
+        return matches
+    target = names[0]
+    if not matches:
+        return {target}
+    if target not in matches and files[target]["functions"]:
+        for entry in matches:
+            if PurePosixPath(entry).stem == "index":
+                indirect[entry].append((target, test))
+    return matches
+
+
+def attach_indirect_tests(files, graph, indirect):
+    for entry, candidates in indirect.items():
+        reachable = imports_from(entry, graph)
+        for target, path in candidates:
+            if target in reachable:
+                files[target].setdefault("indirectTests", []).append(path)
+
+
 def connect_web(files, refs, tests):
     graph = {path: web_edges(path, refs[path], files) for path in files}
     mark_cycles(files, graph, fill_edges(files, graph))
     stems = defaultdict(list)
     for path in files:
         stems[PurePosixPath(path).stem].append(path)
-    for path, test_refs in tests.items():
-        matches = set(web_edges(path, test_refs, files))
-        stem = re.sub(r"\.(test|spec)$", "", PurePosixPath(path).stem)
-        if not matches and len(stems[stem]) == 1:
-            matches.update(stems[stem])
-        for match in matches:
-            files[match]["tests"].append(path)
+    indirect = defaultdict(list)
+    for test, test_refs in tests.items():
+        matches = set(web_edges(test, test_refs, files))
+        names = stems[web_subject(test)]
+        for match in web_matches(files, matches, names, test, indirect):
+            files[match]["tests"].append(test)
+    attach_indirect_tests(files, graph, indirect)
+    order_web_tests(files)
+
+
+def order_web_tests(files):
+    for path, file in files.items():
+        stem = PurePosixPath(path).stem
+        file["tests"].sort(key=lambda test: (web_subject(test) != stem, test))
+        if "indirectTests" in file:
+            file["indirectTests"] = sorted(set(file["indirectTests"]))
 
 
 def go_packages(files, modules):
