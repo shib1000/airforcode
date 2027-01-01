@@ -202,7 +202,11 @@ function tests(file) {
   const c = file.coverage;
   const paths = file.tests.map(esc).join("<br>");
   let evidence = c ? `${c.covered} of ${c.total} statements covered in supplied data. ` : "No coverage data supplied. ";
-  evidence += paths ? `Linked tests are candidates only.<br>${paths}` : "No test matched by name or import.";
+  evidence += paths ? `Linked tests are candidates only.<br>${paths}` : "No direct test or fallback match.";
+  if (file.indirectTests?.length) {
+    evidence += "<br>Indirect candidates through an index module (unscored)<br>" +
+      file.indirectTests.map(esc).join("<br>");
+  }
   return context("Test evidence",evidence);
 }
 

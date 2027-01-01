@@ -140,6 +140,43 @@ class MultilingualTests(unittest.TestCase):
         files = self.files()
         self.assertEqual([p for p in files if files[p]["tests"]], ["foo.js"])
 
+    def test_indirect_web_tests_need_unique_reachable_implementation(self):
+        self.put("index.ts", "export * from './src/api'")
+        self.put("src/api.ts", "export * from './driver'; export * from './types'")
+        self.put("src/driver.js", "export const run = () => 42")
+        self.put("src/types.ts", "export type Name = string")
+        self.put("src/unrelated.ts", "export const other = () => 1")
+        for stem in ("driver", "types", "unrelated"):
+            self.put(f"test/{stem}.spec.ts", "import '../index'; it('works', () => {})")
+        files = self.files()
+        driver = files["src/driver.js"]
+        self.assertEqual(driver["indirectTests"], ["test/driver.spec.ts"])
+        self.assertEqual(driver["tests"], [])
+        self.assertEqual(driver["priority"], "Guided")
+        self.assertEqual(driver["reasons"], ["Only indirect test candidates found"])
+        self.assertEqual([p for p, f in files.items() if "indirectTests" in f], ["src/driver.js"])
+        self.put("elsewhere/driver.ts", "export const driver = () => 0")
+        self.assertNotIn("indirectTests", self.files()["src/driver.js"])
+
+    def test_web_tests_rank_exact_subject_first_and_shared_modules_break_ties(self):
+        self.put("z.js", "export const z = () => 1")
+        self.put("a.js", "import {z} from './z'; z()")
+        self.put("a.test.ts", "import './a'; import './z'; it('all', () => {})")
+        self.put("z.spec.js", "import './z'; test('z', () => {})")
+        files = self.files()
+        self.assertEqual(list(files), ["z.js", "a.js"])
+        self.assertEqual(files["z.js"]["tests"], ["z.spec.js", "a.test.ts"])
+        self.assertEqual([f["priority"] for f in files.values()], ["Routine", "Routine"])
+
+    def test_source_env_is_included_unless_excluded_or_marked_as_an_environment(self):
+        self.put("lib/env/settings.js", "export const value = 1")
+        self.put("env/pyvenv.cfg", "")
+        self.put("env/bad.py", "???")
+        self.put("tools/env/conda-meta/history", "")
+        self.put("tools/env/bad.py", "???")
+        self.assertEqual(list(self.files()), ["lib/env/settings.js"])
+        self.assertEqual(self.files(exclude=["env"]), {})
+
     def test_go_method_result_goroutine_and_tests(self):
         self.put("api.go", """\
         package main

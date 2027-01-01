@@ -7,7 +7,7 @@ from pathlib import Path, PurePosixPath
 from tokenize import detect_encoding
 from io import BytesIO
 
-IGNORED = {".toolchain", "target", ".git", ".hg", ".svn", ".tox", ".venv", ".env", "venv", "env", ".nox",
+IGNORED = {".toolchain", "target", ".git", ".hg", ".svn", ".tox", ".venv", ".env", "venv", ".nox",
            ".eggs", "site-packages", "node_modules", "vendor", "build", "dist",
            "__pycache__", ".cache", ".mypy_cache", ".pytest_cache", ".ruff_cache", ".next", ".nuxt", "coverage", ".turbo", ".yarn", ".svelte-kit"}
 LIMIT = 1_000_000
@@ -44,6 +44,13 @@ def inventory(target, patterns, issues):
     yield from walk_tree(target, patterns, issues)
 
 
+def environment(path):
+    return path.name == "env" and any(
+        not marker.is_symlink() and marker.exists()
+        for marker in (path / "pyvenv.cfg", path / "conda-meta")
+    )
+
+
 def walk_tree(target, patterns, issues):
     def inaccessible(error):
         path = Path(error.filename).relative_to(target).as_posix()
@@ -54,7 +61,7 @@ def walk_tree(target, patterns, issues):
 
     for directory, dirs, names in os.walk(target, onerror=inaccessible):
         parent = Path(directory)
-        dirs[:] = sorted(name for name in dirs if include(parent / name))
+        dirs[:] = sorted(name for name in dirs if include(parent / name) and not environment(parent / name))
         for name in sorted(names):
             path = parent / name
             if include(path) and path.is_file():

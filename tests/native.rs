@@ -149,6 +149,87 @@ fn ts_implicit_separators_only_between_call_signatures() {
 }
 
 #[test]
+fn indirect_web_tests_are_suggestions_only_and_require_reachability() {
+    let dir = TempDir::new().unwrap();
+    let root = dir.path();
+    put(root, "index.js", "export * from './lib/api';");
+    put(
+        root,
+        "lib/api.ts",
+        "export * from './driver'; export * from './types';",
+    );
+    put(root, "lib/driver.ts", "export const driver = () => 42;");
+    put(root, "lib/unused.js", "export function unused() {}");
+    put(root, "lib/types.ts", "export type T = number;");
+    for name in ["driver", "unused", "types"] {
+        put(
+            root,
+            &format!("test/{name}.spec.ts"),
+            "import * as api from '../index.js'; it('calls api', () => api);",
+        );
+    }
+    let r = scan(root, &["."], 0);
+    let driver = file(&r, "lib/driver.ts");
+    assert_eq!(driver["indirectTests"], json!(["test/driver.spec.ts"]));
+    assert_eq!(driver["tests"], json!([]));
+    assert_eq!(
+        driver["reasons"],
+        json!(["Only indirect test candidates found"])
+    );
+    assert_eq!(driver["priority"], "Guided");
+    assert_eq!(r["summary"]["supported"], 1);
+    for name in ["lib/unused.js", "lib/types.ts", "index.js"] {
+        assert!(file(&r, name).get("indirectTests").is_none());
+    }
+    let output = String::from_utf8(run(root, &["."], 0)).unwrap();
+    assert!(output.contains("Indirect test candidate (unscored): test/driver.spec.ts"));
+    put(root, "coverage.json", r#"{"lib/driver.ts":{"s":{"0":1}}}"#);
+    let r = scan(root, &[".", "--coverage", "coverage.json"], 0);
+    assert_eq!(file(&r, "lib/driver.ts")["priority"], "Routine");
+    put(root, "other/driver.js", "export const driver = () => 7;");
+    let r = scan(root, &["."], 0);
+    assert!(file(&r, "lib/driver.ts").get("indirectTests").is_none());
+}
+
+#[test]
+fn exact_web_test_names_and_more_importers_break_ties() {
+    let dir = TempDir::new().unwrap();
+    let root = dir.path();
+    put(root, "z.js", "export function z() {}");
+    put(root, "a.js", "import {z} from './z'; z();");
+    put(
+        root,
+        "a.test.js",
+        "import './a'; import './z'; test('all', () => {});",
+    );
+    put(root, "z.spec.ts", "import './z'; it('z', () => {});");
+    let r = scan(root, &["."], 0);
+    assert_eq!(r["files"][0]["path"], "z.js");
+    assert_eq!(r["files"][0]["tests"], json!(["z.spec.ts", "a.test.js"]));
+    assert_eq!(r["summary"]["counts"]["Routine"], 2);
+}
+
+#[test]
+fn source_named_env_is_visible_but_environment_markers_and_exclusions_win() {
+    let dir = TempDir::new().unwrap();
+    let root = dir.path();
+    put(root, "main.js", "export * from './lib/env/settings';");
+    put(root, "lib/env/settings.js", "export const settings = {};");
+    put(root, "env/pyvenv.cfg", "home = /ignored");
+    put(root, "env/bad.py", "???");
+    put(root, "tools/env/conda-meta/history", "");
+    put(root, "tools/env/bad.py", "???");
+    let r = scan(root, &["."], 0);
+    assert_eq!(r["summary"]["files"], 2);
+    assert_eq!(
+        file(&r, "main.js")["imports"],
+        json!(["lib/env/settings.js"])
+    );
+    let filtered = scan(root, &[".", "--exclude", "env"], 0);
+    assert_eq!(filtered["summary"]["files"], 1);
+}
+
+#[test]
 fn mixed_web_import_cycle_and_test_link() {
     let root = TempDir::new().unwrap();
     let root = root.path();

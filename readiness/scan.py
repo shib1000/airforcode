@@ -127,7 +127,7 @@ class Analysis:
         for file in self.files.values():
             assess(file)
         files = sorted(self.files.values(), key=lambda item: (
-            PRIORITIES.index(item["priority"]), item["score"], item["path"]))
+            PRIORITIES.index(item["priority"]), item["score"], -len(item["dependents"]), item["path"]))
         return dict(
             schema=SCHEMA, project=self.project, created=datetime.now(timezone.utc).isoformat(),
             rubric=rubric(), languageLimits=language_limits(), summary=summarize(files),

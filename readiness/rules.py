@@ -117,8 +117,12 @@ def review_reasons(file):
     if file["score"] < ROUTINE_FROM:
         reasons.append("Structural score below %d" % ROUTINE_FROM)
     if not test_signal(file):
-        reasons.append("Low or missing statement coverage" if file["coverage"] is not None
-                       else "No linked test found")
+        if file["coverage"] is not None:
+            reasons.append("Low or missing statement coverage")
+        elif file.get("indirectTests"):
+            reasons.append("Only indirect test candidates found")
+        else:
+            reasons.append("No linked test found")
     if file["effects"]:
         reasons.append("Possible external effects")
     reasons.extend(dict.fromkeys(note["title"] for note in file.get("checks", [])))

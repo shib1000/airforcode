@@ -70,6 +70,8 @@ pub struct File {
     pub imports: Vec<String>,
     pub dependents: Vec<String>,
     pub tests: Vec<String>,
+    #[serde(rename = "indirectTests", skip_serializing_if = "Vec::is_empty")]
+    pub indirect_tests: Vec<String>,
     pub coverage: Option<Counts>,
     pub findings: Vec<Value>,
     pub score: u64,
@@ -172,6 +174,7 @@ impl File {
     fn missing_test_reason(&self) -> &'static str {
         match self.coverage {
             Some(_) => "Low or missing statement coverage",
+            None if !self.indirect_tests.is_empty() => "Only indirect test candidates found",
             None => "No linked test found",
         }
     }
