@@ -4,7 +4,7 @@
 
 **Where would a coding agent or a new contributor need help making a change?**
 
-AIR for Code **0.2.0** is a Rust CLI that scans **Python, JavaScript, TypeScript, Go and Rust** locally. It scores code structure, AI readiness and human readiness, then points to the files, tests and dependencies worth reviewing.
+AIR for Code **0.3.0** is a Rust CLI that scans **Python, JavaScript, TypeScript, Go and Rust** locally. It scores code structure, AI readiness and human readiness, then points to the files, tests and dependencies worth reviewing.
 
 [**Download the latest release**](https://github.com/shib1000/airforcode/releases/latest) · [All releases](https://github.com/shib1000/airforcode/releases)
 

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Print the matching GitHub release URL. No downloads or filesystem changes.
 set -eu
-version='0.2.0'
+version='0.3.0'
 if [ "$#" -eq 2 ] && [ "$1" = --version ]; then
     version=${2#v}
 elif [ "$#" -ne 0 ]; then

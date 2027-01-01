@@ -1,5 +1,5 @@
 # Print the matching GitHub release URL. No downloads or filesystem changes.
-param([string] $Version = '0.2.0')
+param([string] $Version = '0.3.0')
 
 if ($args.Count -or $Version -cnotmatch '\Av?(0\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*))\z') {
     [Console]::Error.WriteLine('Usage: .\detect_air.ps1 [-Version 0.x.y]')
