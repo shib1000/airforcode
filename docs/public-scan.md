@@ -4,7 +4,7 @@
 
 1. With write access to AIR for Code, open [Scan a public GitHub repository](https://github.com/shib1000/airforcode/actions/workflows/public-scan.yml). Choose **Run workflow** and keep `main` selected.
 2. Enter one repository URL, for example `https://github.com/shib1000/airforcode`. A trailing slash or `.git` is fine. Omit credentials, branch names, query strings and fragments. **Treat every workflow input as public. Never paste a token.**
-3. Optionally enter `examples` in **exclude_folders** to skip the sample projects. Leave it blank to scan the full repository.
+3. Leave **exclude_folders** blank to skip `examples` and `tmp` for `shib1000/airforcode`, matching `make self`. To scan the full project, clear **use_air_defaults** too. Other repositories have no default exclusions. A custom folder list replaces the defaults.
 4. Choose **Run workflow** to request approval. The title identifies the request number and requester. The owner should confirm the target and exclusions with the requester before approval and reject unfamiliar requests. For a known target, the owner opens **Review deployments**, selects **public-scan** and chooses **Approve and deploy** or **Reject**. This approval only starts a scan. The workflow never publishes a release or writes to the target.
 5. Once the run finishes, open its **Summary** for AI readiness, human readiness and code structure. Download the artifact under **Artifacts**, unzip it and open `report.html` locally. Keep `report.json` for later comparisons.
 

@@ -208,9 +208,12 @@ def summary(report, complete):
 
 def main(binary, output):
     # Raw dispatch inputs must stay out of run titles, step environments and logs.
-    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())
-    excluded = exclusions(event["inputs"].get("exclude_folders", ""))
-    source = resolve(event["inputs"]["repository_url"])
+    inputs = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())["inputs"]
+    excluded = exclusions(inputs.get("exclude_folders", ""))
+    source = resolve(inputs["repository_url"])
+    use_air_defaults = inputs.get("use_air_defaults", "true") in ("true", True)
+    if use_air_defaults and not excluded and source["repo"].lower() == "shib1000/airforcode":
+        excluded = ["examples", "tmp"]
     scanner = dict(version=os.environ["AIR_VERSION"], commit=os.environ["AIR_COMMIT"],
                    archiveSha256=os.environ["AIR_ARCHIVE_SHA256"], workflowCommit=os.environ["GITHUB_SHA"])
     with tempfile.TemporaryDirectory() as directory:
