@@ -9,7 +9,7 @@ import tempfile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from run import f, AIR, HERE, SUITE, ROOT, apply, public
 
-SCRIPT = HERE.parents[1]/'scripts/repair.py'
+SCRIPT = HERE/'repair.py'
 
 
 def adapt(role, python, name, ids):

@@ -152,9 +152,9 @@ The [Python example](reports/parcel-service.html) has a Code Structure Score of 
 
 All three scores are experimental heuristics. They do not reproduce CodeScene CodeHealth or estimate a probability of agent success. The supplied study evaluated Python contest programs. The cross-language thresholds are uncalibrated extensions. Keep tests and human review in the workflow.
 
-## Find task context before editing
+## Find task context before editing (experimental)
 
-Build from this checkout to use [task guidance and bounded repair](docs/task-guidance.md). These modes include source excerpts. Keep the reports private when reviewing sensitive code.
+Build from this checkout to use [task guidance](docs/task-guidance.md). Pre-edit guidance is experimental. Our studies have not established that it helps coding agents, and it may change or be removed. These modes include source excerpts. Keep the reports private when reviewing sensitive code.
 
 ```sh
 ./airforcode examples/parcel-service --task "Change the weight limit in choose_carrier" --context-budget 2000
@@ -229,7 +229,7 @@ Supply existing reports separately for each ecosystem. For example, if your tool
 | `--coverage FILE` | Repeat for coverage.py JSON, Jest or Vitest Istanbul statement JSON, or a Go coverprofile. |
 | `--diff REV` | Compare supported files in a working directory with a local Git commit. Add a `review` section to the terminal and JSON output. |
 | `--graph`, `--patterns` | Export the static relationship graph or naming and reuse evidence in JSON. |
-| `--task DESCRIPTION`, `--pre-edit DESCRIPTION` | Rank functions and show relevant excerpts, precautions, assertions and callers. |
+| `--task DESCRIPTION`, `--pre-edit DESCRIPTION` | Experimental. Rank functions and show relevant excerpts, precautions, assertions and callers. |
 | `--post-edit` | Review behavior, API risks, callers and verification. Defaults to `--diff HEAD`. |
 | `--api-compat` | Review possible changes to public signatures, types and return values. Defaults to `--diff HEAD`. |
 | `mcp --root DIR`, `hook --root DIR` | Run a local stdio server or process one editor event. |

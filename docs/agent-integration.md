@@ -60,7 +60,7 @@ The server speaks [MCP over stdio](https://modelcontextprotocol.io/specification
 
 | Tool | Arguments | Result |
 |---|---|---|
-| `air_pre_edit` | Required `task`, optional `contextBudget` | Candidate code, precautions, assertions and callers |
+| `air_pre_edit` | Required `task`, optional `contextBudget` | Experimental. Candidate code, precautions, assertions and callers |
 | `air_post_edit` | Optional `task`, `contextBudget` | Diff guidance, next action, verification status, checks, API and history signals |
 | `air_graph` | Optional `query` | Up to 24 name or path matches, 48 adjacent edges, their endpoints and a truncation flag |
 | `air_patterns` | None | Naming counts and up to ten shared functions |
@@ -86,7 +86,7 @@ For [Claude Code hooks](https://code.claude.com/docs/en/hooks), configure these 
 }
 ```
 
-The first event uses the prompt as the task. The second reviews the working tree after a supported edit. Other events produce an empty object. The hook returns `hookSpecificOutput.additionalContext` and leaves editing decisions to the client. For other clients, request `air_pre_edit` before changes and `air_post_edit` after them or call the CLI directly. No settings are installed automatically.
+The first event uses the prompt as the task and delivers [experimental](task-guidance.md#before-editing) pre-edit guidance. Omit that entry to receive post-edit reviews only. The second reviews the working tree after a supported edit. Other events produce an empty object. The hook returns `hookSpecificOutput.additionalContext` and leaves editing decisions to the client. For other clients, request `air_pre_edit` before changes and `air_post_edit` after them or call the CLI directly. No settings are installed automatically.
 
 Hook errors never block a prompt or an edit. If AIR cannot analyze the event, it writes the reason to standard error, returns no guidance and exits 1. This covers tasks over 8,192 bytes, incomplete scans such as a syntax error in a scanned file, projects with no supported source and invalid hook options. Claude Code reserves exit 2 for blocking, so the hook never returns it.
 

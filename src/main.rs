@@ -81,7 +81,7 @@ struct Cli {
     /// Print just the change review for a coding agent (defaults to --diff HEAD)
     #[arg(long)]
     agent: bool,
-    /// Find relevant functions, assertions and callers for a task (includes source)
+    /// Experimental: find relevant functions, assertions and callers for a task (includes source)
     #[arg(long, visible_alias = "pre-edit", value_name = "DESCRIPTION")]
     task: Option<String>,
     /// Show candidate behavioral contracts from tests and calls (includes source)

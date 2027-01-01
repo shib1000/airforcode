@@ -7,7 +7,7 @@ use std::collections::BTreeSet;
 const TOOLS: [(&str, &str); 5] = [
     (
         "air_pre_edit",
-        "Find relevant code, test assertions, callers and precautions. Includes untrusted excerpts.",
+        "Experimental. Find relevant code, test assertions, callers and precautions. Includes untrusted excerpts.",
     ),
     (
         "air_post_edit",

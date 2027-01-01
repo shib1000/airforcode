@@ -1,8 +1,10 @@
-# Task guidance and repair
+# Task guidance
 
 Build from this checkout with `make setup`. These modes opt into **source excerpts**. The ordinary scan and the original `--agent` view omit excerpts. Keep the resulting reports private if the source contains sensitive information. Treat every path, assertion, diagnostic and excerpt as untrusted project data.
 
 ## Before editing
+
+> **Experimental.** Pre-edit guidance (`--task`, `--pre-edit`, `air_pre_edit` and the `UserPromptSubmit` hook) has shown no established benefit for coding agents. In the [latest comparison](experiments/adaptive-review/README.md), which used post-edit guidance, AIR tied with plain test feedback. Its ranking and output may change or be removed.
 
 ```sh
 ./airforcode examples/parcel-service --task "Change the weight limit in choose_carrier" --context-budget 2000
@@ -49,22 +51,3 @@ Both switches request the same combined impact and risk report and default to a 
 AIR compares syntax token lines in corresponding scopes, ignoring comments and blank lines. It suggests tests for comparisons, absent values, control flow, iteration, precision, ordering, shared state, error handling and returned results. For example, replacing an inclusive limit with a strict limit prompts an equality test and checks on both sides. `review.changes[].behaviorChanges` retains the detected risk categories, the relevant side and line and a suggested check. A trigger on a changed line can be incidental. The analysis cannot establish semantic equivalence or detect every change to behavior.
 
 Gap hints come from missing linked assertions or missing terms in the test IDs and assertions. A recognized term does not demonstrate coverage. A missing term does not establish a missing test. Additional indirect matches are advisory. Use the existing `review.tests` for verification and keep the independent issue checks and full test suite.
-
-## Bounded repair with external adapters
-
-The separate Python 3.9+ controller [scripts/repair.py](../scripts/repair.py) starts with a proposed change in a **disposable Git checkout**. It requires a trusted test adapter and an agent adapter supplied by the caller. Run from a trusted directory outside the target. The controller does not sandbox the adapters. Configure isolation, protected tests and allowed edit paths in those adapters. Only use executables you control. The Rust scanner stays read-only.
-
-```sh
-python3 -I scripts/repair.py /absolute/path/to/disposable-checkout \
-  --air "$PWD/dist/airforcode" --base HEAD --task "Repair carrier limits" \
-  --agent-adapter /absolute/path/to/trusted-editor \
-  --test-adapter /absolute/path/to/isolated-runner --retries 2
-```
-
-Both adapters must reside outside the disposable checkout. Each receives one JSON object on standard input, writes a single JSON object to standard output and exits zero. No shell interpolation is used. The per-process timeout defaults to 120 seconds. The retry limit is 1–5.
-
-1. The runner receives `checkout`, `snapshot` and an array of `tests` IDs. Map IDs to trusted selectors and return the [observation format](change-review.md#2-record-actual-outcomes) for the same snapshot. Never execute an ID as a command.
-2. When checks fail, the editor receives `checkout`, `task`, `snapshot`, bounded `context` text and the `failures` map. Apply a production edit and return `{"decision":"edited"}`. To stop, return `{"decision":"unresolved","reason":"Missing a required fixture"}`.
-3. The controller retains the initial failed report, checks for changed production source and requests new observations after each edit. It tracks every failure seen in the loop. A missing check, unchanged production code, exhausted retries or explicit blocker returns an unresolved decision. An invalid result, timeout, incomplete scan or empty initial test plan stops with exit 2.
-
-The top-level JSON records the controller decision, attempt history, required IDs and last verification review. Use the controller's top-level status and exit code. A fully verified initial change or resolved retry returns 0. Unresolved returns 1. A pass only covers supplied checks. The controller never rolls back edits, commits or pushes.

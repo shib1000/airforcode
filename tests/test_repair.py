@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from scripts import repair
+from tests.phase_benchmark import repair
 
 
 class RepairTests(unittest.TestCase):

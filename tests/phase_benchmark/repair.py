@@ -1,5 +1,7 @@
 """Coordinate bounded repairs in a caller-provided disposable checkout.
 
+Benchmark tooling only. This is not part of the AIR product or its releases.
+
 AIR remains read-only. Only explicit, trusted external adapters may edit code
 or execute tests. No command is taken from the checkout or from a report.
 """

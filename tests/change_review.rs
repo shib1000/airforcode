@@ -1042,6 +1042,10 @@ fn mcp_stdio_respects_workspace_and_protocol_boundaries() {
     assert_eq!(out[2]["result"]["protocolVersion"], "2025-06-18");
     assert_eq!(out[3]["result"], json!({}));
     assert_eq!(out[4]["result"]["tools"].as_array().unwrap().len(), 5);
+    assert!(out[4]["result"]["tools"][0]["description"]
+        .as_str()
+        .unwrap()
+        .starts_with("Experimental."));
     let payload = |i: usize| {
         serde_json::from_str::<Value>(out[i]["result"]["content"][0]["text"].as_str().unwrap())
             .unwrap()
