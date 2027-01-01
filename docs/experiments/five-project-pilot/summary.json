@@ -1,0 +1,236 @@
+[
+  {
+    "groups": {
+      "air": {
+        "applied": 0,
+        "cached_input_tokens": 14336,
+        "commands": 0,
+        "input_tokens": 43728,
+        "median_seconds": 2.556,
+        "median_tokens": 8761,
+        "no_edit": 5,
+        "output_tokens": 75,
+        "regressions": 0,
+        "solved": 0,
+        "total_seconds": 12.953,
+        "total_tokens": 43803,
+        "uninspected": 5
+      },
+      "history": {
+        "applied": 2,
+        "cached_input_tokens": 58936,
+        "commands": 5,
+        "input_tokens": 102765,
+        "median_seconds": 2.711,
+        "median_tokens": 8640,
+        "no_edit": 3,
+        "output_tokens": 667,
+        "regressions": 0,
+        "solved": 2,
+        "total_seconds": 27.886,
+        "total_tokens": 103432,
+        "uninspected": 3
+      },
+      "none": {
+        "applied": 0,
+        "cached_input_tokens": 14336,
+        "commands": 0,
+        "input_tokens": 41971,
+        "median_seconds": 2.696,
+        "median_tokens": 8523,
+        "no_edit": 5,
+        "output_tokens": 75,
+        "regressions": 0,
+        "solved": 0,
+        "total_seconds": 13.693,
+        "total_tokens": 42046,
+        "uninspected": 5
+      },
+      "size": {
+        "applied": 3,
+        "cached_input_tokens": 83834,
+        "commands": 8,
+        "input_tokens": 128257,
+        "median_seconds": 11.104,
+        "median_tokens": 32522,
+        "no_edit": 2,
+        "output_tokens": 1269,
+        "regressions": 0,
+        "solved": 3,
+        "total_seconds": 46.31,
+        "total_tokens": 129526,
+        "uninspected": 2
+      }
+    },
+    "paired": {
+      "history": {
+        "air_only": 0,
+        "control_only": 2,
+        "difference_points": -40,
+        "ties": 3,
+        "two_sided_sign_p": 0.5
+      },
+      "none": {
+        "air_only": 0,
+        "control_only": 0,
+        "difference_points": 0,
+        "ties": 5,
+        "two_sided_sign_p": 1.0
+      },
+      "size": {
+        "air_only": 0,
+        "control_only": 3,
+        "difference_points": -60,
+        "ties": 2,
+        "two_sided_sign_p": 0.25
+      }
+    },
+    "solved": {
+      "air": {
+        "boltons": 0,
+        "markdown": 0,
+        "packaging": 0,
+        "sqlparse": 0,
+        "toolz": 0
+      },
+      "history": {
+        "boltons": 0,
+        "markdown": 0,
+        "packaging": 1,
+        "sqlparse": 0,
+        "toolz": 1
+      },
+      "none": {
+        "boltons": 0,
+        "markdown": 0,
+        "packaging": 0,
+        "sqlparse": 0,
+        "toolz": 0
+      },
+      "size": {
+        "boltons": 1,
+        "markdown": 0,
+        "packaging": 1,
+        "sqlparse": 1,
+        "toolz": 0
+      }
+    }
+  },
+  {
+    "groups": {
+      "air": {
+        "applied": 5,
+        "cached_input_tokens": 138512,
+        "commands": 13,
+        "input_tokens": 191807,
+        "median_seconds": 11.789,
+        "median_tokens": 34475,
+        "no_edit": 0,
+        "output_tokens": 2005,
+        "regressions": 7,
+        "solved": 3,
+        "total_seconds": 59.797,
+        "total_tokens": 193812,
+        "uninspected": 0
+      },
+      "history": {
+        "applied": 5,
+        "cached_input_tokens": 148366,
+        "commands": 12,
+        "input_tokens": 180526,
+        "median_seconds": 9.885,
+        "median_tokens": 36429,
+        "no_edit": 0,
+        "output_tokens": 1715,
+        "regressions": 0,
+        "solved": 5,
+        "total_seconds": 52.433,
+        "total_tokens": 182241,
+        "uninspected": 0
+      },
+      "none": {
+        "applied": 5,
+        "cached_input_tokens": 186338,
+        "commands": 17,
+        "input_tokens": 240376,
+        "median_seconds": 12.772,
+        "median_tokens": 46805,
+        "no_edit": 0,
+        "output_tokens": 2130,
+        "regressions": 5,
+        "solved": 4,
+        "total_seconds": 61.688,
+        "total_tokens": 242506,
+        "uninspected": 0
+      },
+      "size": {
+        "applied": 3,
+        "cached_input_tokens": 109408,
+        "commands": 10,
+        "input_tokens": 162656,
+        "median_seconds": 7.071,
+        "median_tokens": 27519,
+        "no_edit": 0,
+        "output_tokens": 1182,
+        "regressions": 0,
+        "solved": 2,
+        "total_seconds": 40.541,
+        "total_tokens": 163838,
+        "uninspected": 2
+      }
+    },
+    "paired": {
+      "history": {
+        "air_only": 0,
+        "control_only": 2,
+        "difference_points": -40,
+        "ties": 3,
+        "two_sided_sign_p": 0.5
+      },
+      "none": {
+        "air_only": 0,
+        "control_only": 1,
+        "difference_points": -20,
+        "ties": 4,
+        "two_sided_sign_p": 1.0
+      },
+      "size": {
+        "air_only": 2,
+        "control_only": 1,
+        "difference_points": 20,
+        "ties": 2,
+        "two_sided_sign_p": 1.0
+      }
+    },
+    "solved": {
+      "air": {
+        "boltons": 1,
+        "markdown": 1,
+        "packaging": 1,
+        "sqlparse": 0,
+        "toolz": 0
+      },
+      "history": {
+        "boltons": 1,
+        "markdown": 1,
+        "packaging": 1,
+        "sqlparse": 1,
+        "toolz": 1
+      },
+      "none": {
+        "boltons": 1,
+        "markdown": 1,
+        "packaging": 1,
+        "sqlparse": 0,
+        "toolz": 1
+      },
+      "size": {
+        "boltons": 0,
+        "markdown": 1,
+        "packaging": 0,
+        "sqlparse": 0,
+        "toolz": 1
+      }
+    }
+  }
+]

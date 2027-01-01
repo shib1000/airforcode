@@ -1,0 +1,119 @@
+{
+  "1": [],
+  "10": [],
+  "11": [
+    {
+      "changes": [
+        {
+          "delete": 1,
+          "insert": "        values = list(v)\n        if not values:\n",
+          "start": 227
+        },
+        {
+          "delete": 2,
+          "insert": "        existing = super().setdefault(k, [])\n        for subv in values:\n",
+          "start": 230
+        },
+        {
+          "delete": 1,
+          "insert": "        existing.extend(values)\n",
+          "start": 233
+        }
+      ],
+      "original_sha256": "2c943d9ae5830a858a6aa3ce91a592f1c039ce2ef8512da6bbd1e64d598e0500",
+      "patched_sha256": "491ad3bc999ecd791d3c43b65febaf1f50e96f7bc5edba8982f388f72a68567a",
+      "path": "boltons/dictutils.py"
+    },
+    {
+      "changes": [
+        {
+          "delete": 1,
+          "insert": "        values = list(v)\n        if not values:\n",
+          "start": 1125
+        },
+        {
+          "delete": 2,
+          "insert": "        existing = super().setdefault(k, [])\n        for subv in values:\n",
+          "start": 1128
+        },
+        {
+          "delete": 1,
+          "insert": "        existing.extend(values)\n",
+          "start": 1131
+        }
+      ],
+      "original_sha256": "2fc5a497bc5ac4fc827bedd08f9be878204f4ad88e6149b158592bd52959ee31",
+      "patched_sha256": "d59eec647c8b760ce235b1bdaaf1bce4e2950290f509d83939a37da855f301c8",
+      "path": "boltons/urlutils.py"
+    }
+  ],
+  "12": [],
+  "13": [],
+  "14": [],
+  "15": [],
+  "16": [],
+  "17": [],
+  "18": [],
+  "19": [
+    {
+      "changes": [
+        {
+          "delete": 1,
+          "insert": "    \"IDENTIFIER\": re.compile(r\"[a-zA-Z0-9](?:[a-zA-Z0-9._-]*[a-zA-Z0-9])?\\b\"),\n",
+          "start": 85
+        }
+      ],
+      "original_sha256": "e5a9d4b3cada2e8ac4a7eebe35315cca6ae5d6e51775fde47ae104e1c198a0c0",
+      "patched_sha256": "4d83fe85806f7319bfe2aa8c9ee95896548e76613c046358fb6381659ce15103",
+      "path": "src/packaging/_tokenizer.py"
+    }
+  ],
+  "2": [],
+  "20": [],
+  "3": [],
+  "4": [],
+  "5": [
+    {
+      "changes": [
+        {
+          "delete": 1,
+          "insert": "    try:\n        next(inposed)\n    except StopIteration:\n        return iter(())\n",
+          "start": 526
+        }
+      ],
+      "original_sha256": "648edb0b45df62329a7745d87844de649447046b846819291e6cb3fd7cc8f0da",
+      "patched_sha256": "9b903774d76b7421c899cf174270d37b4749a63fc686c09815a841c6f2550723",
+      "path": "toolz/itertoolz.py"
+    }
+  ],
+  "6": [],
+  "7": [
+    {
+      "changes": [
+        {
+          "delete": 1,
+          "insert": "        if dot_idx is not None:\n            for idx in range(dot_idx + 1, len(self.tokens)):\n                if self.tokens[idx].match(T.Punctuation, '.'):\n                    dot_idx = idx\n            return self._get_first_name(dot_idx + 1, real_name=True)\n        return self._get_first_name()\n",
+          "start": 22
+        }
+      ],
+      "original_sha256": "68a5e5d9dbaad634a9b91e98b08c0f7af092d62d00c4d2574f424b496fe22d71",
+      "patched_sha256": "ff05669095159dae648cfeba00ff27fca4fa4ff89d2b804d06322b8940446511",
+      "path": "sqlparse/sql.py"
+    }
+  ],
+  "8": [],
+  "9": [
+    {
+      "changes": [
+        {
+          "delete": 1,
+          "insert": "    \"IDENTIFIER\": re.compile(r\"[a-zA-Z0-9](?:[a-zA-Z0-9._-]*[a-zA-Z0-9])?\\b\"),\n",
+          "start": 85
+        }
+      ],
+      "original_sha256": "e5a9d4b3cada2e8ac4a7eebe35315cca6ae5d6e51775fde47ae104e1c198a0c0",
+      "patched_sha256": "4d83fe85806f7319bfe2aa8c9ee95896548e76613c046358fb6381659ce15103",
+      "path": "src/packaging/_tokenizer.py"
+    }
+  ]
+}

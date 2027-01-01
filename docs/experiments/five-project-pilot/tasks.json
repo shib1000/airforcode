@@ -1,0 +1,37 @@
+{
+  "packaging": {
+    "repo": "pypa/packaging",
+    "package": "src/packaging/",
+    "base": "dae2e618c789ae7c34e559a880a8b41442caf2dc",
+    "reference": "7cadc83c9a850f5b2b03ec5b4b12450d04ad40b7",
+    "issue": "Requirement accepts an invalid name ending in an underscore. A distribution name or extra in a requirement must start and finish with an ASCII letter or digit. Reject bad identifiers using the existing parse error type. Continue to allow dots, underscores and hyphens inside a name, including repeated separators."
+  },
+  "boltons": {
+    "repo": "mahmoud/boltons",
+    "package": "boltons/",
+    "base": "d45cc414e33aa4e08a73e0993574df4397e2e9db",
+    "reference": "a1ea1030ed85137e999c0bd9b11d16368d3ab241",
+    "issue": "The ordered multi-value mapping loses values when addlist gets a generator. Iteration, getlist and last-value lookup can disagree. Support single-use iterables everywhere this interface is provided in the library, including when the key already exists. Empty input must leave the mapping unchanged. Preserve order and duplicate values."
+  },
+  "toolz": {
+    "repo": "pytoolz/toolz",
+    "package": "toolz/",
+    "base": "55ce42dc3b6f786ed9d4e38633cc5cfe3622a526",
+    "reference": "d2eba0374a452c2b18fe188b04527e22bda3548c",
+    "issue": "Interposing a separator over an empty iterable raises StopIteration at call time. Return an empty iterator in that case. Keep singletons and nonempty sequences working, including lazy, single-use or infinite streams."
+  },
+  "sqlparse": {
+    "repo": "andialbrecht/sqlparse",
+    "package": "sqlparse/",
+    "base": "df8e28495a87954a9d52de70c33ef7225c53b28f",
+    "reference": "f66d12c245412f28c58f045b646eb53c0e691b8b",
+    "issue": "For identifiers with three or more dotted components, the name API reports an intermediate part instead of the final component. Fix real-name lookup for qualified identifiers and function calls. Preserve the alias if one is present, the original parent-name convention and behavior on simple names."
+  },
+  "markdown": {
+    "repo": "Python-Markdown/markdown",
+    "package": "markdown/",
+    "base": "b818f419a14b871efc93f18249790456375646c6",
+    "reference": "6c359afebabad18c6c4cc54b92f3c9787f2b19cc",
+    "issue": "With fenced code and attribute lists enabled but no code highlighter, boolean options such as linenums=true can break rendering. Render parsed true attributes using their name as the value and omit false ones, in HTML and XHTML. Preserve ordinary string attributes, escaping, valueless attributes and the existing suppression of use_pygments."
+  }
+}
